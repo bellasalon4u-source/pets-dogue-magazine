@@ -4612,19 +4612,14 @@ function(){
                     <span class="pd-card-count" aria-live="polite">▧ 1 / ${photoList.length}</span>
                   </div>
                 ` : ""}
-                <div class="pd-policy-chip" data-policy-state="${policy.rejected ? "no" : policy.confirmed ? "yes" : "unknown"}">
-                  <span class="pd-policy-icon" aria-hidden="true">${policyIcon}</span>
-                  <span>${esc(policy.text)}</span>
-                </div>
-                <button class="heart ${saved.has(identity) ? "on" : ""}" data-save="${esc(identity)}" type="button" aria-label="${esc(pdSaveLabel())}">${saved.has(identity) ? "♥" : "♡"}</button>
-                ${policy.rejected ? `<span class="pd-no-pets-corner" role="img" aria-label="${esc(policy.text)}"><span aria-hidden="true">🚫🐕</span></span>` : ""}
+                <span class="pd-category-photo-badge" data-policy-state="${policy.rejected ? "no" : policy.confirmed ? "yes" : "unknown"}">${esc(catLabel(place.category))}</span>
               </div>
 
               <div class="card-body">
-                <div class="card-top">
-                  <span class="badge">${esc(catLabel(place.category))}</span>
+                <div class="pd-venue-title-row">
+                  <h2>${esc(place.name)}</h2>
+                  <button class="heart ${saved.has(identity) ? "on" : ""}" data-save="${esc(identity)}" type="button" aria-label="${esc(pdSaveLabel())}">${saved.has(identity) ? "♥" : "♡"}</button>
                 </div>
-                <h2>${esc(place.name)}</h2>
                 <p class="address">
                   <svg class="pd-address-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5.2-8 12-8 12S4 15.2 4 10a8 8 0 1 1 16 0Z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>
                   <span>${esc(place.address)}</span>
@@ -6454,6 +6449,7 @@ function pdInstallNextControlsStyles(){
 }
 
 function pdBoot(){
+  pdInstallApprovedCardFinish();
   pdInstallStyles();
   pdInstallPlacesLayout();
   pdInstallNextControlsStyles();
