@@ -2866,7 +2866,7 @@ function pdRenderSelectedPhotos(){
   }
 
   count.textContent =
-    `${pdSelectedPhotos.length}/${PD_MAX_SELECTED_PHOTOS} ${pdT("selected")}`;
+    `${pdSelectedPhotos.length}/${PD_MAX_SELECTED_P.  HOTOS} ${pdT("selected")}`;
 
   preview.innerHTML =
     pdSelectedPhotos
@@ -6381,7 +6381,12 @@ function pdInstallReferenceCardLayout(){
     main.page.pd-final-page #cards>.card.pd-venue-card .pd-google-pin{font-size:14px!important}
     @media(max-width:600px){
       main.page.pd-final-page .pd-final-results-layout{grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:7px!important}
-      main.page.pd-final-page #cards>.card.pd-venue-card:first-child{grid-column:span 6!important;grid-row:auto!important;order:0!important;min-height:0!important}
+      /* On phones, make the cards wrapper a real nested two-column grid.
+         The desktop display:contents layout otherwise lets the parent 12-column
+         grid squeeze early cards into leftover tracks beside the map/help panel. */
+      main.page.pd-final-page #cards{display:grid!important;grid-column:1/-1!important;grid-row:auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;align-items:stretch!important;width:100%!important;min-width:0!important}
+      main.page.pd-final-page #cards>.card.pd-venue-card{grid-column:auto!important;grid-row:auto!important;order:0!important;align-self:stretch!important;width:100%!important;min-width:0!important;min-height:0!important}
+      main.page.pd-final-page #cards>.card.pd-venue-card:first-child{grid-column:auto!important;grid-row:auto!important;order:0!important;min-height:0!important}
       main.page.pd-final-page #cards>.card.pd-venue-card .card-body{gap:5px!important;padding:7px!important}
       main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-question{font-size:10px!important}
       main.page.pd-final-page #cards>.card.pd-venue-card .address{font-size:9.5px!important}
@@ -6449,3 +6454,4 @@ window.addEventListener(
   }
 );
 
+    
