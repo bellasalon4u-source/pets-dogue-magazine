@@ -5309,7 +5309,7 @@ async function pdProviderSearch(
   const timer =
     setTimeout(
       ()=>controller.abort(),
-      20000
+      8500
     );
 
   try{
@@ -5350,7 +5350,7 @@ async function pdProviderSearch(
                 snapshot.category,
 
               maxResults:
-                500,
+                60,
 
               language:
                 snapshot.language
@@ -6075,6 +6075,182 @@ function pdInstallAddPlaceDraft(){
   });
 }
 
+function pdInstallAddPlaceDraft(){
+  const addButton = document.getElementById("addMap");
+  if(!addButton || addButton.dataset.pdDraftReady === "true") return;
+  addButton.dataset.pdDraftReady = "true";
+
+  let overlay = document.getElementById("pdPlaceSuggestionOverlay");
+  if(!overlay){
+    overlay = document.createElement("div");
+    overlay.id = "pdPlaceSuggestionOverlay";
+    overlay.className = "pd-place-suggestion-overlay";
+    overlay.setAttribute("role", "presentation");
+
+    const dialog = document.createElement("section");
+    dialog.className = "pd-place-suggestion-dialog";
+    dialog.setAttribute("role", "dialog");
+    dialog.setAttribute("aria-modal", "true");
+    dialog.setAttribute("aria-labelledby", "pdPlaceSuggestionTitle");
+
+    const header = document.createElement("div");
+    header.className = "pd-place-suggestion-header";
+    const title = document.createElement("h2");
+    title.id = "pdPlaceSuggestionTitle";
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "pd-place-suggestion-close";
+    close.textContent = "×";
+    close.setAttribute("aria-label", "Close");
+    header.append(title, close);
+
+    const form = document.createElement("form");
+    form.className = "pd-place-suggestion-form";
+    const field = (labelText, name, type)=>{
+      const label = document.createElement("label");
+      label.className = "pd-place-suggestion-field";
+      const caption = document.createElement("span");
+      caption.textContent = labelText;
+      const input = document.createElement(type === "select" ? "select" : "input");
+      input.name = name;
+      if(type !== "select") input.type = type || "text";
+      label.append(caption, input);
+      return {label,input};
+    };
+    const nameField = field("", "name", "text");
+    nameField.input.required = true;
+    nameField.input.maxLength = 120;
+    nameField.input.autocomplete = "organization";
+    const categoryField = field("", "category", "select");
+    categoryField.input.required = true;
+    const addressField = field("", "address", "text");
+    addressField.input.required = true;
+    addressField.input.maxLength = 300;
+    addressField.input.autocomplete = "street-address";
+    const policyField = field("", "policy", "url");
+    policyField.input.maxLength = 500;
+    policyField.input.placeholder = "https://";
+
+    const note = document.createElement("p");
+    note.className = "pd-place-suggestion-note";
+    const localOnly = document.createElement("p");
+    localOnly.className = "pd-place-suggestion-local-only";
+    const message = document.createElement("p");
+    message.className = "pd-place-suggestion-message";
+    message.setAttribute("aria-live", "polite");
+
+    const actions = document.createElement("div");
+    actions.className = "pd-place-suggestion-actions";
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "pd-place-suggestion-cancel";
+    const save = document.createElement("button");
+    save.type = "submit";
+    save.className = "pd-place-suggestion-save";
+    actions.append(cancel, save);
+
+    form.append(nameField.label, categoryField.label, addressField.label, policyField.label, note, localOnly, message, actions);
+    dialog.append(header, form);
+    overlay.appendChild(dialog);
+    document.body.appendChild(overlay);
+
+    function closeForm(){
+      overlay.classList.remove("open");
+      document.body.classList.remove("pd-place-suggestion-open");
+      message.textContent = "";
+    }
+    close.onclick = closeForm;
+    cancel.onclick = closeForm;
+    overlay.addEventListener("click", event=>{ if(event.target === overlay) closeForm(); });
+    document.addEventListener("keydown", event=>{
+      if(event.key === "Escape" && overlay.classList.contains("open")) closeForm();
+    });
+
+    function updateText(){
+      title.textContent = pdUx("title");
+      nameField.label.firstChild.textContent = pdUx("name");
+      categoryField.label.firstChild.textContent = pdUx("category");
+      addressField.label.firstChild.textContent = pdUx("address");
+      policyField.label.firstChild.textContent = pdUx("policy");
+      note.textContent = pdUx("pending");
+      localOnly.textContent = pdUx("localOnly");
+      cancel.textContent = pdUx("cancel");
+      save.textContent = pdUx("save");
+      close.setAttribute("aria-label", pdUx("cancel"));
+    }
+
+    function updateOptions(){
+      const originals = [...document.querySelectorAll(".categories .cat[data-cat]")]
+        .filter(button=>!["all","events","saved"].includes(button.dataset.cat));
+      const current = typeof cat !== "undefined" ? cat : "cafe";
+      categoryField.input.replaceChildren();
+      originals.forEach(original=>{
+        const option = document.createElement("option");
+        option.value = original.dataset.cat;
+        option.textContent = original.textContent.trim().replace(/^\S+\s*/, "");
+        option.selected = original.dataset.cat === current;
+        categoryField.input.appendChild(option);
+      });
+    }
+
+    form.addEventListener("submit", event=>{
+      event.preventDefault();
+      if(!form.reportValidity()) return;
+
+      const suggestion = {
+        id:"draft-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8),
+        name:nameField.input.value.trim(),
+        category:categoryField.input.value,
+        address:addressField.input.value.trim(),
+        policySource:policyField.input.value.trim(),
+        petPolicy:"unconfirmed",
+        status:"local-draft",
+        createdAt:new Date().toISOString()
+      };
+
+      try{
+        const previous = JSON.parse(localStorage.getItem(PD_PLACE_SUGGESTION_KEY) || "[]");
+        const drafts = Array.isArray(previous) ? previous.slice(-49) : [];
+        drafts.push(suggestion);
+        localStorage.setItem(PD_PLACE_SUGGESTION_KEY, JSON.stringify(drafts));
+        message.textContent = pdUx("saved") + " " + pdUx("localOnly");
+        form.reset();
+        updateOptions();
+        setTimeout(closeForm, 2600);
+      }catch(error){
+        console.warn("Could not save local place draft:", error);
+        message.textContent = pdUx("required");
+      }
+    });
+
+    overlay._pdUpdateText = updateText;
+    overlay._pdUpdateOptions = updateOptions;
+    overlay._pdOpen = ()=>{
+      updateText();
+      updateOptions();
+      overlay.classList.add("open");
+      document.body.classList.add("pd-place-suggestion-open");
+      nameField.input.focus();
+    };
+  }
+
+  const originalClick = addButton.onclick;
+  addButton.onclick = function(event){
+    const selectedCategory = typeof cat !== "undefined" ? cat : document.querySelector(".cat.active")?.dataset.cat;
+    if(selectedCategory === "events"){
+      if(typeof originalClick === "function") return originalClick.call(addButton, event);
+      return;
+    }
+    event?.preventDefault();
+    overlay._pdOpen?.();
+  };
+
+  window.addEventListener("petsdogue:languagechange", ()=>{
+    overlay._pdUpdateText?.();
+    overlay._pdUpdateOptions?.();
+  });
+}
+
 function pdInstallCompactFilterBar(){
   const root = document.getElementById("pdCategoryGroups");
   const tabs = root?.querySelector(".pd-category-group-tabs");
@@ -6269,50 +6445,6 @@ function pdInstallNextControlsStyles(){
     ".pd-place-suggestion-save{background:#65e51f;color:#111}",
     "@media(max-width:610px){.pd-category-group-tab,.pd-category-group-subfilter{min-height:36px;padding:0 10px;font-size:11px}.pd-place-suggestion-dialog{padding:15px;border-radius:18px}.pd-place-suggestion-header h2{font-size:24px}}"
   ].join("\n");
-  document.head.appendChild(style);
-}
-
-function pdInstallApprovedCardFinish(){
-  if(document.getElementById("pd-approved-card-final-20261129")) return;
-  const style=document.createElement("style");
-  style.id="pd-approved-card-final-20261129";
-  style.textContent=`
-    main.page.pd-final-page #cards .card.pd-venue-card .pd-card-media .pd-category-photo-badge{
-      position:absolute!important;z-index:7!important;top:10px!important;left:10px!important;
-      display:inline-flex!important;align-items:center!important;justify-content:center!important;
-      max-width:calc(100% - 72px)!important;min-height:38px!important;padding:7px 13px!important;
-      overflow:hidden!important;border:1px solid rgba(17,17,17,.35)!important;border-radius:999px!important;
-      background:#ffd75b!important;color:#111!important;box-shadow:0 2px 8px rgba(0,0,0,.22)!important;
-      font:900 13px/1.1 Arial,Helvetica,sans-serif!important;text-overflow:ellipsis!important;white-space:nowrap!important
-    }
-    main.page.pd-final-page #cards .card.pd-venue-card[data-policy-state="yes"] .pd-category-photo-badge{
-      background:#54ef0b!important;border-color:#309d13!important;color:#071007!important
-    }
-    main.page.pd-final-page #cards .card.pd-venue-card[data-policy-state="no"] .pd-category-photo-badge{
-      background:#f04452!important;border-color:#c61628!important;color:#fff!important
-    }
-    main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row{
-      display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;min-width:0!important
-    }
-    main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row h2{
-      flex:1 1 auto!important;min-width:0!important;margin:0!important;overflow-wrap:anywhere!important
-    }
-    main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row .heart{
-      position:relative!important;inset:auto!important;flex:0 0 42px!important;width:42px!important;height:42px!important;
-      min-width:42px!important;min-height:42px!important;margin:0!important;padding:0!important;
-      border:0!important;border-radius:0!important;background:transparent!important;color:#ed1b35!important;
-      box-shadow:none!important;font-size:32px!important;line-height:1!important
-    }
-    main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row .heart.on{color:#ed1b35!important}
-    @media(max-width:600px){
-      main.page.pd-final-page #cards .card.pd-venue-card .pd-card-media .pd-category-photo-badge{
-        top:8px!important;left:8px!important;min-height:34px!important;padding:6px 10px!important;font-size:12px!important
-      }
-      main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row .heart{
-        flex-basis:38px!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;font-size:29px!important
-      }
-    }
-  `;
   document.head.appendChild(style);
 }
 
