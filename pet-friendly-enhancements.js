@@ -5309,7 +5309,7 @@ async function pdProviderSearch(
   const timer =
     setTimeout(
       ()=>controller.abort(),
-      8500
+      20000
     );
 
   try{
@@ -5350,7 +5350,7 @@ async function pdProviderSearch(
                 snapshot.category,
 
               maxResults:
-                60,
+                500,
 
               language:
                 snapshot.language
