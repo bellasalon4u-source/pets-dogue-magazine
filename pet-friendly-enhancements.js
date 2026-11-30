@@ -4370,6 +4370,24 @@ function pdFallbackMarkup(
    Compact editorial layout.
 ========================================================= */
 
+function pdCardQuestion(){
+  const labels={
+    en:"Are pets welcome here?",uk:"Тут раді тваринам?",ru:"Питомцам здесь рады?",
+    fr:"Les animaux sont-ils les bienvenus ici ?",de:"Sind Haustiere hier willkommen?",
+    es:"¿Aquí son bienvenidas las mascotas?",it:"Gli animali sono benvenuti qui?",
+    pt:"Os animais são bem-vindos aqui?",nl:"Zijn huisdieren hier welkom?",
+    pl:"Czy zwierzęta są tu mile widziane?",cs:"Jsou zde domácí mazlíčci vítáni?",
+    sk:"Sú tu domáce zvieratá vítané?",hu:"Szívesen látják itt a háziállatokat?",
+    ro:"Animalele de companie sunt binevenite aici?",bg:"Домашните любимци добре дошли ли са тук?",
+    el:"Είναι ευπρόσδεκτα τα κατοικίδια εδώ;",sv:"Är husdjur välkomna här?",
+    da:"Er kæledyr velkomne her?",no:"Er kjæledyr velkomne her?",
+    fi:"Ovatko lemmikit tervetulleita tänne?",tr:"Evcil hayvanlar burada hoş karşılanıyor mu?",
+    ar:"هل الحيوانات الأليفة مرحب بها هنا؟",hi:"क्या यहाँ पालतू जानवरों का स्वागत है?"
+  };
+  const language=(aliases[lang]||lang||"en").toLowerCase();
+  return labels[language]||labels.en;
+}
+
 function pdSaveLabel(){
   const labels={
     en:"Save place",uk:"Зберегти місце",ru:"Сохранить место",fr:"Enregistrer le lieu",de:"Ort speichern",es:"Guardar lugar",it:"Salva luogo",pt:"Guardar local",nl:"Locatie opslaan",pl:"Zapisz miejsce",cs:"Uložit místo",sk:"Uložiť miesto",hu:"Hely mentése",ro:"Salvează locul",bg:"Запази мястото",el:"Αποθήκευση μέρους",sv:"Spara plats",da:"Gem sted",no:"Lagre sted",fi:"Tallenna paikka",tr:"Mekânı kaydet",ar:"حفظ المكان",hi:"स्थान सहेजें"
@@ -4635,6 +4653,7 @@ function(){
                   <button data-route="${esc(identity)}" type="button"><span aria-hidden="true">➤</span> ${esc(t("route"))}</button>
                   <button data-google-maps="${esc(identity)}" type="button"><span class="pd-google-pin" aria-hidden="true">📍</span> Google Maps</button>
                 </div>
+                <div class="pd-vote-question">${esc(pdCardQuestion())}</div>
                 <div class="pd-vote-row">
                   <button class="pd-vote-btn yes" data-vote-yes="${esc(identity)}" type="button" aria-label="${esc(pdT("yes"))}">
                     <span aria-hidden="true">✓</span><span>${esc(pdT("yes"))}</span>
@@ -5309,7 +5328,7 @@ async function pdProviderSearch(
   const timer =
     setTimeout(
       ()=>controller.abort(),
-      8500
+      20000
     );
 
   try{
@@ -5350,7 +5369,7 @@ async function pdProviderSearch(
                 snapshot.category,
 
               maxResults:
-                60,
+                500,
 
               language:
                 snapshot.language
@@ -6075,182 +6094,6 @@ function pdInstallAddPlaceDraft(){
   });
 }
 
-function pdInstallAddPlaceDraft(){
-  const addButton = document.getElementById("addMap");
-  if(!addButton || addButton.dataset.pdDraftReady === "true") return;
-  addButton.dataset.pdDraftReady = "true";
-
-  let overlay = document.getElementById("pdPlaceSuggestionOverlay");
-  if(!overlay){
-    overlay = document.createElement("div");
-    overlay.id = "pdPlaceSuggestionOverlay";
-    overlay.className = "pd-place-suggestion-overlay";
-    overlay.setAttribute("role", "presentation");
-
-    const dialog = document.createElement("section");
-    dialog.className = "pd-place-suggestion-dialog";
-    dialog.setAttribute("role", "dialog");
-    dialog.setAttribute("aria-modal", "true");
-    dialog.setAttribute("aria-labelledby", "pdPlaceSuggestionTitle");
-
-    const header = document.createElement("div");
-    header.className = "pd-place-suggestion-header";
-    const title = document.createElement("h2");
-    title.id = "pdPlaceSuggestionTitle";
-    const close = document.createElement("button");
-    close.type = "button";
-    close.className = "pd-place-suggestion-close";
-    close.textContent = "×";
-    close.setAttribute("aria-label", "Close");
-    header.append(title, close);
-
-    const form = document.createElement("form");
-    form.className = "pd-place-suggestion-form";
-    const field = (labelText, name, type)=>{
-      const label = document.createElement("label");
-      label.className = "pd-place-suggestion-field";
-      const caption = document.createElement("span");
-      caption.textContent = labelText;
-      const input = document.createElement(type === "select" ? "select" : "input");
-      input.name = name;
-      if(type !== "select") input.type = type || "text";
-      label.append(caption, input);
-      return {label,input};
-    };
-    const nameField = field("", "name", "text");
-    nameField.input.required = true;
-    nameField.input.maxLength = 120;
-    nameField.input.autocomplete = "organization";
-    const categoryField = field("", "category", "select");
-    categoryField.input.required = true;
-    const addressField = field("", "address", "text");
-    addressField.input.required = true;
-    addressField.input.maxLength = 300;
-    addressField.input.autocomplete = "street-address";
-    const policyField = field("", "policy", "url");
-    policyField.input.maxLength = 500;
-    policyField.input.placeholder = "https://";
-
-    const note = document.createElement("p");
-    note.className = "pd-place-suggestion-note";
-    const localOnly = document.createElement("p");
-    localOnly.className = "pd-place-suggestion-local-only";
-    const message = document.createElement("p");
-    message.className = "pd-place-suggestion-message";
-    message.setAttribute("aria-live", "polite");
-
-    const actions = document.createElement("div");
-    actions.className = "pd-place-suggestion-actions";
-    const cancel = document.createElement("button");
-    cancel.type = "button";
-    cancel.className = "pd-place-suggestion-cancel";
-    const save = document.createElement("button");
-    save.type = "submit";
-    save.className = "pd-place-suggestion-save";
-    actions.append(cancel, save);
-
-    form.append(nameField.label, categoryField.label, addressField.label, policyField.label, note, localOnly, message, actions);
-    dialog.append(header, form);
-    overlay.appendChild(dialog);
-    document.body.appendChild(overlay);
-
-    function closeForm(){
-      overlay.classList.remove("open");
-      document.body.classList.remove("pd-place-suggestion-open");
-      message.textContent = "";
-    }
-    close.onclick = closeForm;
-    cancel.onclick = closeForm;
-    overlay.addEventListener("click", event=>{ if(event.target === overlay) closeForm(); });
-    document.addEventListener("keydown", event=>{
-      if(event.key === "Escape" && overlay.classList.contains("open")) closeForm();
-    });
-
-    function updateText(){
-      title.textContent = pdUx("title");
-      nameField.label.firstChild.textContent = pdUx("name");
-      categoryField.label.firstChild.textContent = pdUx("category");
-      addressField.label.firstChild.textContent = pdUx("address");
-      policyField.label.firstChild.textContent = pdUx("policy");
-      note.textContent = pdUx("pending");
-      localOnly.textContent = pdUx("localOnly");
-      cancel.textContent = pdUx("cancel");
-      save.textContent = pdUx("save");
-      close.setAttribute("aria-label", pdUx("cancel"));
-    }
-
-    function updateOptions(){
-      const originals = [...document.querySelectorAll(".categories .cat[data-cat]")]
-        .filter(button=>!["all","events","saved"].includes(button.dataset.cat));
-      const current = typeof cat !== "undefined" ? cat : "cafe";
-      categoryField.input.replaceChildren();
-      originals.forEach(original=>{
-        const option = document.createElement("option");
-        option.value = original.dataset.cat;
-        option.textContent = original.textContent.trim().replace(/^\S+\s*/, "");
-        option.selected = original.dataset.cat === current;
-        categoryField.input.appendChild(option);
-      });
-    }
-
-    form.addEventListener("submit", event=>{
-      event.preventDefault();
-      if(!form.reportValidity()) return;
-
-      const suggestion = {
-        id:"draft-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8),
-        name:nameField.input.value.trim(),
-        category:categoryField.input.value,
-        address:addressField.input.value.trim(),
-        policySource:policyField.input.value.trim(),
-        petPolicy:"unconfirmed",
-        status:"local-draft",
-        createdAt:new Date().toISOString()
-      };
-
-      try{
-        const previous = JSON.parse(localStorage.getItem(PD_PLACE_SUGGESTION_KEY) || "[]");
-        const drafts = Array.isArray(previous) ? previous.slice(-49) : [];
-        drafts.push(suggestion);
-        localStorage.setItem(PD_PLACE_SUGGESTION_KEY, JSON.stringify(drafts));
-        message.textContent = pdUx("saved") + " " + pdUx("localOnly");
-        form.reset();
-        updateOptions();
-        setTimeout(closeForm, 2600);
-      }catch(error){
-        console.warn("Could not save local place draft:", error);
-        message.textContent = pdUx("required");
-      }
-    });
-
-    overlay._pdUpdateText = updateText;
-    overlay._pdUpdateOptions = updateOptions;
-    overlay._pdOpen = ()=>{
-      updateText();
-      updateOptions();
-      overlay.classList.add("open");
-      document.body.classList.add("pd-place-suggestion-open");
-      nameField.input.focus();
-    };
-  }
-
-  const originalClick = addButton.onclick;
-  addButton.onclick = function(event){
-    const selectedCategory = typeof cat !== "undefined" ? cat : document.querySelector(".cat.active")?.dataset.cat;
-    if(selectedCategory === "events"){
-      if(typeof originalClick === "function") return originalClick.call(addButton, event);
-      return;
-    }
-    event?.preventDefault();
-    overlay._pdOpen?.();
-  };
-
-  window.addEventListener("petsdogue:languagechange", ()=>{
-    overlay._pdUpdateText?.();
-    overlay._pdUpdateOptions?.();
-  });
-}
-
 function pdInstallCompactFilterBar(){
   const root = document.getElementById("pdCategoryGroups");
   const tabs = root?.querySelector(".pd-category-group-tabs");
@@ -6448,9 +6291,112 @@ function pdInstallNextControlsStyles(){
   document.head.appendChild(style);
 }
 
+function pdInstallApprovedCardFinish(){
+  if(document.getElementById("pd-approved-card-final-20261129")) return;
+  const style=document.createElement("style");
+  style.id="pd-approved-card-final-20261129";
+  style.textContent=`
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-card-media .pd-category-photo-badge{
+      position:absolute!important;z-index:7!important;top:10px!important;left:10px!important;
+      display:inline-flex!important;align-items:center!important;justify-content:center!important;
+      max-width:calc(100% - 72px)!important;min-height:38px!important;padding:7px 13px!important;
+      overflow:hidden!important;border:1px solid rgba(17,17,17,.35)!important;border-radius:999px!important;
+      background:#ffd75b!important;color:#111!important;box-shadow:0 2px 8px rgba(0,0,0,.22)!important;
+      font:900 13px/1.1 Arial,Helvetica,sans-serif!important;text-overflow:ellipsis!important;white-space:nowrap!important
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card[data-policy-state="yes"] .pd-category-photo-badge{
+      background:#54ef0b!important;border-color:#309d13!important;color:#071007!important
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card[data-policy-state="no"] .pd-category-photo-badge{
+      background:#f04452!important;border-color:#c61628!important;color:#fff!important
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row{
+      display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;min-width:0!important
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row h2{
+      flex:1 1 auto!important;min-width:0!important;margin:0!important;overflow-wrap:anywhere!important
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row .heart{
+      position:relative!important;inset:auto!important;flex:0 0 42px!important;width:42px!important;height:42px!important;
+      min-width:42px!important;min-height:42px!important;margin:0!important;padding:0!important;
+      border:0!important;border-radius:0!important;background:transparent!important;color:#ed1b35!important;
+      box-shadow:none!important;font-size:32px!important;line-height:1!important
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row .heart.on{color:#ed1b35!important}
+    @media(max-width:600px){
+      main.page.pd-final-page #cards .card.pd-venue-card .pd-card-media .pd-category-photo-badge{
+        top:8px!important;left:8px!important;min-height:34px!important;padding:6px 10px!important;font-size:12px!important
+      }
+      main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row .heart{
+        flex-basis:38px!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;font-size:29px!important
+      }
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+function pdInstallReferenceCardLayout(){
+  if(document.getElementById("pd-reference-card-layout-20261130")) return;
+  const style=document.createElement("style");
+  style.id="pd-reference-card-layout-20261130";
+  style.textContent=`
+    main.page.pd-final-page .pd-final-results-layout{grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-auto-flow:row!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card{grid-column:span 6!important;grid-row:auto!important;order:0!important;align-self:stretch!important;width:auto!important;min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;border:2px solid #138b43!important;border-radius:17px!important;background:#f6f0e5!important;color:#171717!important;box-shadow:0 2px 0 rgba(0,0,0,.12),0 5px 12px rgba(0,0,0,.12)!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card[data-policy-state="unknown"]{border-color:#d69b00!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card[data-policy-state="no"]{border-color:#de2337!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card::before,main.page.pd-final-page #cards>.card.pd-venue-card::after{content:none!important;display:none!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-media{position:relative!important;display:block!important;flex:0 0 auto!important;width:calc(100% - 12px)!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1.27/1!important;margin:6px auto 0!important;overflow:hidden!important;border:1px solid #171717!important;border-radius:12px!important;background:#ddd!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-media .card-bg,main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-media .card-photo{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;flex:none!important;object-fit:cover!important;border-radius:0!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-media .card-bg{z-index:0!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-media .card-photo{z-index:1!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-category-photo-badge{position:absolute!important;z-index:7!important;top:7px!important;left:7px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;max-width:calc(100% - 16px)!important;min-height:27px!important;padding:5px 10px!important;overflow:hidden!important;border:1px solid rgba(0,0,0,.28)!important;border-radius:999px!important;background:#ffd75b!important;color:#111!important;box-shadow:0 2px 5px rgba(0,0,0,.2)!important;font:900 11px/1.05 Arial,Helvetica,sans-serif!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card[data-policy-state="yes"] .pd-category-photo-badge{background:#54ef0b!important;border-color:#309d13!important;color:#071007!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card[data-policy-state="no"] .pd-category-photo-badge{background:#f04452!important;border-color:#c61628!important;color:#fff!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-gallery{position:absolute!important;z-index:4!important;right:0!important;bottom:0!important;left:0!important;min-height:30px!important;padding:5px 7px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;background:linear-gradient(transparent,rgba(0,0,0,.76))!important;color:#fff!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-dots{gap:5px!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-dot{flex-basis:8px!important;width:8px!important;height:8px!important;min-width:8px!important;min-height:8px!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-count{padding:3px 7px!important;font-size:9px!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .card-body{position:relative!important;inset:auto!important;z-index:2!important;display:flex!important;flex:1 1 auto!important;flex-direction:column!important;justify-content:flex-start!important;gap:6px!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:8px!important;background:#f6f0e5!important;color:#171717!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-venue-title-row{display:flex!important;align-items:center!important;gap:4px!important;width:100%!important;min-width:0!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-venue-title-row h2{flex:1 1 auto!important;min-width:0!important;margin:0!important;color:#153c27!important;font:900 clamp(14px,4.2vw,20px)/1.06 Arial,Helvetica,sans-serif!important;letter-spacing:-.02em!important;overflow-wrap:anywhere!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-venue-title-row .heart{position:static!important;inset:auto!important;flex:0 0 32px!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#ed1b35!important;box-shadow:none!important;font-size:26px!important;line-height:1!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-venue-title-row .heart.on{color:#ed1b35!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .address{display:flex!important;align-items:flex-start!important;gap:5px!important;min-width:0!important;margin:0!important;padding:0!important;color:#20201d!important;font:400 10px/1.25 Arial,Helvetica,sans-serif!important;overflow:visible!important;white-space:normal!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .address span{display:block!important;min-width:0!important;overflow-wrap:anywhere!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-address-pin{flex:0 0 15px!important;width:15px!important;height:15px!important;margin-top:1px!important;fill:none!important;stroke:#111!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .meta{display:flex!important;align-items:center!important;gap:5px!important;min-width:0!important;margin:0!important;padding:0!important;color:#171717!important;font:850 11px/1.15 Arial,Helvetica,sans-serif!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pet-row,main.page.pd-final-page #cards>.card.pd-venue-card .pd-community-state{display:none!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-question{margin:2px 0 0!important;padding-top:6px!important;border-top:1px solid rgba(17,17,17,.24)!important;color:#171717!important;font:850 11px/1.15 Arial,Helvetica,sans-serif!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:6px!important;min-width:0!important;margin:0!important;padding:0 0 6px!important;border:0!important;border-bottom:1px solid rgba(17,17,17,.24)!important;background:transparent!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-btn{display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:100%!important;min-width:0!important;min-height:29px!important;height:auto!important;margin:0!important;padding:4px!important;border:1.5px solid!important;border-radius:9px!important;box-shadow:none!important;font:850 11px/1.05 Arial,Helvetica,sans-serif!important;white-space:nowrap!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-btn.yes{border-color:#128143!important;background:#e7f5e7!important;color:#075d2b!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-btn.no{border-color:#de2337!important;background:#ffebec!important;color:#b3091f!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-number{display:inline-grid!important;place-items:center!important;min-width:16px!important;height:16px!important;padding:0 4px!important;border-radius:999px!important;background:rgba(0,0,0,.08)!important;color:inherit!important;font-size:9px!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-count{display:none!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .actions{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;min-width:0!important;margin:0!important;padding:0!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .actions button{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;width:100%!important;min-width:0!important;min-height:31px!important;height:auto!important;margin:0!important;padding:5px 2px!important;border:0!important;border-bottom:1px solid rgba(17,17,17,.18)!important;border-radius:0!important;background:transparent!important;color:#171717!important;box-shadow:none!important;font:750 11px/1.1 Arial,Helvetica,sans-serif!important;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .actions button:last-child{border-bottom:0!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .actions button::after{content:"›";margin-left:auto;font-size:17px;line-height:1}
+    main.page.pd-final-page #cards>.card.pd-venue-card .actions [data-route]{border:0!important;background:transparent!important;color:#171717!important;box-shadow:none!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-google-pin{font-size:14px!important}
+    @media(max-width:600px){
+      main.page.pd-final-page .pd-final-results-layout{grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:7px!important}
+      main.page.pd-final-page #cards>.card.pd-venue-card:first-child{grid-column:span 6!important;grid-row:auto!important;order:0!important;min-height:0!important}
+      main.page.pd-final-page #cards>.card.pd-venue-card .card-body{gap:5px!important;padding:7px!important}
+      main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-question{font-size:10px!important}
+      main.page.pd-final-page #cards>.card.pd-venue-card .address{font-size:9.5px!important}
+      main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-btn{min-height:27px!important;font-size:10px!important}
+      main.page.pd-final-page #cards>.card.pd-venue-card .actions button{min-height:29px!important;font-size:10px!important}
+    }
+    @media(prefers-reduced-motion:reduce){main.page.pd-final-page #cards>.card.pd-venue-card{transition:none!important}}
+  `;
+  document.head.appendChild(style);
+}
+
 function pdBoot(){
   pdInstallApprovedCardFinish();
   pdInstallStyles();
+  pdInstallReferenceCardLayout();
   pdInstallPlacesLayout();
   pdInstallNextControlsStyles();
   pdInstallCategoryGroups();
@@ -6502,3 +6448,4 @@ window.addEventListener(
 
   }
 );
+
