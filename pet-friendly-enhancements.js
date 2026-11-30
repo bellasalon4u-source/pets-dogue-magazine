@@ -2866,7 +2866,7 @@ function pdRenderSelectedPhotos(){
   }
 
   count.textContent =
-    `${pdSelectedPhotos.length}/${PD_MAX_SELECTED_P.  HOTOS} ${pdT("selected")}`;
+    `${pdSelectedPhotos.length}/${PD_MAX_SELECTED_PHOTOS} ${pdT("selected")}`;
 
   preview.innerHTML =
     pdSelectedPhotos
@@ -3991,7 +3991,8 @@ function(place){
     ){
 
       return{
-        confirmed:true,
+        confirmed:false,
+        partial:true,
         value:"inside",
         text:
           t(
@@ -4006,7 +4007,8 @@ function(place){
     ){
 
       return{
-        confirmed:true,
+        confirmed:false,
+        partial:true,
         value:"outside",
         text:
           t(
@@ -4122,70 +4124,30 @@ function(){
   
     
 
-  const mode =
-    document
-      .getElementById(
-        "sort"
-      )
-      ?.value ||
-    "distance";
+  const policyRank = place=>{
+    const policy = policyInfo(place);
+    if(policy.rejected) return 2;
+    if(policy.confirmed) return 0;
+    return 1;
+  };
 
-  list.sort(
-    (a,b)=>{
-
-      const ap =
-        policyInfo(a);
-
-      const bp =
-        policyInfo(b);
-
-      if(
-        ap.confirmed !==
-        bp.confirmed
-      ){
-
-        return ap.confirmed
-          ? -1
-          : 1;
-
-      }
-
-      if(
-        mode ===
-        "rating"
-      ){
-
-        const difference =
-          (
-            b.rating ||
-            0
-          ) -
-          (
-            a.rating ||
-            0
-          );
-
-        if(difference){
-
-          return difference;
-
-        }
-
-      }
-
-      return (
-        (
-          a.distance ??
-          999999
-        ) -
-        (
-          b.distance ??
-          999999
-        )
-      );
-
+  const distanceValue = place=>{
+    if(place.distance === null || place.distance === undefined || place.distance === ""){
+      return Number.POSITIVE_INFINITY;
     }
-  );
+    const distance = Number(place.distance);
+    return Number.isFinite(distance) ? distance : Number.POSITIVE_INFINITY;
+  };
+
+  list.sort((a,b)=>{
+    const statusDifference = policyRank(a) - policyRank(b);
+    if(statusDifference) return statusDifference;
+
+    const distanceDifference = distanceValue(a) - distanceValue(b);
+    if(Number.isFinite(distanceDifference) && distanceDifference) return distanceDifference;
+
+    return String(a.name || "").localeCompare(String(b.name || ""));
+  });
 
   return list;
 
@@ -6241,7 +6203,9 @@ function pdInstallNextControlsStyles(){
     ".pd-event-add-wrap .map-add{min-height:46px!important;border-radius:999px!important}",
     ".discovery .categories[hidden]{display:none!important}",
     ".pd-compact-filter-bar{display:block!important;width:100%;margin:7px 0 2px!important;padding:0!important;min-width:0;position:relative;z-index:1100}",
-    ".pd-compact-filter-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;width:100%;align-items:start}",
+    ".pd-compact-filter-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%;align-items:start}",
+    ".pd-compact-policy,.pd-compact-sort{display:none!important}",
+    "main.page.pd-final-page #more[hidden]{display:none!important}",
     ".pd-compact-control{position:relative;min-width:0;flex:initial!important}",
     ".pd-compact-trigger{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:100%!important;min-width:0!important;min-height:46px!important;padding:0 9px!important;border:1.5px solid #171717!important;border-radius:16px!important;background:#fffdf8!important;color:#111!important;box-shadow:0 2px 5px rgba(0,0,0,.08)!important;font-size:12px!important;font-weight:900!important;white-space:nowrap!important;overflow:hidden!important}",
     ".pd-compact-trigger:focus-visible{outline:3px solid #1d78f2!important;outline-offset:2px!important}",
@@ -6349,7 +6313,7 @@ function pdInstallReferenceCardLayout(){
     main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-media .card-bg,main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-media .card-photo{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;flex:none!important;object-fit:cover!important;border-radius:0!important}
     main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-media .card-bg{z-index:0!important}
     main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-media .card-photo{z-index:1!important}
-    main.page.pd-final-page #cards>.card.pd-venue-card .pd-category-photo-badge{position:absolute!important;z-index:7!important;top:7px!important;left:7px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;max-width:calc(100% - 16px)!important;min-height:27px!important;padding:5px 10px!important;overflow:hidden!important;border:1px solid rgba(0,0,0,.28)!important;border-radius:999px!important;background:#ffd75b!important;color:#111!important;box-shadow:0 2px 5px rgba(0,0,0,.2)!important;font:900 11px/1.05 Arial,Helvetica,sans-serif!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-category-photo-badge{position:absolute!important;z-index:7!important;top:7px!important;left:7px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;max-width:calc(100% - 16px)!important;min-height:27px!important;padding:5px 10px!important;overflow:hidden!important;border:1px solid rgba(0,0,0,.28)!important;border-radius:999px!important;background:#ffd75b!important;color:#111!important;box-shadow:0 2px 5px rgba(0,0,0,.2)!important;font:900 11px/1.05 Arial,Helvetica,sans-serif!important;text-overflow:ellipsis!important;text-transform:uppercase!important;white-space:nowrap!important}
     main.page.pd-final-page #cards>.card.pd-venue-card[data-policy-state="yes"] .pd-category-photo-badge{background:#54ef0b!important;border-color:#309d13!important;color:#071007!important}
     main.page.pd-final-page #cards>.card.pd-venue-card[data-policy-state="no"] .pd-category-photo-badge{background:#f04452!important;border-color:#c61628!important;color:#fff!important}
     main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-gallery{position:absolute!important;z-index:4!important;right:0!important;bottom:0!important;left:0!important;min-height:30px!important;padding:5px 7px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;background:linear-gradient(transparent,rgba(0,0,0,.76))!important;color:#fff!important}
@@ -6385,6 +6349,7 @@ function pdInstallReferenceCardLayout(){
          The desktop display:contents layout otherwise lets the parent 12-column
          grid squeeze early cards into leftover tracks beside the map/help panel. */
       main.page.pd-final-page #cards{display:grid!important;grid-column:1/-1!important;grid-row:auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;align-items:stretch!important;width:100%!important;min-width:0!important}
+      main.page.pd-final-page #cards>.empty{grid-column:1/-1!important;width:100%!important;min-width:0!important}
       main.page.pd-final-page #cards>.card.pd-venue-card{grid-column:auto!important;grid-row:auto!important;order:0!important;align-self:stretch!important;width:100%!important;min-width:0!important;min-height:0!important}
       main.page.pd-final-page #cards>.card.pd-venue-card:first-child{grid-column:auto!important;grid-row:auto!important;order:0!important;min-height:0!important}
       main.page.pd-final-page #cards>.card.pd-venue-card .card-body{gap:5px!important;padding:7px!important}
@@ -6454,4 +6419,3 @@ window.addEventListener(
   }
 );
 
-    
