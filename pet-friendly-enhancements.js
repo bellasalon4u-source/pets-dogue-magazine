@@ -2536,7 +2536,7 @@ function pdUpdatePhotoModalText(){
 
   const q =
     id=>
-      <script src="/pet-friendly-enhancements.js?v=20261201-restored-js-2"></script>
+            document.getElementById(
         id
       );
 
