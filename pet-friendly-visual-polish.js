@@ -1,207 +1,107 @@
 (function(){
-  "use strict";
-
-  if(window.__pdVisualPolish20261201) return;
-  window.__pdVisualPolish20261201 = true;
-
-  const translations = {
-    en:{all:"All venues",pet:"Pet-friendly only"},
-    uk:{all:"Усі заклади",pet:"Лише pet-friendly"},
-    ru:{all:"Все заведения",pet:"Только pet-friendly"},
-    fr:{all:"Tous les lieux",pet:"Pet-friendly uniquement"},
-    de:{all:"Alle Orte",pet:"Nur pet-friendly"},
-    es:{all:"Todos los lugares",pet:"Solo pet-friendly"},
-    it:{all:"Tutti i luoghi",pet:"Solo pet-friendly"},
-    pt:{all:"Todos os locais",pet:"Apenas pet-friendly"},
-    nl:{all:"Alle locaties",pet:"Alleen pet-friendly"},
-    pl:{all:"Wszystkie miejsca",pet:"Tylko pet-friendly"},
-    cs:{all:"Všechna místa",pet:"Pouze pet-friendly"},
-    sk:{all:"Všetky miesta",pet:"Iba pet-friendly"},
-    hu:{all:"Minden hely",pet:"Csak pet-friendly"},
-    ro:{all:"Toate locurile",pet:"Doar pet-friendly"},
-    bg:{all:"Всички места",pet:"Само pet-friendly"},
-    el:{all:"Όλα τα μέρη",pet:"Μόνο pet-friendly"},
-    sv:{all:"Alla platser",pet:"Endast pet-friendly"},
-    da:{all:"Alle steder",pet:"Kun pet-friendly"},
-    no:{all:"Alle steder",pet:"Kun pet-friendly"},
-    fi:{all:"Kaikki paikat",pet:"Vain pet-friendly"},
-    tr:{all:"Tüm mekanlar",pet:"Yalnızca pet-friendly"},
-    ar:{all:"كل الأماكن",pet:"الأماكن الصديقة للحيوانات فقط"},
-    hi:{all:"सभी जगहें",pet:"केवल pet-friendly"}
-  };
-
-  const aliases = {ua:"uk",cz:"cs",gr:"el",se:"sv",dk:"da"};
-
-  function language(){
-    const raw = String(document.documentElement.lang || "en")
-      .toLowerCase()
-      .split("-")[0];
-    return aliases[raw] || raw;
-  }
-
-  function labels(){
-    return translations[language()] || translations.en;
-  }
-
-  function addFilterOptions(){
-    const select = document.getElementById("sort");
-    if(!select) return;
-
-    const text = labels();
-
-    let allOption = select.querySelector('[value="__pd_all_venues"]');
-    if(!allOption){
-      allOption = document.createElement("option");
-      allOption.value = "__pd_all_venues";
-      allOption.dataset.pdFilterOption = "all";
-      select.appendChild(allOption);
-    }
-    allOption.textContent = text.all;
-
-    let petOption = select.querySelector('[value="__pd_pet_friendly"]');
-    if(!petOption){
-      petOption = document.createElement("option");
-      petOption.value = "__pd_pet_friendly";
-      petOption.dataset.pdFilterOption = "pet";
-      select.appendChild(petOption);
-    }
-    petOption.textContent = text.pet;
-
-    if(select.dataset.pdFilterOptionsReady !== "true"){
-      select.dataset.pdFilterOptionsReady = "true";
-
-      select.addEventListener("change", event=>{
-        const value = event.currentTarget.value;
-        if(value !== "__pd_all_venues" && value !== "__pd_pet_friendly") return;
-
-        const policy = value === "__pd_pet_friendly" ? "allowed" : "all";
-        const filter = document.querySelector(
-          `#petPolicyFilters [data-policy-filter="${policy}"]`
-        );
-
-        if(filter && !filter.classList.contains("active")){
-          filter.click();
-        }
-      });
-    }
-
-    select.dispatchEvent(new Event("change", {bubbles:true}));
-  }
-
-  function updatePolicyLabels(){
-    const text = labels();
-    const allButton = document.querySelector(
-      '#petPolicyFilters [data-policy-filter="all"]'
-    );
-    const petButton = document.querySelector(
-      '#petPolicyFilters [data-policy-filter="allowed"]'
-    );
-
-    if(allButton) allButton.textContent = text.all;
-    if(petButton) petButton.textContent = text.pet;
-
-    addFilterOptions();
-  }
-
-  function updateAddButtons(){
-    const activeCategory = document.querySelector(
-      ".categories .cat.active[data-cat]"
-    )?.dataset.cat;
-
-    const eventsSelected = activeCategory === "events";
-
-    ["addTop","addMap"].forEach(id=>{
-      const button = document.getElementById(id);
-      if(button) button.hidden = !eventsSelected;
-    });
-  }
-
-  function updateCardIcons(){
-    document.querySelectorAll("#cards .pd-venue-card .actions [data-route]")
-      .forEach(button=>button.classList.add("pd-polish-route-action"));
-
-    document.querySelectorAll("#cards .pd-venue-card .actions [data-site]")
-      .forEach(button=>{
-        const isGoogleMaps = /google maps/i.test(button.textContent || "");
-        button.classList.toggle("pd-polish-maps-action", isGoogleMaps);
-      });
-  }
-
-  function install(){
-    if(!document.getElementById("pd-visual-polish-style-20261201")){
-      const style = document.createElement("style");
-      style.id = "pd-visual-polish-style-20261201";
-      style.textContent = `
-        /* Page title: clear, bright red. */
-        .pd-final-page .copy h1{
-          color:#e51f3f!important;
-        }
-
-        /* Search input and location button use the available row width.
-           Remove the duplicate green location caption; keep the radius. */
-        .pd-final-page .search-row{
-          grid-template-columns:minmax(0,1fr) 54px!important;
-          gap:8px!important;
-          width:100%!important;
-        }
-        .pd-final-page .search-row #addTop{
-          display:none!important;
-        }
-        .pd-final-page .location-ok{
-          display:none!important;
-        }
-
-        /* Brighter category outline; hide the three decorative page dots. */
-        .pd-final-page .pd-compact-category > .pd-compact-trigger,
-        .pd-final-page .pd-category-group-tab,
-        .pd-final-page .pd-category-group-subfilter{
-          border-color:#c99729!important;
-        }
-        .pd-final-page .pd-compact-category > .pd-compact-trigger{
-          border-width:2px!important;
-        }
-        .pd-final-page .pd-category-dots{
-          display:none!important;
-        }
-
-        /* Keep just the two requested policy choices. */
-        #petPolicyFilters [data-policy-filter="unknown"],
-        #petPolicyFilters [data-policy-filter="prohibited"]{
-          display:none!important;
-        }
-        #petPolicyFilters .pet-policy-filter-label{
-          color:#111!important;
-          font-weight:900!important;
-        }
-        #petPolicyFilters [data-policy-filter="all"].active{
-          background:#171717!important;
-          border-color:#171717!important;
-          color:#fff!important;
-        }
-        #petPolicyFilters [data-policy-filter="allowed"].active{
-          background:#168443!important;
-          border-color:#087238!important;
-          color:#fff!important;
-        }
-
-        /* Smaller blue full-screen map control. Map and help panel layout stay intact. */
-        .pd-final-page #mapFull.map-full{
-          width:38px!important;
-          height:38px!important;
-          min-width:38px!important;
-          min-height:38px!important;
-          border-radius:11px!important;
-          font-size:21px!important;
-          box-shadow:0 3px 10px rgba(0,75,190,.3)!important;
-        }
-
-        /* Compact, vivid Yes / No controls on the place cards. */
-        .pd-final-page #cards .pd-venue-card .pd-vote-btn{
-          min-height:34px!important;
-          height:34px!important;
-          padding:0 7px!important;
-          border-width:1.5px!important;
-          border-radius:9px!important;
-          font-size:11px!important;
-        }
-        .pd-final-page #
+"use strict";
+if(window.__pdVisualPolish20261201)return;
+window.__pdVisualPolish20261201=true;
+const translations={
+en:{all:"All venues",pet:"Pet-friendly only"},uk:{all:"Усі заклади",pet:"Лише pet-friendly"},ru:{all:"Все заведения",pet:"Только pet-friendly"},
+fr:{all:"Tous les lieux",pet:"Pet-friendly uniquement"},de:{all:"Alle Orte",pet:"Nur pet-friendly"},es:{all:"Todos los lugares",pet:"Solo pet-friendly"},
+it:{all:"Tutti i luoghi",pet:"Solo pet-friendly"},pt:{all:"Todos os locais",pet:"Apenas pet-friendly"},nl:{all:"Alle locaties",pet:"Alleen pet-friendly"},
+pl:{all:"Wszystkie miejsca",pet:"Tylko pet-friendly"},cs:{all:"Všechna místa",pet:"Pouze pet-friendly"},sk:{all:"Všetky miesta",pet:"Iba pet-friendly"},
+hu:{all:"Minden hely",pet:"Csak pet-friendly"},ro:{all:"Toate locurile",pet:"Doar pet-friendly"},bg:{all:"Всички места",pet:"Само pet-friendly"},
+el:{all:"Όλα τα μέρη",pet:"Μόνο pet-friendly"},sv:{all:"Alla platser",pet:"Endast pet-friendly"},da:{all:"Alle steder",pet:"Kun pet-friendly"},
+no:{all:"Alle steder",pet:"Kun pet-friendly"},fi:{all:"Kaikki paikat",pet:"Vain pet-friendly"},tr:{all:"Tüm mekanlar",pet:"Yalnızca pet-friendly"},
+ar:{all:"كل الأماكن",pet:"الأماكن الصديقة للحيوانات فقط"},hi:{all:"सभी जगहें",pet:"केवल pet-friendly"}
+};
+const aliases={ua:"uk",cz:"cs",gr:"el",se:"sv",dk:"da"};
+function labels(){const raw=String(document.documentElement.lang||"en").toLowerCase().split("-")[0];return translations[aliases[raw]||raw]||translations.en;}
+function addFilterOptions(){
+ const select=document.getElementById("sort");if(!select)return;
+ const text=labels();
+ let all=select.querySelector('[value="__pd_all_venues"]');
+ if(!all){all=document.createElement("option");all.value="__pd_all_venues";select.appendChild(all);}
+ all.textContent=text.all;
+ let pet=select.querySelector('[value="__pd_pet_friendly"]');
+ if(!pet){pet=document.createElement("option");pet.value="__pd_pet_friendly";select.appendChild(pet);}
+ pet.textContent=text.pet;
+ if(select.dataset.pdFilterOptionsReady!=="true"){
+  select.dataset.pdFilterOptionsReady="true";
+  select.addEventListener("change",event=>{
+   const value=event.currentTarget.value;
+   if(value!=="__pd_all_venues"&&value!=="__pd_pet_friendly")return;
+   const key=value==="__pd_pet_friendly"?"allowed":"all";
+   const filter=document.querySelector('#petPolicyFilters [data-policy-filter="'+key+'"]');
+   if(filter&&!filter.classList.contains("active"))filter.click();
+  });
+ }
+ select.dispatchEvent(new Event("change",{bubbles:true}));
+}
+function updatePolicyLabels(){
+ const text=labels();
+ const all=document.querySelector('#petPolicyFilters [data-policy-filter="all"]');
+ const pet=document.querySelector('#petPolicyFilters [data-policy-filter="allowed"]');
+ if(all)all.textContent=text.all;
+ if(pet)pet.textContent=text.pet;
+ addFilterOptions();
+}
+function updateAddButtons(){
+ const active=document.querySelector(".categories .cat.active[data-cat]")?.dataset.cat;
+ ["addTop","addMap"].forEach(id=>{const button=document.getElementById(id);if(button)button.hidden=active!=="events";});
+}
+function updateCardIcons(){
+ document.querySelectorAll("#cards .pd-venue-card .actions [data-route]").forEach(button=>button.classList.add("pd-polish-route-action"));
+ document.querySelectorAll("#cards .pd-venue-card .actions [data-site]").forEach(button=>button.classList.toggle("pd-polish-maps-action",/google maps/i.test(button.textContent||"")));
+}
+function install(){
+ if(!document.getElementById("pd-visual-polish-style-20261201")){
+  const style=document.createElement("style");
+  style.id="pd-visual-polish-style-20261201";
+  style.textContent=[
+   ".pd-final-page .copy h1{color:#e51f3f!important}",
+   ".pd-final-page .search-row{grid-template-columns:minmax(0,1fr) 54px!important;gap:8px!important;width:100%!important}",
+   ".pd-final-page .search-row #addTop{display:none!important}",
+   ".pd-final-page .location-ok{display:none!important}",
+   ".pd-final-page .pd-compact-category>.pd-compact-trigger,.pd-final-page .pd-category-group-tab,.pd-final-page .pd-category-group-subfilter{border-color:#c99729!important}",
+   ".pd-final-page .pd-compact-category>.pd-compact-trigger{border-width:2px!important}",
+   ".pd-final-page .pd-category-dots{display:none!important}",
+   "#petPolicyFilters [data-policy-filter=unknown],#petPolicyFilters [data-policy-filter=prohibited]{display:none!important}",
+   "#petPolicyFilters .pet-policy-filter-label{color:#111!important;font-weight:900!important}",
+   '#petPolicyFilters [data-policy-filter="all"].active{background:#171717!important;border-color:#171717!important;color:#fff!important}',
+   '#petPolicyFilters [data-policy-filter="allowed"].active{background:#168443!important;border-color:#087238!important;color:#fff!important}',
+   ".pd-final-page #mapFull.map-full{width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;border-radius:11px!important;font-size:21px!important;box-shadow:0 3px 10px rgba(0,75,190,.3)!important}",
+   ".pd-final-page #cards .pd-venue-card .pd-vote-btn{min-height:34px!important;height:34px!important;padding:0 7px!important;border-width:1.5px!important;border-radius:9px!important;font-size:11px!important}",
+   ".pd-final-page #cards .pd-venue-card .pd-vote-btn.yes{border-color:#087a3b!important;background:#dff5e7!important;color:#075d2e!important}",
+   ".pd-final-page #cards .pd-venue-card .pd-vote-btn.no{border-color:#d51f3a!important;background:#ffe5e9!important;color:#ad1028!important}",
+   ".pd-final-page #cards .pd-venue-card .actions{display:flex!important;flex-direction:column!important;gap:0!important;width:100%!important;margin-top:3px!important}",
+   ".pd-final-page #cards .pd-venue-card .actions button[data-rules]{display:none!important}",
+   ".pd-final-page #cards .pd-venue-card .actions button[data-route],.pd-final-page #cards .pd-venue-card .actions button[data-site],.pd-final-page #cards .pd-venue-card .actions button.booking,.pd-final-page #cards .pd-venue-card .actions button[data-call]{display:flex!important;align-items:center!important;width:100%!important;min-height:32px!important;padding:5px 3px!important;border:0!important;border-bottom:1px solid #191919!important;border-radius:0!important;background:transparent!important;color:#171717!important;box-shadow:none!important;font-size:11px!important;text-align:left!important}",
+   ".pd-final-page #cards .pd-venue-card .actions button:last-child{border-bottom:0!important}",
+   ".pd-final-page #cards .pd-venue-card .actions .pd-polish-route-action:before{content:'➤';margin-right:8px;color:#4285f4;font-size:15px}",
+   ".pd-final-page #cards .pd-venue-card .actions .pd-polish-maps-action:before{content:'';display:inline-block;flex:0 0 13px;width:13px;height:17px;margin:0 9px 0 1px;border-radius:80% 80% 80% 0;background:linear-gradient(135deg,#4285f4 0 28%,#34a853 28% 53%,#fbbc05 53% 76%,#ea4335 76%);transform:rotate(-45deg)}",
+   ".pd-final-page #cards .pd-venue-card .actions button:after{margin-left:auto!important}",
+   "#detailOverlay{align-items:center!important;padding:calc(env(safe-area-inset-top,0px) + 8px) 10px calc(env(safe-area-inset-bottom,0px) + 8px)!important}",
+   "#detailOverlay .modal{width:min(560px,100%)!important;max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 16px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:14px!important}",
+   "#detailOverlay .modal-head{position:sticky!important;top:-14px!important;z-index:2!important;padding:8px 0 6px!important;background:var(--cream,#f4efe4)!important}",
+   "#detailOverlay .modal h2{font-size:clamp(25px,8vw,38px)!important;line-height:1.02!important;overflow-wrap:anywhere!important}",
+   "#detailOverlay .detail-photo{height:min(32dvh,240px)!important;min-height:120px!important;object-fit:cover!important}",
+   "#detailOverlay .detail-actions{gap:7px!important;margin-top:12px!important}",
+   "#detailOverlay .detail-actions button{min-height:40px!important;padding:0 12px!important;font-size:14px!important}",
+   "@media(max-width:600px){.pd-final-page .search-row{gap:6px!important}.pd-final-page .search-row .search-box{min-width:0!important}.pd-final-page .search-row #locBtn{width:48px!important;height:48px!important;min-width:48px!important}.pd-final-page #cards .pd-venue-card .pd-vote-btn{min-height:31px!important;height:31px!important;font-size:10px!important}}",
+   "@media(prefers-reduced-motion:reduce){#detailOverlay .modal{scroll-behavior:auto!important}}"
+  ].join("\n");
+  document.head.appendChild(style);
+ }
+ updatePolicyLabels();updateAddButtons();updateCardIcons();
+ document.addEventListener("click",event=>{
+  if(event.target.closest(".categories .cat[data-cat],.pd-category-group-tab,.pd-category-group-subfilter"))setTimeout(updateAddButtons,0);
+ });
+ const cards=document.getElementById("cards");
+ if(cards&&!cards.dataset.pdPolishObserver){
+  cards.dataset.pdPolishObserver="true";
+  new MutationObserver(updateCardIcons).observe(cards,{childList:true,subtree:true});
+ }
+ window.addEventListener("petsdogue:languagechange",()=>setTimeout(updatePolicyLabels,0));
+ new MutationObserver(()=>setTimeout(updatePolicyLabels,0)).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",install,{once:true});
+else install();
+})();
