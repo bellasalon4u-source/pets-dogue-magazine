@@ -6532,3 +6532,298 @@ window.addEventListener(
   }
 );
 
+(function(){
+  if(window.__pdAuditFixes20261201) return;
+  window.__pdAuditFixes20261201 = true;
+
+  const style = document.createElement("style");
+  style.id = "pd-audit-fixes-20261201";
+  style.textContent = `
+    /* Keep category and policy menus above the map controls. */
+    .pd-compact-filter-bar.pd-audit-menu-open{
+      position:relative!important;
+      z-index:30000!important
+    }
+    .pd-compact-filter-bar .pd-compact-menu{
+      z-index:30001!important;
+      max-height:min(44dvh,360px)!important;
+      overflow-x:hidden!important;
+      overflow-y:auto!important;
+      overscroll-behavior:contain!important
+    }
+
+    /* Keep long addresses from making phone cards excessively tall. */
+    @media(max-width:850px){
+      #cards .pd-venue-card .address span{
+        display:-webkit-box!important;
+        overflow:hidden!important;
+        -webkit-box-orient:vertical!important;
+        -webkit-line-clamp:4!important;
+        overflow-wrap:anywhere!important
+      }
+    }
+
+    /* Hide the floating help bubble only while it covers a venue card. */
+    .pd-audit-help-covered{
+      visibility:hidden!important;
+      pointer-events:none!important
+    }
+  `;
+  document.head.appendChild(style);
+
+  const eventEmptyText = {
+    en:"No events found",
+    uk:"Подій не знайдено",
+    ru:"События не найдены",
+    fr:"Aucun événement trouvé",
+    de:"Keine Veranstaltungen gefunden",
+    es:"No se encontraron eventos",
+    it:"Nessun evento trovato",
+    pt:"Não foram encontrados eventos",
+    nl:"Geen evenementen gevonden",
+    pl:"Nie znaleziono wydarzeń",
+    cs:"Nebyly nalezeny žádné události",
+    sk:"Nenašli sa žiadne podujatia",
+    hu:"Nem találhatók események",
+    ro:"Nu au fost găsite evenimente",
+    bg:"Няма намерени събития",
+    el:"Δεν βρέθηκαν εκδηλώσεις",
+    sv:"Inga evenemang hittades",
+    da:"Ingen begivenheder fundet",
+    no:"Ingen arrangementer funnet",
+    fi:"Tapahtumia ei löytynyt",
+    tr:"Etkinlik bulunamadı",
+    ar:"لم يتم العثور على فعاليات",
+    hi:"कोई कार्यक्रम नहीं मिला"
+  };
+
+  const eventEmptyHint = {
+    en:"Try another area or add an event.",
+    uk:"Спробуйте інший район або додайте подію.",
+    ru:"Попробуйте другой район или добавьте событие.",
+    fr:"Essayez une autre zone ou ajoutez un événement.",
+    de:"Versuche ein anderes Gebiet oder füge eine Veranstaltung hinzu.",
+    es:"Prueba otra zona o añade un evento.",
+    it:"Prova un’altra zona o aggiungi un evento.",
+    pt:"Tente outra área ou adicione um evento.",
+    nl:"Probeer een andere buurt of voeg een evenement toe.",
+    pl:"Spróbuj innej okolicy lub dodaj wydarzenie.",
+    cs:"Zkuste jinou oblast nebo přidejte událost.",
+    sk:"Skúste inú oblasť alebo pridajte podujatie.",
+    hu:"Próbálj másik környéket vagy adj hozzá eseményt.",
+    ro:"Încearcă altă zonă sau adaugă un eveniment.",
+    bg:"Опитайте друг район или добавете събитие.",
+    el:"Δοκιμάστε άλλη περιοχή ή προσθέστε εκδήλωση.",
+    sv:"Prova ett annat område eller lägg till ett evenemang.",
+    da:"Prøv et andet område eller tilføj en begivenhed.",
+    no:"Prøv et annet område eller legg til et arrangement.",
+    fi:"Kokeile toista aluetta tai lisää tapahtuma.",
+    tr:"Başka bir bölge deneyin veya etkinlik ekleyin.",
+    ar:"جرّب منطقة أخرى أو أضف فعالية.",
+    hi:"दूसरा इलाका चुनें या कार्यक्रम जोड़ें।"
+  };
+
+  function currentLanguage(){
+    const value =
+      (window.aliases && window.lang && window.aliases[window.lang]) ||
+      window.lang ||
+      document.documentElement.lang ||
+      "en";
+    return String(value).toLowerCase();
+  }
+
+  function isEventsCategory(){
+    return document.querySelector(
+      ".categories .cat.active[data-cat='events']"
+    ) !== null;
+  }
+
+  function repairEventsEmptyState(){
+    if(!isEventsCategory()) return;
+
+    const empty = document.querySelector("#cards .empty");
+    if(!empty) return;
+
+    const language = currentLanguage();
+    const title = empty.querySelector("h2");
+    const hint = empty.querySelector("p");
+
+    if(title){
+      title.textContent = eventEmptyText[language] || eventEmptyText.en;
+    }
+    if(hint){
+      hint.textContent = eventEmptyHint[language] || eventEmptyHint.en;
+    }
+  }  function menuIsOpen(root){
+    return !!root.querySelector(
+      ".pd-compact-menu:not([hidden])"
+    );
+  }
+
+  function repairCategoryMenu(){
+    const root = document.querySelector(".pd-compact-filter-bar");
+    if(!root) return;
+
+    const open = menuIsOpen(root);
+    root.classList.toggle("pd-audit-menu-open", open);
+
+    root.querySelectorAll(".pd-compact-menu:not([hidden])").forEach(menu=>{
+      const trigger = menu.parentElement?.querySelector(".pd-compact-trigger");
+      if(!trigger) return;
+
+      const rect = trigger.getBoundingClientRect();
+      const width = Math.min(440, window.innerWidth - 24);
+      const height = Math.min(
+        Math.round(window.innerHeight * 0.44),
+        360
+      );
+      const left = Math.max(
+        12,
+        Math.min(rect.left, window.innerWidth - width - 12)
+      );
+      const top = Math.max(
+        8,
+        Math.min(rect.bottom + 7, window.innerHeight - height - 8)
+      );
+
+      menu.style.position = "fixed";
+      menu.style.left = `${left}px`;
+      menu.style.right = "auto";
+      menu.style.top = `${top}px`;
+      menu.style.width = `${width}px`;
+      menu.style.maxHeight = `${height}px`;
+    });
+
+    root.querySelectorAll(".pd-compact-menu[hidden]").forEach(menu=>{
+      menu.style.removeProperty("position");
+      menu.style.removeProperty("left");
+      menu.style.removeProperty("right");
+      menu.style.removeProperty("top");
+      menu.style.removeProperty("width");
+      menu.style.removeProperty("max-height");
+    });
+  }
+
+  function overlaps(a,b){
+    return (
+      a.left < b.right &&
+      a.right > b.left &&
+      a.top < b.bottom &&
+      a.bottom > b.top
+    );
+  }
+
+  function findFloatingHelp(){
+    const candidates = document.querySelectorAll(
+      "button,a,[role='button']"
+    );
+
+    candidates.forEach(control=>{
+      if(control.dataset.pdAuditHelpChecked === "true") return;
+      control.dataset.pdAuditHelpChecked = "true";
+
+      const rect = control.getBoundingClientRect();
+      const style = getComputedStyle(control);
+      const label = [
+        control.getAttribute("aria-label"),
+        control.getAttribute("title"),
+        control.textContent,
+        ...[...control.querySelectorAll("img")].map(image=>image.alt)
+      ].filter(Boolean).join(" ");
+
+      const isSmallRound =
+        rect.width >= 38 &&
+        rect.width <= 120 &&
+        rect.height >= 38 &&
+        rect.height <= 120 &&
+        Math.abs(rect.width - rect.height) <= 18;
+
+      const isBottomRight =
+        rect.right > window.innerWidth * 0.68 &&
+        rect.bottom > window.innerHeight * 0.45;
+
+      const looksLikeHelp =
+        /help|miso|дог|помощ|допом|поддерж|підтрим|\?/i.test(label);
+
+      if(
+        style.position === "fixed" &&
+        isSmallRound &&
+        isBottomRight &&
+        looksLikeHelp
+      ){
+        control.classList.add("pd-audit-help-candidate");
+      }
+    });
+  }
+
+  function hideHelpWhenItCoversCards(){
+    const helpers = document.querySelectorAll(
+      ".pd-audit-help-candidate"
+    );
+    const cards = document.querySelectorAll(
+      "#cards .pd-venue-card"
+    );
+
+    helpers.forEach(helper=>{
+      const helperRect = helper.getBoundingClientRect();
+      const covered = [...cards].some(card=>{
+        const cardRect = card.getBoundingClientRect();
+        return (
+          cardRect.bottom > 0 &&
+          cardRect.top < window.innerHeight &&
+          overlaps(helperRect, cardRect)
+        );
+      });
+
+      helper.classList.toggle("pd-audit-help-covered", covered);
+    });
+  }
+
+  let scheduled = false;
+  function scheduleRepairs(){
+    if(scheduled) return;
+    scheduled = true;
+
+    requestAnimationFrame(()=>{
+      scheduled = false;
+      repairCategoryMenu();
+      repairEventsEmptyState();
+      findFloatingHelp();
+      hideHelpWhenItCoversCards();
+    });
+  }
+
+  function init(){
+    scheduleRepairs();
+
+    document.addEventListener("click", event=>{
+      if(
+        event.target.closest(
+          ".pd-compact-trigger,.pd-sort-trigger,.pd-category-group-tab," +
+          ".pd-category-group-subfilter,.categories .cat[data-cat]"
+        )
+      ){
+        requestAnimationFrame(scheduleRepairs);
+      }
+    });
+
+    window.addEventListener("resize", scheduleRepairs, {passive:true});
+    window.addEventListener("scroll", scheduleRepairs, {passive:true});
+
+    const observer = new MutationObserver(scheduleRepairs);
+    observer.observe(document.body, {
+      childList:true,
+      subtree:true,
+      attributes:true,
+      attributeFilter:["hidden","class"]
+    });
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", init, {once:true});
+  }else{
+    init();
+  }
+
+  window.addEventListener("petsdogue:languagechange", scheduleRepairs);
+})();
