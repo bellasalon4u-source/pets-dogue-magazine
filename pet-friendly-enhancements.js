@@ -4584,7 +4584,7 @@ function(){
               <div class="pd-card-media" data-gallery-count="${photoList.length}" data-gallery-sources="${esc(JSON.stringify(photoList))}">
                 <div class="card-bg">${pdFallbackMarkup(place)}</div>
                 ${photoList.length ? `
-                  <img class="card-photo pd-card-hero" src="${esc(photoList[0])}" alt="${esc(place.name)}" loading="lazy" onerror="this.style.display='none'">
+                  <img class="card-photo pd-card-hero" src="${esc(photoList[0])}" alt="${esc(place.name)}" loading="lazy" data-pd-card-photo="true">
                   <div class="pd-card-gallery" aria-label="${esc(pdT("gallery"))}">
                     <div class="pd-card-dots" role="group" aria-label="${esc(pdT("gallery"))}">
                       ${photoList.map((_, index) => `<button class="pd-card-dot${index === 0 ? " active" : ""}" type="button" data-gallery-index="${index}" aria-label="${esc(pdT("gallery"))} ${index + 1}" aria-pressed="${index === 0 ? "true" : "false"}"></button>`).join("")}
@@ -4652,6 +4652,7 @@ function(){
 
   bindCards();
   bindCardGallery(box);
+  bindCardImageFallbacks(box);
 
   drawMarkers(
     list
@@ -4663,6 +4664,23 @@ function(){
 
 };
 
+
+function bindCardImageFallbacks(box){
+  if(!box) return;
+  box.querySelectorAll("img[data-pd-card-photo]").forEach(image=>{
+    if(image.dataset.pdFallbackBound === "true") return;
+    image.dataset.pdFallbackBound = "true";
+    image.addEventListener("error", ()=>{
+      image.alt = "";
+      image.hidden = true;
+      image.removeAttribute("src");
+      image.closest(".pd-card-media")?.classList.add("pd-card-photo-failed");
+    }, {once:true});
+    if(image.complete && image.naturalWidth === 0){
+      image.dispatchEvent(new Event("error"));
+    }
+  });
+}
 
 function bindCardGallery(box){
   if(!box || box.dataset.pdGalleryBound === "true") return;
@@ -6152,7 +6170,8 @@ function pdInstallCompactFilterBar(){
     const text = locale();
     const selectedGroup = tabs.querySelector('[role="tab"][aria-selected="true"]');
     const current = [...document.querySelectorAll(".categories .cat[data-cat]")].find(button=>button.classList.contains("active"));
-    const categoryName = selectedGroup?.textContent.trim() || current?.querySelector("span")?.textContent.trim() || text.all;
+    const activeCategoryName = current?.querySelector("span")?.textContent.trim();
+    const categoryName = activeCategoryName || selectedGroup?.textContent.trim() || text.all;
     category.labelNode.textContent = `${text.category} · ${categoryName}`;
     const activePolicy = policyFilters.querySelector(".pet-policy-filter.active");
     const policyName = activePolicy?.textContent.trim() || text.all;
@@ -6363,10 +6382,96 @@ function pdInstallReferenceCardLayout(){
   document.head.appendChild(style);
 }
 
+function pdInstallCurrentCardCategoryFixes(){
+  if(document.getElementById("pd-current-card-category-fixes-20261130")) return;
+  const style=document.createElement("style");
+  style.id="pd-current-card-category-fixes-20261130";
+  style.textContent=`
+    .pd-category-menu .pd-category-group-tabs{
+      display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+      gap:7px!important;width:100%!important;margin:0 0 12px!important;padding:0 0 12px!important;
+      overflow:visible!important;border-bottom:1px solid #ddd5c8!important
+    }
+    .pd-category-menu .pd-category-group-tab{
+      display:flex!important;align-items:center!important;justify-content:flex-start!important;
+      width:100%!important;min-width:0!important;min-height:42px!important;padding:8px 10px!important;
+      border:1px solid #d7cfbf!important;border-radius:12px!important;background:#f8f4eb!important;
+      color:#222!important;font:800 12px/1.2 Arial,Helvetica,sans-serif!important;
+      text-align:left!important;white-space:normal!important;overflow-wrap:break-word!important
+    }
+    .pd-category-menu .pd-category-group-tab[aria-selected=true]{
+      border-color:#111!important;background:#111!important;color:#f1d384!important;
+      box-shadow:0 2px 7px rgba(0,0,0,.16)!important
+    }
+    .pd-category-menu .pd-category-group-subfilters{
+      display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+      gap:7px!important;width:100%!important;padding:0!important;margin:0!important;overflow:visible!important
+    }
+    .pd-category-menu .pd-category-group-subfilter{
+      display:flex!important;align-items:center!important;justify-content:flex-start!important;
+      width:100%!important;min-width:0!important;min-height:42px!important;padding:8px 10px!important;
+      border:1px solid #ddd5c8!important;border-radius:12px!important;background:#fff!important;
+      color:#20201c!important;font:750 12px/1.2 Arial,Helvetica,sans-serif!important;
+      text-align:left!important;white-space:normal!important;overflow-wrap:break-word!important;
+      box-shadow:0 1px 2px rgba(0,0,0,.04)!important
+    }
+    .pd-category-menu .pd-category-group-subfilter[aria-pressed=true]{
+      border-color:#138b43!important;background:#e7f5e7!important;color:#075d2b!important;
+      box-shadow:inset 0 0 0 1px #138b43!important
+    }
+    .pd-category-menu .pd-category-group-subfilter[aria-pressed=true]::after{
+      content:"✓";flex:0 0 auto;margin-left:auto;padding-left:5px;color:#138b43;font-weight:900
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row{order:1!important}
+    main.page.pd-final-page #cards .card.pd-venue-card .address{order:2!important}
+    main.page.pd-final-page #cards .card.pd-venue-card .meta{order:3!important}
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-vote-question{order:4!important}
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-vote-row{order:5!important}
+    main.page.pd-final-page #cards .card.pd-venue-card .actions{order:6!important}
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-card-media .pd-category-photo-badge{
+      width:max-content!important;height:auto!important;min-width:0!important;max-width:calc(100% - 20px)!important;
+      display:inline-flex!important;flex-direction:row!important;align-items:center!important;
+      white-space:nowrap!important;word-break:normal!important;overflow:hidden!important;text-overflow:ellipsis!important
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row h2{
+      overflow-wrap:break-word!important;word-break:normal!important;hyphens:auto!important
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-card-media img[data-pd-card-photo][hidden]{display:none!important}
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-card-media.pd-card-photo-failed .card-bg{z-index:1!important}
+    @media(max-width:850px){
+      main.page.pd-final-page .pd-final-results-layout{
+        width:100%!important;max-width:none!important;min-width:0!important;justify-self:stretch!important
+      }
+      main.page.pd-final-page #cards{
+        display:grid!important;grid-column:1/-1!important;grid-row:auto!important;justify-self:stretch!important;
+        width:100%!important;max-width:none!important;min-width:0!important;
+        grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important
+      }
+      main.page.pd-final-page #cards>.card.pd-venue-card{
+        grid-column:auto!important;width:100%!important;min-width:0!important;min-height:0!important
+      }
+      main.page.pd-final-page #cards>.empty{grid-column:1/-1!important;width:100%!important}
+      main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row h2{
+        font-size:clamp(15px,4.4vw,21px)!important
+      }
+      .pd-category-menu .pd-category-group-tabs,
+      .pd-category-menu .pd-category-group-subfilters{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+      .pd-category-menu .pd-category-group-tab,
+      .pd-category-menu .pd-category-group-subfilter{min-height:40px!important;padding:7px 8px!important;font-size:11px!important}
+    }
+    @media(max-width:360px){
+      .pd-category-menu .pd-category-group-tabs,
+      .pd-category-menu .pd-category-group-subfilters{grid-template-columns:minmax(0,1fr)!important}
+    }
+  `;
+  document.head.appendChild(style);
+}
+
 function pdBoot(){
   pdInstallApprovedCardFinish();
   pdInstallStyles();
   pdInstallReferenceCardLayout();
+  pdInstallCurrentCardCategoryFixes();
   pdInstallPlacesLayout();
   pdInstallNextControlsStyles();
   pdInstallCategoryGroups();
