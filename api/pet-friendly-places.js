@@ -1940,6 +1940,7 @@ function normalizeOsmElement(
 
     tags["addr:country"]
 
+
   ]
   .map(
     value=>
@@ -2409,19 +2410,19 @@ async function searchCategory({
 
       pizzeriaFallbackPromise,
 
+      GEOAPIFY_API_KEY
+        ? Promise.resolve([])
+        : openStreetMapPlaces({
+            latitude,
+            longitude,
+            radius,
+            category,
+            limit:
+              Math.min(maxResults, MAX_RESULTS),
+            offset
+          })
 
-      openStreetMapPlaces({
-        latitude,
-        longitude,
-        radius,
-        category,
-        limit:
-          Math.min(maxResults, MAX_RESULTS),
-        offset
-      })
-
-
-    ]);
+]);
 
 
   const confirmedFeatures =
@@ -2600,12 +2601,37 @@ async function searchCategory({
   }
 
 
+  const primaryPlaces =
+    mergePlaces(
+      [
+        confirmed,
+        broad,
+        osmPlacesList
+      ],
+      maxResults
+    );
+
+  if(primaryPlaces.length){
+    return primaryPlaces;
+  }
+
+  if(!GEOAPIFY_API_KEY){
+    return [];
+  }
+
+  const osmFallback =
+    await openStreetMapPlaces({
+      latitude,
+      longitude,
+      radius,
+      category,
+      limit:
+        Math.min(maxResults, MAX_RESULTS),
+      offset
+    });
+
   return mergePlaces(
-    [
-      confirmed,
-      broad,
-      osmPlacesList
-    ],
+    [osmFallback],
     maxResults
   );
 
@@ -2717,19 +2743,19 @@ async function searchAll({
 
       }),
 
+      GEOAPIFY_API_KEY
+        ? Promise.resolve([])
+        : openStreetMapPlaces({
+            latitude,
+            longitude,
+            radius,
+            category:"all",
+            limit:
+              Math.min(maxResults, MAX_RESULTS),
+            offset
+          })
 
-      openStreetMapPlaces({
-        latitude,
-        longitude,
-        radius,
-        category:"all",
-        limit:
-          Math.min(maxResults, MAX_RESULTS),
-        offset
-      })
-
-
-    ]);
+]);
 
 
   const confirmedLifestyle =
@@ -2809,13 +2835,38 @@ async function searchAll({
       : [];
 
 
+  const primaryPlaces =
+    mergePlaces(
+      [
+        confirmedLifestyle,
+        petServices,
+        broadLifestyle,
+        osmPlacesList
+      ],
+      maxResults
+    );
+
+  if(primaryPlaces.length){
+    return primaryPlaces;
+  }
+
+  if(!GEOAPIFY_API_KEY){
+    return [];
+  }
+
+  const osmFallback =
+    await openStreetMapPlaces({
+      latitude,
+      longitude,
+      radius,
+      category:"all",
+      limit:
+        Math.min(maxResults, MAX_RESULTS),
+      offset
+    });
+
   return mergePlaces(
-    [
-      confirmedLifestyle,
-      petServices,
-      broadLifestyle,
-      osmPlacesList
-    ],
+    [osmFallback],
     maxResults
   );
 
@@ -3946,5 +3997,6 @@ async function handler(
   }
 
 };
+
 
 
