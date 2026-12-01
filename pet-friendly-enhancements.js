@@ -5290,7 +5290,8 @@ function pdSearchSnapshot(){
 
 
 async function pdProviderSearch(
-  snapshot
+  snapshot,
+  maxResults = 60
 ){
 
   if(
@@ -5349,7 +5350,7 @@ async function pdProviderSearch(
                 snapshot.category,
 
               maxResults:
-                500,
+                maxResults,
 
               language:
                 snapshot.language
@@ -5453,113 +5454,68 @@ async function(){
   limit =
     12;
 
-
-  if(
-    snapshot.category ===
-    "saved"
-  ){
-
+  if(snapshot.category === "saved"){
     pdSearchPending = false;
-
     render();
-
     setStatus("");
-
     return;
-
   }
 
-
-  /* Clear the previous category immediately. Keep the UI in a
-     loading state until this request returns fresh results. */
-  pdSearchPending = true;
-  places = [];
-  render();
-
-
-    if (snapshot.category === "events") {
+  if(snapshot.category === "events"){
+    pdSearchPending = true;
+    places = [];
+    render();
     setStatus(t("searching"));
 
-    try {
+    try{
       const data = await requestEvents();
-
-      if (!pdStillCurrent(sequence, snapshot)) {
-        return;
-      }
-
+      if(!pdStillCurrent(sequence, snapshot)) return;
       pdSearchPending = false;
       renderEvents(data.events || []);
       setStatus("");
-    } catch (error) {
-      if (!pdStillCurrent(sequence, snapshot)) {
-        return;
-      }
-
+    }catch(error){
+      if(!pdStillCurrent(sequence, snapshot)) return;
       console.error("Events loading failed:", error);
       pdSearchPending = false;
       renderEvents([]);
       setStatus(t("error"));
     }
-
     return;
   }
 
-  setStatus(
-    t(
-      "searching"
-    )
-  );
+  /* Keep the currently visible places on screen while fresh results load. */
+  pdSearchPending = true;
+  render();
+  setStatus(t("searching"));
 
-
-  /*
-     The server endpoint already combines Geoapify and the
-     server-side OpenStreetMap/Overpass results. Do not make a
-     second Overpass request from the visitor's browser: public
-     Overpass instances can rate-limit or reject cross-origin
-     requests, and the duplicate request can produce console errors.
-  */
-
-  const providerPlaces =
-    await pdProviderSearch(
-      snapshot
-    )
-    .catch(
-      error=>{
-
-        console.warn(
-          "Place search:",
-          error
-        );
-
-        return [];
-
-      }
-    );
-
-
-  if(
-    !pdStillCurrent(
-      sequence,
-      snapshot
-    )
-  ){
-
-    return;
-
+  let firstBatch = [];
+  try{
+    firstBatch = await pdProviderSearch(snapshot, 60);
+  }catch(error){
+    console.warn("Place search:", error);
   }
 
+  if(!pdStillCurrent(sequence, snapshot)) return;
 
   pdSearchPending = false;
-
-  places =
-    merge([
-      providerPlaces
-    ]);
-
+  places = merge([firstBatch]);
   render();
-
   setStatus("");
 
+  /* Expand to the full result set in the background after the first
+     batch is already usable. Ignore it if the visitor changes search. */
+  if(firstBatch.length >= 60){
+    pdProviderSearch(snapshot, 500)
+      .then(allPlaces=>{
+        if(!pdStillCurrent(sequence, snapshot)) return;
+        const expanded = merge([allPlaces]);
+        if(expanded.length > places.length){
+          places = expanded;
+          render();
+        }
+      })
+      .catch(error=>console.warn("Expanded place search:", error));
+  }
 };
 
 
@@ -6467,11 +6423,63 @@ function pdInstallCurrentCardCategoryFixes(){
   document.head.appendChild(style);
 }
 
+function pdInstallLateMobileCardLayout(){
+  const install = ()=>{
+    if(document.getElementById("pd-late-mobile-card-layout-20261201")) return;
+    const style = document.createElement("style");
+    style.id = "pd-late-mobile-card-layout-20261201";
+    style.textContent = `
+      @media(max-width:850px){
+        #pdFinalResultsLayout{
+          display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;
+          grid-auto-flow:row!important;align-items:stretch!important;width:100%!important;
+          max-width:none!important;min-width:0!important;gap:8px!important
+        }
+        #pdFinalResultsLayout>.map-shell{grid-column:1/span 8!important;grid-row:1!important;min-width:0!important}
+        #pdFinalResultsLayout>#pdeNearbyHelp{grid-column:9/span 4!important;grid-row:1!important;min-width:0!important}
+        #pdFinalResultsLayout>#cards{
+          display:grid!important;grid-column:1/-1!important;grid-row:2!important;
+          grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;
+          justify-self:stretch!important;width:100%!important;max-width:none!important;min-width:0!important;
+          gap:8px!important
+        }
+        #pdFinalResultsLayout>#cards>.card.pd-venue-card{
+          grid-column:auto!important;grid-row:auto!important;order:0!important;align-self:stretch!important;
+          width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important
+        }
+        #pdFinalResultsLayout>#cards>.empty{grid-column:1/-1!important;width:100%!important}
+        #pdFinalResultsLayout>#cards>.card.pd-venue-card .pd-card-media .pd-category-photo-badge{
+          top:7px!important;left:7px!important;width:auto!important;min-width:0!important;
+          max-width:calc(100% - 14px)!important;min-height:27px!important;height:auto!important;
+          padding:5px 9px!important;display:inline-flex!important;align-items:center!important;
+          white-space:nowrap!important;word-break:normal!important;overflow:hidden!important;
+          text-overflow:ellipsis!important;font-size:clamp(9px,2.7vw,12px)!important
+        }
+        #pdFinalResultsLayout>#cards>.card.pd-venue-card .pd-venue-title-row h2{
+          overflow-wrap:break-word!important;word-break:normal!important;hyphens:manual!important
+        }
+        #pdFinalResultsLayout>#cards>.card.pd-venue-card .pd-card-media img[hidden],
+        #pdFinalResultsLayout>#cards>.card.pd-venue-card .pd-card-media img[style*="display: none"]{
+          display:none!important
+        }
+      }
+      @media(max-width:390px){
+        #pdFinalResultsLayout>#cards{gap:6px!important}
+        #pdFinalResultsLayout>#cards>.card.pd-venue-card .card-body{padding:6px!important}
+      }
+    `;
+    document.head.appendChild(style);
+  };
+  if(document.readyState === "complete") install();
+  else window.addEventListener("load", install, {once:true});
+}
+
 function pdBoot(){
   pdInstallApprovedCardFinish();
   pdInstallStyles();
   pdInstallReferenceCardLayout();
   pdInstallCurrentCardCategoryFixes();
+  pdInstallLateMobileCardLayout();
   pdInstallPlacesLayout();
   pdInstallNextControlsStyles();
   pdInstallCategoryGroups();
