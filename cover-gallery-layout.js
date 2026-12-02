@@ -216,7 +216,12 @@ title.textContent=tr("hero.title")===""
 )?.textContent||"Cover Stars";
 
 ctaTitle.textContent=w[0];
-ctaText.textContent=w[1];
+const actionArrow=w[1].match(/[←→]\s*$/)?.[0]||"→";
+const actionLabel=w[1].replace(/\s*[←→]\s*$/,"");
+ctaText.replaceChildren(
+el("span","stars-cta-label",actionLabel),
+el("span","stars-cta-arrow",actionArrow.trim())
+);
 voteHeading.textContent=(voteCopy[language()]||voteCopy.en)[0];
 voteText.textContent=(voteCopy[language()]||voteCopy.en)[1];
 order.textContent=w[4];
@@ -499,9 +504,51 @@ padding:clamp(22px,5vw,48px);margin-bottom:0;text-align:left;
 box-shadow:inset 4px 0 #c99a2e
 }
 .stars-cta:hover{filter:brightness(1.06)}
-.stars-cta strong,.stars-cta span{display:block}
-.stars-cta strong{max-width:720px;font:normal clamp(30px,5.2vw,54px)/1.08 Georgia,serif;color:#fff}
-.stars-cta span{font-size:clamp(15px,2vw,19px);line-height:1.5;margin-top:10px;color:#fff}
+.stars-cta > strong{
+display:block;
+max-width:720px;
+font:normal clamp(30px,5.2vw,54px)/1.08 Georgia,serif;
+color:#f1d783;
+text-shadow:0 0 12px rgba(241,215,131,.32);
+background:linear-gradient(110deg,#9a6c10 0%,#f5de88 18%,#fff5c9 30%,#c9972f 48%,#ffe79c 60%,#9b6c12 78%,#f1d783 100%);
+background-size:220% 100%;
+-webkit-background-clip:text;
+background-clip:text;
+-webkit-text-fill-color:transparent;
+animation:pdCoverStarShimmer 5s ease-in-out infinite
+}
+.stars-cta > span{
+display:inline-flex;
+align-items:center;
+gap:.38em;
+margin-top:10px;
+font-size:clamp(17px,2.4vw,21px);
+line-height:1.35;
+font-weight:900;
+color:#ff163b;
+text-shadow:0 0 10px rgba(255,22,59,.35)
+}
+.stars-cta .stars-cta-label{color:#ff163b}
+.stars-cta .stars-cta-arrow{
+display:inline-block;
+color:#ff163b;
+font-size:1.4em;
+line-height:1;
+text-shadow:0 0 8px rgba(255,22,59,.8),0 0 18px rgba(255,22,59,.5);
+transform-origin:center;
+animation:pdCoverArrowPulse 1.05s ease-in-out infinite
+}
+@keyframes pdCoverStarShimmer{
+0%,100%{background-position:100% 50%}
+50%{background-position:0% 50%}
+}
+@keyframes pdCoverArrowPulse{
+0%,100%{transform:scale(.82);opacity:.8}
+50%{transform:scale(1.12);opacity:1}
+}
+@media(prefers-reduced-motion:reduce){
+.stars-cta strong,.stars-cta-arrow{animation:none!important}
+}
 .stars-vote-heading{font:normal clamp(28px,4.3vw,44px)/1.12 Georgia,serif;text-align:center;margin:30px 0 8px;color:#111}
 .stars-vote-text{font-size:clamp(15px,2vw,18px);line-height:1.5;text-align:center;margin:0 auto 18px;max-width:850px;color:#514a3c}
 .stars-filters{display:grid;grid-template-columns:1fr 1fr;gap:10px}
