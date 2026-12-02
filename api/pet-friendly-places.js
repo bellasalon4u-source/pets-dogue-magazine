@@ -1,5 +1,7 @@
 "use strict";
 
+const crypto = require("crypto");
+
 /* =========================================================
    PETS & DOGUE
    PET-FRIENDLY PLACES API
@@ -28,6 +30,28 @@ const GEOAPIFY_API_KEY =
   String(
     process.env.GEOAPIFY_API_KEY || ""
   ).trim();
+
+const SUPABASE_URL =
+  String(
+    process.env.SUPABASE_URL || ""
+  ).trim().replace(/\/+$/, "");
+
+const SUPABASE_SECRET_KEY =
+  String(
+    process.env.SUPABASE_SECRET_KEY || ""
+  ).trim();
+
+const GEOAPIFY_DAILY_CREDIT_LIMIT =
+  2500;
+
+const GEOAPIFY_PLACES_CACHE_TTL =
+  24 * 60 * 60 * 1000;
+
+const GEOAPIFY_AUTOCOMPLETE_CACHE_TTL =
+  7 * 24 * 60 * 60 * 1000;
+
+const GEOAPIFY_DETAILS_CACHE_TTL =
+  30 * 24 * 60 * 60 * 1000;
 
 const GEOAPIFY_PLACES_URL =
   "https://api.geoapify.com/v2/places";
@@ -634,6 +658,180 @@ async function fetchJson(
     clearTimeout(timer);
 
   }
+
+}
+
+
+/* =========================================================
+   PERSISTENT GEOAPIFY CACHE + DAILY CREDIT GUARD
+========================================================= */
+
+function supabaseHeaders(extra = {}){
+
+  if(!SUPABASE_URL || !SUPABASE_SECRET_KEY){
+    throw new Error("Persistent Geoapify guard is not configured.");
+  }
+
+  return {
+    apikey:SUPABASE_SECRET_KEY,
+    Authorization:`Bearer ${SUPABASE_SECRET_KEY}`,
+    "Content-Type":"application/json",
+    ...extra
+  };
+
+}
+
+
+async function supabaseJson(path, options = {}){
+
+  const url =
+    `${SUPABASE_URL}/rest/v1/${path}`;
+
+  return fetchJson(
+    url,
+    {
+      method:options.method || "GET",
+      headers:supabaseHeaders(options.headers || {}),
+      body:options.body
+        ? JSON.stringify(options.body)
+        : undefined
+    },
+    REQUEST_TIMEOUT
+  );
+
+}
+
+
+function geoapifyCacheKey(url){
+
+  const parsed = new URL(url);
+  parsed.searchParams.delete("apiKey");
+
+  const canonicalParams =
+    Array.from(parsed.searchParams.entries())
+      .sort(([keyA,valueA],[keyB,valueB])=>
+        keyA.localeCompare(keyB) || valueA.localeCompare(valueB)
+      );
+
+  const canonicalUrl =
+    `${parsed.origin}${parsed.pathname}?${new URLSearchParams(canonicalParams).toString()}`;
+
+  return crypto
+    .createHash("sha256")
+    .update(canonicalUrl)
+    .digest("hex");
+
+}
+
+
+async function readGeoapifyCache(cacheKey){
+
+  const expiresAt =
+    encodeURIComponent(new Date().toISOString());
+
+  const rows =
+    await supabaseJson(
+      `pet_friendly_api_cache?select=response&cache_key=eq.${cacheKey}&expires_at=gt.${expiresAt}&limit=1`
+    );
+
+  return Array.isArray(rows) && rows.length
+    ? rows[0].response
+    : null;
+
+}
+
+
+async function reserveGeoapifyCredits(credits){
+
+  const result =
+    await supabaseJson(
+      "rpc/reserve_pet_friendly_geoapify_credits",
+      {
+        method:"POST",
+        body:{
+          p_credits:credits,
+          p_daily_limit:GEOAPIFY_DAILY_CREDIT_LIMIT
+        }
+      }
+    );
+
+  return result === true;
+
+}
+
+
+async function writeGeoapifyCache(cacheKey, response, ttl){
+
+  const expiresAt =
+    new Date(Date.now() + ttl).toISOString();
+
+  await supabaseJson(
+    "pet_friendly_api_cache?on_conflict=cache_key",
+    {
+      method:"POST",
+      headers:{
+        Prefer:"resolution=merge-duplicates,return=minimal"
+      },
+      body:{
+        cache_key:cacheKey,
+        response,
+        expires_at:expiresAt,
+        updated_at:new Date().toISOString()
+      }
+    }
+  );
+
+}
+
+
+async function geoapifyJson(
+  url,
+  credits,
+  cacheTtl,
+  timeout = REQUEST_TIMEOUT
+){
+
+  if(!GEOAPIFY_API_KEY){
+    throw new Error("Geoapify is not configured.");
+  }
+
+  const cacheKey =
+    geoapifyCacheKey(url);
+
+  // Fail closed: if persistent storage is unavailable, do not call Geoapify.
+  const cached =
+    await readGeoapifyCache(cacheKey);
+
+  if(cached !== null && cached !== undefined){
+    return cached;
+  }
+
+  const allowed =
+    await reserveGeoapifyCredits(credits);
+
+  if(!allowed){
+    throw new Error("Geoapify daily credit limit reached or guard unavailable.");
+  }
+
+  const data =
+    await fetchJson(
+      url,
+      {
+        headers:{
+          Accept:"application/json"
+        }
+      },
+      timeout
+    );
+
+  // A cache-write failure must not discard a successful provider response.
+  try{
+    await writeGeoapifyCache(cacheKey, data, cacheTtl);
+  }catch(error){
+    console.warn("Pet-Friendly Geoapify cache write:", error?.message);
+  }
+
+  return data;
 
 }
 
@@ -1508,6 +1706,13 @@ async function geoapifyPlaces({
       GEOAPIFY_PLACES_URL
     );
 
+  const requestedLimit =
+    clamp(
+      limit,
+      1,
+      MAX_RESULTS
+    );
+
 
   url.searchParams.set(
     "categories",
@@ -1530,13 +1735,7 @@ async function geoapifyPlaces({
 
   url.searchParams.set(
     "limit",
-    String(
-      clamp(
-        limit,
-        1,
-        MAX_RESULTS
-      )
-    )
+    String(requestedLimit)
   );
 
   url.searchParams.set(
@@ -1576,14 +1775,10 @@ async function geoapifyPlaces({
 
 
   const data =
-    await fetchJson(
+    await geoapifyJson(
       url.toString(),
-      {
-        headers:{
-          Accept:
-            "application/json"
-        }
-      },
+      Math.max(1, Math.ceil(requestedLimit / 20)),
+      GEOAPIFY_PLACES_CACHE_TTL,
       timeout
     );
 
@@ -2948,8 +3143,10 @@ async function geoAutocomplete({
 
 
   const data =
-    await fetchJson(
-      url.toString()
+    await geoapifyJson(
+      url.toString(),
+      1,
+      GEOAPIFY_AUTOCOMPLETE_CACHE_TTL
     );
 
 
@@ -3200,8 +3397,10 @@ async function geoDetails(
 
 
   const data =
-    await fetchJson(
-      url.toString()
+    await geoapifyJson(
+      url.toString(),
+      2,
+      GEOAPIFY_DETAILS_CACHE_TTL
     );
 
 
