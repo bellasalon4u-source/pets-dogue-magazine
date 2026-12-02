@@ -4427,13 +4427,18 @@ type="button"
   }
 
   function orderLinks(row, keys) {
-    if (!row) return;
+  if (!row) return;
 
-    keys.forEach(function (key) {
-      const link = row.querySelector('[data-pd-header-link="' + key + '"]');
-      if (link) row.appendChild(link);
-    });
-  }
+  keys.forEach(function (key) {
+    const link = document.querySelector(
+      '#pdLuxuryHeader [data-pd-header-link="' + key + '"]'
+    );
+
+    if (link) {
+      row.appendChild(link);
+    }
+  });
+}
 
   function applyApprovedHeader() {
     ensureStyle();
