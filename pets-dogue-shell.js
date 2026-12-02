@@ -4128,3 +4128,358 @@ type="button"
     applySharedHeader();
   }
 })();
+/* =========================================================
+   PETS & DOGUE — APPROVED HEADER ORDER AND PAGE SHARING
+   Appended safely to the existing global shell.
+   Keeps the current ticker, menu, language and page content.
+   ========================================================= */
+(function () {
+  "use strict";
+
+  const STYLE_ID = "pdApprovedHeaderStyle";
+  const SHARE_ID = "pdLuxuryShareAction";
+  const TOAST_ID = "pdLuxuryShareToast";
+
+  const LABELS = {
+    en: { share: "Share this page", copied: "Link copied", copyPrompt: "Copy this page link" },
+    uk: { share: "Поділитися цією сторінкою", copied: "Посилання скопійовано", copyPrompt: "Скопіюйте посилання на сторінку" },
+    ru: { share: "Поделиться этой страницей", copied: "Ссылка скопирована", copyPrompt: "Скопируйте ссылку на страницу" },
+    fr: { share: "Partager cette page", copied: "Lien copié", copyPrompt: "Copiez le lien de cette page" },
+    de: { share: "Diese Seite teilen", copied: "Link kopiert", copyPrompt: "Seitenlink kopieren" },
+    es: { share: "Compartir esta página", copied: "Enlace copiado", copyPrompt: "Copia el enlace de esta página" },
+    it: { share: "Condividi questa pagina", copied: "Link copiato", copyPrompt: "Copia il link di questa pagina" },
+    pt: { share: "Partilhar esta página", copied: "Ligação copiada", copyPrompt: "Copie a ligação desta página" },
+    nl: { share: "Deel deze pagina", copied: "Link gekopieerd", copyPrompt: "Kopieer de link van deze pagina" },
+    pl: { share: "Udostępnij tę stronę", copied: "Link skopiowany", copyPrompt: "Skopiuj link do tej strony" },
+    cs: { share: "Sdílet tuto stránku", copied: "Odkaz zkopírován", copyPrompt: "Zkopírujte odkaz na tuto stránku" },
+    sk: { share: "Zdieľať túto stránku", copied: "Odkaz skopírovaný", copyPrompt: "Skopírujte odkaz na túto stránku" },
+    hu: { share: "Oldal megosztása", copied: "Hivatkozás másolva", copyPrompt: "Másolja ki az oldal hivatkozását" },
+    ro: { share: "Distribuie această pagină", copied: "Link copiat", copyPrompt: "Copiază linkul acestei pagini" },
+    bg: { share: "Сподели тази страница", copied: "Връзката е копирана", copyPrompt: "Копирайте връзката към страницата" },
+    el: { share: "Κοινοποίηση σελίδας", copied: "Ο σύνδεσμος αντιγράφηκε", copyPrompt: "Αντιγράψτε τον σύνδεσμο της σελίδας" },
+    sv: { share: "Dela den här sidan", copied: "Länken har kopierats", copyPrompt: "Kopiera sidans länk" },
+    da: { share: "Del denne side", copied: "Link kopieret", copyPrompt: "Kopiér linket til siden" },
+    no: { share: "Del denne siden", copied: "Lenken er kopiert", copyPrompt: "Kopier lenken til siden" },
+    fi: { share: "Jaa tämä sivu", copied: "Linkki kopioitu", copyPrompt: "Kopioi tämän sivun linkki" },
+    tr: { share: "Bu sayfayı paylaş", copied: "Bağlantı kopyalandı", copyPrompt: "Bu sayfanın bağlantısını kopyalayın" },
+    ar: { share: "مشاركة هذه الصفحة", copied: "تم نسخ الرابط", copyPrompt: "انسخ رابط هذه الصفحة" },
+    hi: { share: "यह पेज शेयर करें", copied: "लिंक कॉपी किया गया", copyPrompt: "इस पेज का लिंक कॉपी करें" }
+  };
+
+  function language() {
+    const code = (document.documentElement.lang || "en")
+      .toLowerCase()
+      .split("-")[0];
+
+    return code === "ua" ? "uk" : (LABELS[code] ? code : "en");
+  }
+
+  function strings() {
+    return LABELS[language()] || LABELS.en;
+  }
+
+  function ensureStyle() {
+    if (document.getElementById(STYLE_ID)) return;
+
+    const style = document.createElement("style");
+    style.id = STYLE_ID;
+    style.textContent = `
+      #pdLuxuryMainBar {
+        grid-template-columns: 38px auto minmax(0,1fr) auto 34px 34px auto !important;
+      }
+
+      #pdLuxuryShareAction {
+        display: inline-grid !important;
+        place-items: center !important;
+        width: 32px !important;
+        min-width: 32px !important;
+        height: 34px !important;
+        padding: 0 !important;
+        border: 1px solid rgba(201,154,46,.55) !important;
+        border-radius: 10px !important;
+        background: #080808 !important;
+        color: #f2dfaa !important;
+        text-decoration: none !important;
+        cursor: pointer !important;
+      }
+
+      #pdLuxuryShareAction svg {
+        display: block !important;
+        width: 19px !important;
+        height: 19px !important;
+        fill: none !important;
+        stroke: currentColor !important;
+        stroke-width: 2 !important;
+        stroke-linecap: round !important;
+        stroke-linejoin: round !important;
+      }
+
+      #pdLuxuryTopRow,
+      #pdLuxuryBottomRow {
+        direction: ltr !important;
+      }
+
+      #pdLuxuryTopRow {
+        grid-template-columns: minmax(0,1.5fr) repeat(4,minmax(0,1fr)) !important;
+      }
+
+      #pdLuxuryBottomRow {
+        grid-template-columns: repeat(5,minmax(0,1fr)) !important;
+      }
+
+      #pdLuxuryTopRow [data-pd-header-link="discounts"] .pd-approved-nav-icon,
+      #pdLuxuryBottomRow [data-pd-header-link="coverStars"] .pd-approved-nav-icon {
+        display: inline-block !important;
+        flex: 0 0 auto !important;
+        margin-right: 4px !important;
+        color: #f0c94e !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 1.15em !important;
+        font-weight: 900 !important;
+        line-height: 1 !important;
+      }
+
+      #pdLuxuryBottomRow [data-pd-header-link="coverStars"] {
+        color: #f0d477 !important;
+        border-bottom: 2px solid #d5a72e !important;
+        box-shadow: inset 0 -5px 10px -9px #f5cc49 !important;
+      }
+
+      #${TOAST_ID} {
+        position: fixed !important;
+        z-index: 2147483647 !important;
+        left: 50% !important;
+        bottom: 24px !important;
+        transform: translate(-50%, 12px) !important;
+        padding: 10px 16px !important;
+        border: 1px solid #c99a2e !important;
+        border-radius: 999px !important;
+        background: #090909 !important;
+        color: #fff !important;
+        font: 600 14px/1.3 Arial, Helvetica, sans-serif !important;
+        opacity: 0 !important;
+        pointer-events: none !important;
+        transition: opacity .18s ease, transform .18s ease !important;
+      }
+
+      #${TOAST_ID}.visible {
+        opacity: 1 !important;
+        transform: translate(-50%, 0) !important;
+      }
+
+      @media (max-width: 600px) {
+        #pdLuxuryMainBar {
+          grid-template-columns: 29px 39px minmax(0,1fr) auto 27px 27px 29px !important;
+          gap: 3px !important;
+          padding: 1px 6px !important;
+        }
+
+        #pdLuxuryShareAction {
+          width: 27px !important;
+          min-width: 27px !important;
+          height: 30px !important;
+          border-radius: 8px !important;
+        }
+
+        #pdLuxuryShareAction svg {
+          width: 17px !important;
+          height: 17px !important;
+        }
+
+        #pdLuxuryTopRow {
+          grid-template-columns: minmax(0,1.5fr) repeat(4,minmax(0,1fr)) !important;
+        }
+
+        #pdLuxuryBottomRow {
+          grid-template-columns: repeat(5,minmax(0,1fr)) !important;
+        }
+      }
+
+      @media (max-width: 340px) {
+        #pdLuxuryMainBar {
+          grid-template-columns: 27px 35px minmax(0,1fr) auto 25px 25px 27px !important;
+          gap: 2px !important;
+          padding-right: 4px !important;
+          padding-left: 4px !important;
+        }
+      }
+    `;
+
+    document.head.appendChild(style);
+  }
+
+  function ensureShareButton() {
+    const bar = document.getElementById("pdLuxuryMainBar");
+    const profile = document.getElementById("pdLuxuryProfileWrap");
+    if (!bar || !profile) return;
+
+    let button = document.getElementById(SHARE_ID);
+
+    if (!button) {
+      button = document.createElement("button");
+      button.id = SHARE_ID;
+      button.type = "button";
+      button.setAttribute("aria-label", strings().share);
+      button.title = strings().share;
+      button.innerHTML = `
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="18" cy="5" r="3"></circle>
+          <circle cx="6" cy="12" r="3"></circle>
+          <circle cx="18" cy="19" r="3"></circle>
+          <path d="m8.7 10.6 6.6-4.2M8.7 13.4l6.6 4.2"></path>
+        </svg>
+      `;
+      button.addEventListener("click", shareCurrentPage);
+    }
+
+    if (button.parentElement !== bar || button.nextElementSibling !== profile) {
+      bar.insertBefore(button, profile);
+    }
+
+    button.setAttribute("aria-label", strings().share);
+    button.title = strings().share;
+  }
+
+  function ensureToast() {
+    let toast = document.getElementById(TOAST_ID);
+
+    if (!toast) {
+      toast = document.createElement("div");
+      toast.id = TOAST_ID;
+      toast.setAttribute("role", "status");
+      toast.setAttribute("aria-live", "polite");
+      document.body.appendChild(toast);
+    }
+
+    return toast;
+  }
+
+  function showCopiedMessage() {
+    const toast = ensureToast();
+    toast.textContent = strings().copied;
+    toast.classList.add("visible");
+
+    window.clearTimeout(showCopiedMessage.timer);
+    showCopiedMessage.timer = window.setTimeout(function () {
+      toast.classList.remove("visible");
+    }, 2200);
+  }
+
+  async function copyCurrentUrl() {
+    const url = window.location.href;
+
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(url);
+        showCopiedMessage();
+        return;
+      }
+    } catch (error) {}
+
+    const field = document.createElement("textarea");
+    field.value = url;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+    document.body.appendChild(field);
+    field.select();
+
+    let copied = false;
+    try {
+      copied = document.execCommand("copy");
+    } catch (error) {}
+
+    field.remove();
+
+    if (copied) {
+      showCopiedMessage();
+    } else {
+      window.prompt(strings().copyPrompt, url);
+    }
+  }
+
+  async function shareCurrentPage() {
+    const url = window.location.href;
+    const title = document.title || "PETS & DOGUE";
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: title, text: title, url: url });
+        return;
+      } catch (error) {
+        if (error && error.name === "AbortError") return;
+      }
+    }
+
+    await copyCurrentUrl();
+  }
+
+  function addNavigationIcon(row, key, iconText, className) {
+    const link = row?.querySelector('[data-pd-header-link="' + key + '"]');
+    if (!link || link.querySelector(".pd-approved-nav-icon")) return;
+
+    const icon = document.createElement("span");
+    icon.className = "pd-approved-nav-icon";
+    icon.setAttribute("aria-hidden", "true");
+    icon.textContent = iconText;
+    link.insertBefore(icon, link.firstChild);
+    if (className) link.classList.add(className);
+  }
+
+  function orderLinks(row, keys) {
+    if (!row) return;
+
+    keys.forEach(function (key) {
+      const link = row.querySelector('[data-pd-header-link="' + key + '"]');
+      if (link) row.appendChild(link);
+    });
+  }
+
+  function applyApprovedHeader() {
+    ensureStyle();
+
+    const top = document.getElementById("pdLuxuryTopRow");
+    const bottom = document.getElementById("pdLuxuryBottomRow");
+
+    orderLinks(top, [
+      "petFriendly",
+      "marketplace",
+      "photos",
+      "discounts",
+      "contests"
+    ]);
+
+    orderLinks(bottom, [
+      "help",
+      "coverStars",
+      "articles",
+      "community",
+      "edition"
+    ]);
+
+    addNavigationIcon(top, "discounts", "%");
+    addNavigationIcon(bottom, "coverStars", "★");
+    ensureShareButton();
+  }
+
+  function scheduleApply() {
+    if (document.getElementById("pdLuxuryHeader")) {
+      applyApprovedHeader();
+      return;
+    }
+
+    document.addEventListener("DOMContentLoaded", applyApprovedHeader, { once: true });
+  }
+
+  window.addEventListener("petsdogue:languagechange", applyApprovedHeader);
+  scheduleApply();
+
+  /* Dark browser chrome where the browser supports theme-color. */
+  let themeColor = document.querySelector('meta[name="theme-color"]');
+  if (!themeColor) {
+    themeColor = document.createElement("meta");
+    themeColor.name = "theme-color";
+    document.head.appendChild(themeColor);
+  }
+  themeColor.content = "#111111";
+})();
