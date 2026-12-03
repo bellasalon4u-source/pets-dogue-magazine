@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,follow">
+  <title>Opening PETS &amp; DOGUE Advertising</title>
+</head>
+<body>
+  <p>
+    Opening the PETS &amp; DOGUE advertising page…
+    <a id="continueLink" href="/advertise.html">Continue</a>
+  </p>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var destination = new URL("/advertise.html", window.location.origin);
+      var currentParams = new URLSearchParams(window.location.search);
+      var language = currentParams.get("lang");
+
+      if (language) {
+        destination.searchParams.set("lang", language);
+      }
+
+      if (window.location.hash) {
+        destination.hash = window.location.hash;
+      }
+
+      document.getElementById("continueLink").href = destination.href;
+      window.location.replace(destination.href);
+    })();
+  </script>
+</body>
+</html>
