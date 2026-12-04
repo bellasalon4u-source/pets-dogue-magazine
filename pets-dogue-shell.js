@@ -4455,13 +4455,12 @@ type="button"
     ]);
 
     orderLinks(bottom, [
-      "help",
-      "coverStars",
-      "articles",
-      "community",
-      "edition"
-    ]);
-
+  "help",
+  "coverStars",
+  "edition",
+  "articles",
+  "community"
+]);
     addNavigationIcon(top, "discounts", "%");
     addNavigationIcon(bottom, "coverStars", "★");
     ensureShareButton();
