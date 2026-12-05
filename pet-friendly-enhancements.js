@@ -4912,4 +4912,1919 @@ function(){
     )
     .forEach(
       button=>{
-        but
+        button.onclick = event=>{
+          event.stopPropagation();
+          const place = findPlace(button.dataset.googleMaps);
+          if(place){
+            window.open(mapsPlaceUrl(place), "_blank", "noopener");
+          }
+        };
+      }
+    );
+
+  document
+    .querySelectorAll(
+      "[data-book]"
+    )
+    .forEach(
+      button=>{
+
+        button.onclick =
+          event=>{
+
+            event.stopPropagation();
+
+            const place =
+              findPlace(
+                button.dataset.book
+              );
+
+            if(place){
+
+              window.open(
+                bookingUrl(
+                  place
+                ),
+                "_blank",
+                "noopener"
+              );
+
+            }
+
+          };
+
+      }
+    );
+
+
+  document
+    .querySelectorAll(
+      "[data-call]"
+    )
+    .forEach(
+      button=>{
+
+        button.onclick =
+          event=>{
+
+            event.stopPropagation();
+
+            const place =
+              findPlace(
+                button.dataset.call
+              );
+
+            if(
+              place?.phone
+            ){
+
+              location.href =
+                "tel:" +
+                place.phone.replace(
+                  /[^+0-9]/g,
+                  ""
+                );
+
+            }
+
+          };
+
+      }
+    );
+
+
+  document
+    .querySelectorAll(
+      "[data-open]"
+    )
+    .forEach(
+      card=>{
+
+        card.onclick =
+          event=>{
+
+            if(
+              event.target.closest(
+                "button"
+              )
+            ){
+
+              return;
+
+            }
+
+            const place =
+              findPlace(
+                card.dataset.open
+              );
+
+            if(place){
+
+              openDetail(
+                place
+              );
+
+            }
+
+          };
+
+      }
+    );
+
+};
+
+
+/* =========================================================
+   DETAIL POPUP
+========================================================= */
+
+const pdOriginalOpenDetail =
+  window.openDetail;
+
+window.openDetail =
+function(place){
+
+  if(
+    typeof pdOriginalOpenDetail ===
+    "function"
+  ){
+
+    pdOriginalOpenDetail(
+      place
+    );
+
+  }
+
+  const actions =
+    document.getElementById(
+      "detailActions"
+    );
+
+  if(!actions){
+    return;
+  }
+
+  const petButton =
+    document.createElement(
+      "button"
+    );
+
+  petButton.textContent =
+    "🐾 " +
+    pdT(
+      "petPhotos"
+    );
+
+  petButton.onclick =
+    ()=>pdOpenPetPhotos(
+      place
+    );
+
+  actions.appendChild(
+    petButton
+  );
+
+
+  if(
+    place.category ===
+    "hotel"
+  ){
+
+    const booking =
+      document.createElement(
+        "button"
+      );
+
+    booking.className =
+      "dark";
+
+    booking.textContent =
+      pdT(
+        "booking"
+      );
+
+    booking.onclick =
+      ()=>window.open(
+        bookingUrl(
+          place
+        ),
+        "_blank",
+        "noopener"
+      );
+
+    actions.appendChild(
+      booking
+    );
+
+  }
+
+
+  const vote =
+    document.createElement(
+      "div"
+    );
+
+  vote.className =
+    "pd-vote-row";
+
+  const summary =
+    pdVoteInfo(
+      place
+    );
+
+  const yesCount =
+    Number(
+      summary.yes ||
+      0
+    );
+
+  const noCount =
+    Number(
+      summary.no ||
+      0
+    );
+
+  vote.innerHTML = `
+
+    <strong>
+      ${esc(
+        pdT(
+          "pf"
+        )
+      )}
+    </strong>
+
+    <button
+      class="pd-vote-btn yes"
+      type="button"
+    >
+      <span aria-hidden="true">
+        ✓
+      </span>
+
+      <span>
+        ${esc(
+          pdT(
+            "yes"
+          )
+        )}
+      </span>
+
+      ${
+        yesCount
+          ? `
+
+            <span class="pd-vote-number">
+              ${yesCount}
+            </span>
+
+          `
+          : ""
+      }
+
+    </button>
+
+    <button
+      class="pd-vote-btn no"
+      type="button"
+    >
+      <span aria-hidden="true">
+        ✕
+      </span>
+
+      <span>
+        ${esc(
+          pdT(
+            "no"
+          )
+        )}
+      </span>
+
+      ${
+        noCount
+          ? `
+
+            <span class="pd-vote-number">
+              ${noCount}
+            </span>
+
+          `
+          : ""
+      }
+
+    </button>
+
+  `;
+
+  vote
+    .querySelector(
+      ".yes"
+    )
+    .onclick =
+      ()=>pdVoteYes(
+        place
+      );
+
+  vote
+    .querySelector(
+      ".no"
+    )
+    .onclick =
+      ()=>pdVoteNo(
+        place
+      );
+
+  actions.appendChild(
+    vote
+  );
+
+};/* =========================================================
+   SEARCH
+   Broad discovery first.
+   Pet-friendly is a STATUS,
+   not a requirement for discovery.
+========================================================= */
+
+const pdBaseMerge = window.merge;
+window.merge = function(groups){
+  const sourcePlaces = Array.isArray(groups) ? groups.flat().filter(Boolean) : [];
+  const explicitlyNotAllowed = sourcePlaces.filter(place => place.allowsDogs === false);
+  const broadPlaces = sourcePlaces.filter(place => place.allowsDogs !== false);
+  const merged = typeof pdBaseMerge === "function" ? pdBaseMerge([broadPlaces]) : [];
+  const byIdentity = new Map(merged.map(place => [localKey(place), place]));
+  explicitlyNotAllowed.forEach(rawPlace => {
+    const place = withDist(rawPlace);
+    if(!Number.isFinite(place.distance) || place.distance > radius + 1) return;
+    const key = localKey(place);
+    const existing = byIdentity.get(key);
+    byIdentity.set(key, existing ? {...existing, allowsDogs:false} : place);
+  });
+  return [...byIdentity.values()];
+};
+
+function pdSearchSnapshot(){
+
+  return{
+    category:
+      cat,
+
+    latitude:
+      Number(
+        center.lat
+      ),
+
+    longitude:
+      Number(
+        center.lng
+      ),
+
+    radiusKm:
+      Number(
+        radius
+      ),
+
+    language:
+      lang
+  };
+
+}
+
+
+async function pdProviderSearch(
+  snapshot,
+  maxResults = 60
+){
+
+  if(
+    snapshot.category ===
+    "saved"
+  ){
+
+    return [];
+
+  }
+
+  const controller =
+    new AbortController();
+
+  const timer =
+    setTimeout(
+      ()=>controller.abort(),
+      20000
+    );
+
+  try{
+
+    const response =
+      await fetch(
+        API,
+        {
+          method:"POST",
+
+          signal:
+            controller.signal,
+
+          headers:{
+            "Content-Type":
+              "application/json",
+
+            Accept:
+              "application/json"
+          },
+
+          body:
+            JSON.stringify({
+
+              latitude:
+                snapshot.latitude,
+
+              longitude:
+                snapshot.longitude,
+
+              radius:
+                Math.round(
+                  snapshot.radiusKm *
+                  1000
+                ),
+
+              category:
+                snapshot.category,
+
+              maxResults:
+                maxResults,
+
+              language:
+                snapshot.language
+
+            })
+
+        }
+      );
+
+    const data =
+      await response
+        .json()
+        .catch(
+          ()=>({})
+        );
+
+    if(
+      !response.ok ||
+      data.ok !== true
+    ){
+
+      throw new Error(
+        data.error ||
+        "Search error"
+      );
+
+    }
+
+    return (
+      data.places ||
+      []
+    )
+    .map(
+      place=>
+        norm(
+          place,
+          place.source ||
+          "geoapify",
+          snapshot.category ===
+          "all"
+            ? (
+                place.category ||
+                ""
+              )
+            : snapshot.category
+        )
+    )
+    .filter(Boolean);
+
+  }finally{
+
+    clearTimeout(
+      timer
+    );
+
+  }
+
+}
+
+
+function pdStillCurrent(
+  sequence,
+  snapshot
+){
+
+  return (
+    sequence ===
+      pdSearchSequence
+    &&
+    cat ===
+      snapshot.category
+    &&
+    Number(
+      center.lat
+    ) ===
+      snapshot.latitude
+    &&
+    Number(
+      center.lng
+    ) ===
+      snapshot.longitude
+    &&
+    Number(
+      radius
+    ) ===
+      snapshot.radiusKm
+  );
+
+}
+
+
+window.search =
+async function(){
+
+  const sequence =
+    ++pdSearchSequence;
+
+  const snapshot =
+    pdSearchSnapshot();
+
+  limit =
+    12;
+
+  if(snapshot.category === "saved"){
+    pdSearchPending = false;
+    render();
+    setStatus("");
+    return;
+  }
+
+  if(snapshot.category === "events"){
+    pdSearchPending = true;
+    places = [];
+    render();
+    setStatus(t("searching"));
+
+    try{
+      const data = await requestEvents();
+      if(!pdStillCurrent(sequence, snapshot)) return;
+      pdSearchPending = false;
+      renderEvents(data.events || []);
+      setStatus("");
+    }catch(error){
+      if(!pdStillCurrent(sequence, snapshot)) return;
+      console.error("Events loading failed:", error);
+      pdSearchPending = false;
+      renderEvents([]);
+      setStatus(t("error"));
+    }
+    return;
+  }
+
+  /* Keep the currently visible places on screen while fresh results load. */
+  pdSearchPending = true;
+  render();
+  setStatus(t("searching"));
+
+  let firstBatch = [];
+  try{
+    firstBatch = await pdProviderSearch(snapshot, 60);
+  }catch(error){
+    console.warn("Place search:", error);
+  }
+
+  if(!pdStillCurrent(sequence, snapshot)) return;
+
+  pdSearchPending = false;
+  places = merge([firstBatch]);
+  render();
+  setStatus("");
+
+  /* Expand to the full result set in the background after the first
+     batch is already usable. Ignore it if the visitor changes search. */
+  if(firstBatch.length >= 60){
+    pdProviderSearch(snapshot, 500)
+      .then(allPlaces=>{
+        if(!pdStillCurrent(sequence, snapshot)) return;
+        const expanded = merge([allPlaces]);
+        if(expanded.length > places.length){
+          places = expanded;
+          render();
+        }
+      })
+      .catch(error=>console.warn("Expanded place search:", error));
+  }
+};
+
+
+/* PET-FRIENDLY PLACES PAGE LAYOUT */
+
+function pdInstallPlacesLayout(){
+  const discovery = document.querySelector(".discovery");
+  const categories = discovery?.querySelector(".categories");
+  const addButton = document.getElementById("addMap");
+  const addTop = document.getElementById("addTop");
+
+  if(!discovery || !categories || !addButton){
+    return;
+  }
+
+  if(addTop){
+    addTop.hidden = true;
+  }
+
+  let eventAction = document.getElementById("pdEventAddWrap");
+
+  if(!eventAction){
+    eventAction = document.createElement("div");
+    eventAction.id = "pdEventAddWrap";
+    eventAction.className = "pd-event-add-wrap";
+    categories.insertAdjacentElement("afterend", eventAction);
+  }
+
+  eventAction.appendChild(addButton);
+  addButton.removeAttribute("data-t");
+  addButton.classList.add("pd-event-add-button");
+
+  const updateEventAction = ()=>{
+    const selectedCategory =
+      typeof cat !== "undefined"
+        ? cat
+        : document.querySelector(".cat.active")?.dataset.cat;
+
+    const isEvents = selectedCategory === "events";
+    const label = isEvents
+      ? (PD_EVENT_ADD_LABELS[lang] || PD_EVENT_ADD_LABELS.en)
+      : (PD_ADD_PLACE_LABELS[lang] || PD_ADD_PLACE_LABELS.en);
+
+    eventAction.hidden = false;
+    addButton.textContent = label;
+    addButton.setAttribute("aria-label", label);
+  };
+
+  document.addEventListener("click", event=>{
+    if(event.target.closest(".cat")){
+      setTimeout(updateEventAction, 0);
+    }
+  });
+
+  window.addEventListener(
+    "petsdogue:languagechange",
+    ()=>setTimeout(updateEventAction, 0)
+  );
+
+  updateEventAction();
+}
+
+const PD_CATEGORY_GROUP_CONFIG = [
+  {key:"all",ids:["all","cafe","restaurant","pub","pizzeria","hotel","park","beach","veterinary","pet-shop","grooming","barber","beauty","events","saved"]},
+  {key:"food",ids:["cafe","restaurant","pub","pizzeria"]},
+  {key:"beauty",ids:["barber","beauty"]},
+  {key:"outdoors",ids:["hotel","park","beach"]},
+  {key:"pet",ids:["veterinary","pet-shop","grooming"]},
+  {key:"community",ids:["events","saved"]}
+];
+
+const PD_MAP_TAP_LABELS = {
+  en:"Tap the map to open it full screen",uk:"Торкніться карти, щоб відкрити на весь екран",ru:"Нажмите на карту, чтобы открыть на весь экран",fr:"Touchez la carte pour l’ouvrir en plein écran",de:"Karte antippen, um sie im Vollbild zu öffnen",es:"Toca el mapa para abrirlo a pantalla completa",it:"Tocca la mappa per aprirla a schermo intero",pt:"Toque no mapa para o abrir em ecrã inteiro",nl:"Tik op de kaart om deze schermvullend te openen",pl:"Dotknij mapy, aby otworzyć ją na pełnym ekranie",cs:"Klepnutím na mapu ji otevřete přes celou obrazovku",sk:"Ťuknutím na mapu ju otvoríte na celú obrazovku",hu:"Koppints a térképre a teljes képernyős megnyitáshoz",ro:"Atinge harta pentru a o deschide pe tot ecranul",bg:"Докоснете картата, за да я отворите на цял екран",el:"Πατήστε τον χάρτη για πλήρη οθόνη",sv:"Tryck på kartan för att öppna den i helskärm",da:"Tryk på kortet for at åbne det i fuld skærm",no:"Trykk på kartet for å åpne det i fullskjerm",fi:"Avaa kartta koko näytölle napauttamalla",tr:"Haritayı tam ekranda açmak için dokunun",ar:"اضغط على الخريطة لفتحها بملء الشاشة",hi:"मैप को पूरी स्क्रीन में खोलने के लिए टैप करें"
+};
+
+function pdInstallCategoryGroups(){
+  const discovery = document.querySelector(".discovery");
+  const categories = discovery?.querySelector(".categories");
+  if(!discovery || !categories || document.getElementById("pdCategoryGroups")) return;
+
+  const originals = [...categories.querySelectorAll(".cat[data-cat]")];
+  if(!originals.length) return;
+
+  const root = document.createElement("section");
+  root.id = "pdCategoryGroups";
+  root.className = "pd-category-groups";
+  root.setAttribute("aria-label", "Place categories");
+
+  const tabs = document.createElement("div");
+  tabs.className = "pd-category-group-tabs";
+  tabs.setAttribute("role", "tablist");
+  tabs.setAttribute("aria-label", "Category groups");
+
+  const subfilters = document.createElement("div");
+  subfilters.className = "pd-category-group-subfilters";
+  subfilters.setAttribute("role", "group");
+
+  root.append(tabs, subfilters);
+  categories.insertAdjacentElement("beforebegin", root);
+  categories.hidden = true;
+  categories.setAttribute("aria-hidden", "true");
+  const dots = discovery.querySelector(".pd-category-dots");
+  if(dots) dots.hidden = true;
+
+  let activeGroup = "all";
+  const activeCategory = typeof cat !== "undefined" ? cat : "all";
+  const categoryGroup = PD_CATEGORY_GROUP_CONFIG.find(group=>group.ids.includes(activeCategory));
+  if(categoryGroup && activeCategory !== "all") activeGroup = categoryGroup.key;
+
+  function render(){
+    tabs.replaceChildren();
+    PD_CATEGORY_GROUP_CONFIG.forEach(group=>{
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "pd-category-group-tab";
+      button.textContent = pdUx(group.key);
+      button.setAttribute("role", "tab");
+      button.setAttribute("aria-selected", String(group.key === activeGroup));
+      button.addEventListener("click", ()=>{
+        activeGroup = group.key;
+        render();
+      });
+      tabs.appendChild(button);
+    });
+
+    const selectedGroup = PD_CATEGORY_GROUP_CONFIG.find(group=>group.key === activeGroup) || PD_CATEGORY_GROUP_CONFIG[0];
+    const visible = originals.filter(button=>selectedGroup.ids.includes(button.dataset.cat));
+    subfilters.replaceChildren();
+    visible.forEach(original=>{
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "pd-category-group-subfilter";
+      button.innerHTML = original.innerHTML;
+      button.setAttribute("aria-pressed", String(original.classList.contains("active")));
+      button.addEventListener("click", ()=>{
+        const nextGroup = PD_CATEGORY_GROUP_CONFIG.find(group=>group.key !== "all" && group.ids.includes(original.dataset.cat));
+        if(nextGroup) activeGroup = nextGroup.key;
+        original.click();
+        render();
+      });
+      subfilters.appendChild(button);
+    });
+  }
+
+  render();
+  window.addEventListener("petsdogue:languagechange", ()=>setTimeout(render, 0));
+}
+
+function pdInstallFullMapBack(){
+  const openButton = document.getElementById("mapFull");
+  const closeButton = document.getElementById("fullClose");
+  const overlay = document.getElementById("fullOverlay");
+  const mapCanvas = document.getElementById("map");
+  if(!openButton || !closeButton || !overlay || openButton.dataset.pdBackReady === "true") return;
+
+  openButton.dataset.pdBackReady = "true";
+  const openOriginal = openButton.onclick;
+  const closeOriginal = closeButton.onclick;
+  let fullMapWasOpen = false;
+
+  function closeFromHistory(){
+    if(!overlay.classList.contains("open")) return;
+    if(typeof closeOriginal === "function") closeOriginal.call(closeButton);
+    else{
+      overlay.classList.remove("open");
+      document.body.classList.remove("lock");
+    }
+    fullMapWasOpen = false;
+  }
+
+  openButton.onclick = function(event){
+    if(typeof openOriginal === "function") openOriginal.call(openButton, event);
+    setTimeout(()=>{
+      if(!overlay.classList.contains("open")) return;
+      if(!history.state?.pdPetsDogueFullMap){
+        history.pushState(Object.assign({}, history.state || {}, {pdPetsDogueFullMap:true}), "", location.href);
+      }
+      fullMapWasOpen = true;
+      closeButton.setAttribute("aria-label", pdUx("back"));
+      closeButton.title = pdUx("back");
+    }, 0);
+  };
+
+  closeButton.onclick = function(event){
+    if(history.state?.pdPetsDogueFullMap){
+      event?.preventDefault();
+      history.back();
+      return;
+    }
+    closeFromHistory();
+  };
+
+  window.addEventListener("popstate", ()=>{
+    if(fullMapWasOpen && !history.state?.pdPetsDogueFullMap) closeFromHistory();
+  });
+
+  document.addEventListener("keydown", event=>{
+    if(event.key === "Escape" && overlay.classList.contains("open")){
+      if(history.state?.pdPetsDogueFullMap) history.back();
+      else closeFromHistory();
+    }
+  });
+
+  if(mapCanvas && mapCanvas.dataset.pdTapHandlerInstalled !== "true"){
+    mapCanvas.dataset.pdTapHandlerInstalled = "true";
+    mapCanvas.dataset.pdTapToExpand = "true";
+    mapCanvas.removeAttribute("role");
+    const language = (aliases[lang] || lang || "en").toLowerCase();
+    mapCanvas.setAttribute("aria-label", PD_MAP_TAP_LABELS[language] || PD_MAP_TAP_LABELS.en);
+    mapCanvas.setAttribute("tabindex", "0");
+    mapCanvas.addEventListener("click", event=>{
+      if(event.target.closest(".leaflet-control,.leaflet-marker-icon,.leaflet-popup,.leaflet-interactive,button,a,[role=button]")) return;
+      openButton.click();
+    });
+    mapCanvas.addEventListener("keydown", event=>{
+      if((event.key === "Enter" || event.key === " ") && event.target === mapCanvas){
+        event.preventDefault();
+        openButton.click();
+      }
+    });
+    window.addEventListener("petsdogue:languagechange", ()=>{
+      const nextLanguage = (aliases[lang] || lang || "en").toLowerCase();
+      mapCanvas.setAttribute("aria-label", PD_MAP_TAP_LABELS[nextLanguage] || PD_MAP_TAP_LABELS.en);
+    });
+  }
+}
+
+function pdInstallPolicyDone(){
+  const button = document.getElementById("policySave");
+  if(!button) return;
+  button.removeAttribute("data-t");
+
+  const update = ()=>{
+    button.textContent = pdUx("done");
+    button.setAttribute("aria-label", pdUx("done"));
+    button.classList.add("pd-policy-done");
+  };
+
+  update();
+  window.addEventListener("petsdogue:languagechange", ()=>setTimeout(update, 0));
+
+  const originalVoteYes = window.pdVoteYes;
+  if(typeof originalVoteYes === "function" && !originalVoteYes.__pdDoneLabelWrapped){
+    const wrapped = async function(place){
+      const result = await originalVoteYes.call(this, place);
+      setTimeout(update, 0);
+      return result;
+    };
+    wrapped.__pdDoneLabelWrapped = true;
+    window.pdVoteYes = wrapped;
+  }
+}
+
+function pdInstallSortControl(){
+  const select = document.getElementById("sort");
+  if(!select || select.dataset.pdCustomSort === "true") return;
+  select.dataset.pdCustomSort = "true";
+  select.classList.add("pd-sort-native-hidden");
+  select.tabIndex = -1;
+  select.setAttribute("aria-hidden", "true");
+
+  const root = document.createElement("div");
+  root.className = "pd-sort-control";
+  root.id = "pdSortControl";
+
+  const trigger = document.createElement("button");
+  trigger.type = "button";
+  trigger.className = "pd-sort-trigger";
+  trigger.setAttribute("aria-haspopup", "menu");
+  trigger.setAttribute("aria-expanded", "false");
+
+  const chevron = document.createElement("span");
+  chevron.className = "pd-sort-chevron";
+  chevron.setAttribute("aria-hidden", "true");
+  chevron.textContent = "⌄";
+  trigger.append(document.createElement("span"), chevron);
+
+  const triggerLabel = trigger.firstElementChild;
+  const menu = document.createElement("div");
+  menu.className = "pd-sort-menu";
+  menu.setAttribute("role", "menu");
+  menu.hidden = true;
+
+  root.append(trigger, menu);
+  select.insertAdjacentElement("beforebegin", root);
+
+  function close(){
+    menu.hidden = true;
+    root.classList.remove("open");
+    trigger.setAttribute("aria-expanded", "false");
+  }
+
+  function render(){
+    const selected = [...select.options].find(option=>option.value === select.value) || select.options[0];
+    triggerLabel.textContent = selected?.textContent.trim() || "Sort places";
+    menu.replaceChildren();
+
+    [...select.options].forEach(option=>{
+      const item = document.createElement("button");
+      item.type = "button";
+      item.className = "pd-sort-option";
+      item.setAttribute("role", "menuitemradio");
+      item.setAttribute("aria-checked", String(option.value === select.value));
+      item.textContent = option.textContent.trim();
+      item.addEventListener("click", ()=>{
+        select.value = option.value;
+        select.dispatchEvent(new Event("change", {bubbles:true}));
+        render();
+        close();
+        trigger.focus();
+      });
+      menu.appendChild(item);
+    });
+  }
+
+  trigger.addEventListener("click", ()=>{
+    const opening = menu.hidden;
+    menu.hidden = !opening;
+    root.classList.toggle("open", opening);
+    trigger.setAttribute("aria-expanded", String(opening));
+  });
+
+  document.addEventListener("click", event=>{
+    if(!root.contains(event.target)) close();
+  });
+
+  document.addEventListener("keydown", event=>{
+    if(event.key === "Escape" && !menu.hidden){
+      close();
+      trigger.focus();
+    }
+  });
+
+  window.addEventListener("petsdogue:languagechange", ()=>setTimeout(render, 0));
+  select.addEventListener("change", render);
+  render();
+}
+
+function pdInstallAddPlaceDraft(){
+  const addButton = document.getElementById("addMap");
+  if(!addButton || addButton.dataset.pdDraftReady === "true") return;
+  addButton.dataset.pdDraftReady = "true";
+
+  let overlay = document.getElementById("pdPlaceSuggestionOverlay");
+  if(!overlay){
+    overlay = document.createElement("div");
+    overlay.id = "pdPlaceSuggestionOverlay";
+    overlay.className = "pd-place-suggestion-overlay";
+    overlay.setAttribute("role", "presentation");
+
+    const dialog = document.createElement("section");
+    dialog.className = "pd-place-suggestion-dialog";
+    dialog.setAttribute("role", "dialog");
+    dialog.setAttribute("aria-modal", "true");
+    dialog.setAttribute("aria-labelledby", "pdPlaceSuggestionTitle");
+
+    const header = document.createElement("div");
+    header.className = "pd-place-suggestion-header";
+    const title = document.createElement("h2");
+    title.id = "pdPlaceSuggestionTitle";
+    const close = document.createElement("button");
+    close.type = "button";
+    close.className = "pd-place-suggestion-close";
+    close.textContent = "×";
+    close.setAttribute("aria-label", "Close");
+    header.append(title, close);
+
+    const form = document.createElement("form");
+    form.className = "pd-place-suggestion-form";
+    const field = (labelText, name, type)=>{
+      const label = document.createElement("label");
+      label.className = "pd-place-suggestion-field";
+      const caption = document.createElement("span");
+      caption.textContent = labelText;
+      const input = document.createElement(type === "select" ? "select" : "input");
+      input.name = name;
+      if(type !== "select") input.type = type || "text";
+      label.append(caption, input);
+      return {label,input};
+    };
+    const nameField = field("", "name", "text");
+    nameField.input.required = true;
+    nameField.input.maxLength = 120;
+    nameField.input.autocomplete = "organization";
+    const categoryField = field("", "category", "select");
+    categoryField.input.required = true;
+    const addressField = field("", "address", "text");
+    addressField.input.required = true;
+    addressField.input.maxLength = 300;
+    addressField.input.autocomplete = "street-address";
+    const policyField = field("", "policy", "url");
+    policyField.input.maxLength = 500;
+    policyField.input.placeholder = "https://";
+
+    const note = document.createElement("p");
+    note.className = "pd-place-suggestion-note";
+    const localOnly = document.createElement("p");
+    localOnly.className = "pd-place-suggestion-local-only";
+    const message = document.createElement("p");
+    message.className = "pd-place-suggestion-message";
+    message.setAttribute("aria-live", "polite");
+
+    const actions = document.createElement("div");
+    actions.className = "pd-place-suggestion-actions";
+    const cancel = document.createElement("button");
+    cancel.type = "button";
+    cancel.className = "pd-place-suggestion-cancel";
+    const save = document.createElement("button");
+    save.type = "submit";
+    save.className = "pd-place-suggestion-save";
+    actions.append(cancel, save);
+
+    form.append(nameField.label, categoryField.label, addressField.label, policyField.label, note, localOnly, message, actions);
+    dialog.append(header, form);
+    overlay.appendChild(dialog);
+    document.body.appendChild(overlay);
+
+    function closeForm(){
+      overlay.classList.remove("open");
+      document.body.classList.remove("pd-place-suggestion-open");
+      message.textContent = "";
+    }
+    close.onclick = closeForm;
+    cancel.onclick = closeForm;
+    overlay.addEventListener("click", event=>{ if(event.target === overlay) closeForm(); });
+    document.addEventListener("keydown", event=>{
+      if(event.key === "Escape" && overlay.classList.contains("open")) closeForm();
+    });
+
+    function updateText(){
+      title.textContent = pdUx("title");
+      nameField.label.firstChild.textContent = pdUx("name");
+      categoryField.label.firstChild.textContent = pdUx("category");
+      addressField.label.firstChild.textContent = pdUx("address");
+      policyField.label.firstChild.textContent = pdUx("policy");
+      note.textContent = pdUx("pending");
+      localOnly.textContent = pdUx("localOnly");
+      cancel.textContent = pdUx("cancel");
+      save.textContent = pdUx("save");
+      close.setAttribute("aria-label", pdUx("cancel"));
+    }
+
+    function updateOptions(){
+      const originals = [...document.querySelectorAll(".categories .cat[data-cat]")]
+        .filter(button=>!["all","events","saved"].includes(button.dataset.cat));
+      const current = typeof cat !== "undefined" ? cat : "cafe";
+      categoryField.input.replaceChildren();
+      originals.forEach(original=>{
+        const option = document.createElement("option");
+        option.value = original.dataset.cat;
+        option.textContent = original.textContent.trim().replace(/^\S+\s*/, "");
+        option.selected = original.dataset.cat === current;
+        categoryField.input.appendChild(option);
+      });
+    }
+
+    form.addEventListener("submit", event=>{
+      event.preventDefault();
+      if(!form.reportValidity()) return;
+
+      const suggestion = {
+        id:"draft-" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2,8),
+        name:nameField.input.value.trim(),
+        category:categoryField.input.value,
+        address:addressField.input.value.trim(),
+        policySource:policyField.input.value.trim(),
+        petPolicy:"unconfirmed",
+        status:"local-draft",
+        createdAt:new Date().toISOString()
+      };
+
+      try{
+        const previous = JSON.parse(localStorage.getItem(PD_PLACE_SUGGESTION_KEY) || "[]");
+        const drafts = Array.isArray(previous) ? previous.slice(-49) : [];
+        drafts.push(suggestion);
+        localStorage.setItem(PD_PLACE_SUGGESTION_KEY, JSON.stringify(drafts));
+        message.textContent = pdUx("saved") + " " + pdUx("localOnly");
+        form.reset();
+        updateOptions();
+        setTimeout(closeForm, 2600);
+      }catch(error){
+        console.warn("Could not save local place draft:", error);
+        message.textContent = pdUx("required");
+      }
+    });
+
+    overlay._pdUpdateText = updateText;
+    overlay._pdUpdateOptions = updateOptions;
+    overlay._pdOpen = ()=>{
+      updateText();
+      updateOptions();
+      overlay.classList.add("open");
+      document.body.classList.add("pd-place-suggestion-open");
+      nameField.input.focus();
+    };
+  }
+
+  const originalClick = addButton.onclick;
+  addButton.onclick = function(event){
+    const selectedCategory = typeof cat !== "undefined" ? cat : document.querySelector(".cat.active")?.dataset.cat;
+    if(selectedCategory === "events"){
+      if(typeof originalClick === "function") return originalClick.call(addButton, event);
+      return;
+    }
+    event?.preventDefault();
+    overlay._pdOpen?.();
+  };
+
+  window.addEventListener("petsdogue:languagechange", ()=>{
+    overlay._pdUpdateText?.();
+    overlay._pdUpdateOptions?.();
+  });
+}
+
+function pdInstallCompactFilterBar(){
+  const root = document.getElementById("pdCategoryGroups");
+  const tabs = root?.querySelector(".pd-category-group-tabs");
+  const subfilters = root?.querySelector(".pd-category-group-subfilters");
+  const policyFilters = document.getElementById("petPolicyFilters");
+  const sortControl = document.getElementById("pdSortControl");
+  if(!root || !tabs || !subfilters || !policyFilters || !sortControl || root.dataset.pdCompactReady === "true") return;
+
+  root.dataset.pdCompactReady = "true";
+  root.classList.add("pd-compact-filter-bar");
+  const labels = {
+    en:{category:"Category",policy:"Pet rules",all:"All",nearest:"Nearest",rating:"Top rated",popular:"Popular"},
+    uk:{category:"Категорії",policy:"Правила",all:"Усі",nearest:"Поруч",rating:"Рейтинг",popular:"Популярні"},
+    ru:{category:"Категории",policy:"Правила",all:"Все",nearest:"Рядом",rating:"Рейтинг",popular:"Популярные"},
+    fr:{category:"Catégories",policy:"Règles",all:"Tout",nearest:"Proches",rating:"Mieux notés",popular:"Populaires"},
+    de:{category:"Kategorien",policy:"Tierregeln",all:"Alle",nearest:"Nächste",rating:"Top bewertet",popular:"Beliebt"},
+    es:{category:"Categorías",policy:"Normas",all:"Todo",nearest:"Cerca",rating:"Mejor valorados",popular:"Populares"},
+    it:{category:"Categorie",policy:"Regole",all:"Tutti",nearest:"Vicini",rating:"Più votati",popular:"Popolari"},
+    pt:{category:"Categorias",policy:"Regras",all:"Todos",nearest:"Perto",rating:"Mais bem avaliados",popular:"Populares"},
+    nl:{category:"Categorieën",policy:"Regels",all:"Alles",nearest:"Dichtbij",rating:"Best beoordeeld",popular:"Populair"},
+    pl:{category:"Kategorie",policy:"Zasady",all:"Wszystkie",nearest:"Najbliższe",rating:"Najwyżej oceniane",popular:"Popularne"},
+    cs:{category:"Kategorie",policy:"Pravidla",all:"Vše",nearest:"Nejbližší",rating:"Nejlépe hodnocené",popular:"Oblíbené"},
+    sk:{category:"Kategórie",policy:"Pravidlá",all:"Všetky",nearest:"Najbližšie",rating:"Najlepšie hodnotené",popular:"Obľúbené"},
+    hu:{category:"Kategóriák",policy:"Szabályok",all:"Összes",nearest:"Közelben",rating:"Legjobbra értékelt",popular:"Népszerű"},
+    ro:{category:"Categorii",policy:"Reguli",all:"Toate",nearest:"Aproape",rating:"Cele mai apreciate",popular:"Populare"},
+    bg:{category:"Категории",policy:"Правила",all:"Всички",nearest:"Наблизо",rating:"Най-висок рейтинг",popular:"Популярни"},
+    el:{category:"Κατηγορίες",policy:"Κανόνες",all:"Όλα",nearest:"Κοντά",rating:"Κορυφαία",popular:"Δημοφιλή"},
+    sv:{category:"Kategorier",policy:"Regler",all:"Alla",nearest:"Närmast",rating:"Högst betyg",popular:"Populära"},
+    da:{category:"Kategorier",policy:"Regler",all:"Alle",nearest:"Nærmest",rating:"Bedst vurderet",popular:"Populære"},
+    no:{category:"Kategorier",policy:"Regler",all:"Alle",nearest:"Nærmest",rating:"Best vurdert",popular:"Populære"},
+    fi:{category:"Kategoriat",policy:"Säännöt",all:"Kaikki",nearest:"Lähin",rating:"Parhaat arviot",popular:"Suositut"},
+    tr:{category:"Kategoriler",policy:"Kurallar",all:"Tümü",nearest:"Yakında",rating:"En yüksek puan",popular:"Popüler"},
+    ar:{category:"الفئات",policy:"قواعد الحيوانات",all:"الكل",nearest:"الأقرب",rating:"الأعلى تقييمًا",popular:"الأكثر شيوعًا"},
+    hi:{category:"श्रेणियाँ",policy:"पालतू नियम",all:"सभी",nearest:"नज़दीकी",rating:"सबसे अच्छी रेटिंग",popular:"लोकप्रिय"}
+  };
+  const locale = ()=>labels[(aliases[lang] || lang || "en").toLowerCase()] || labels.en;
+  const makeControl = (kind, icon, ariaLabel)=>{
+    const control = document.createElement("div");
+    control.className = `pd-compact-control pd-compact-${kind}`;
+    const trigger = document.createElement("button");
+    trigger.type = "button";
+    trigger.className = "pd-compact-trigger";
+    trigger.setAttribute("aria-haspopup", "true");
+    trigger.setAttribute("aria-expanded", "false");
+    trigger.setAttribute("aria-label", ariaLabel);
+    const iconNode = document.createElement("span");
+    iconNode.className = "pd-compact-icon";
+    iconNode.setAttribute("aria-hidden", "true");
+    iconNode.textContent = icon;
+    const labelNode = document.createElement("span");
+    labelNode.className = "pd-compact-label";
+    const chevron = document.createElement("span");
+    chevron.className = "pd-compact-chevron";
+    chevron.setAttribute("aria-hidden", "true");
+    chevron.textContent = "⌄";
+    trigger.append(iconNode, labelNode, chevron);
+    const menu = document.createElement("div");
+    menu.className = "pd-compact-menu";
+    menu.hidden = true;
+    control.append(trigger, menu);
+    trigger.addEventListener("click", ()=>{
+      const opening = menu.hidden;
+      closeMenus();
+      menu.hidden = !opening;
+      trigger.setAttribute("aria-expanded", String(opening));
+      control.classList.toggle("open", opening);
+    });
+    return {control,trigger,labelNode,menu};
+  };
+
+  const category = makeControl("category", "▦", "Choose a category");
+  const policy = makeControl("policy", "🐾", "Choose pet rules");
+  const row = document.createElement("div");
+  row.className = "pd-compact-filter-row";
+  category.menu.classList.add("pd-category-menu");
+  policy.menu.classList.add("pd-policy-menu");
+  category.menu.append(tabs, subfilters);
+  policy.menu.append(policyFilters);
+  root.replaceChildren(row);
+  row.append(category.control, policy.control, sortControl);
+  sortControl.classList.add("pd-compact-control", "pd-compact-sort");
+
+  function closeMenus(){
+    root.querySelectorAll(".pd-compact-menu").forEach(menu=>{menu.hidden=true;});
+    root.querySelectorAll(".pd-compact-trigger").forEach(button=>button.setAttribute("aria-expanded","false"));
+    root.querySelectorAll(".pd-compact-control.open").forEach(control=>control.classList.remove("open"));
+    const sortMenu = sortControl.querySelector(".pd-sort-menu");
+    const sortTrigger = sortControl.querySelector(".pd-sort-trigger");
+    if(sortMenu){sortMenu.hidden=true;sortControl.classList.remove("open");}
+    if(sortTrigger) sortTrigger.setAttribute("aria-expanded","false");
+  }
+
+  function updateLabels(){
+    const text = locale();
+    const selectedGroup = tabs.querySelector('[role="tab"][aria-selected="true"]');
+    const current = [...document.querySelectorAll(".categories .cat[data-cat]")].find(button=>button.classList.contains("active"));
+    const activeCategoryName = current?.querySelector("span")?.textContent.trim();
+    const categoryName = activeCategoryName || selectedGroup?.textContent.trim() || text.all;
+    category.labelNode.textContent = `${text.category} · ${categoryName}`;
+    const activePolicy = policyFilters.querySelector(".pet-policy-filter.active");
+    const policyName = activePolicy?.textContent.trim() || text.all;
+    policy.labelNode.textContent = `${text.policy} · ${policyName}`;
+    category.trigger.setAttribute("aria-label", `${text.category}: ${categoryName}`);
+    policy.trigger.setAttribute("aria-label", `${text.policy}: ${policyName}`);
+    const select = document.getElementById("sort");
+    const sortTrigger = sortControl.querySelector(".pd-sort-trigger");
+    const sortLabel = sortTrigger?.firstElementChild;
+    if(select && sortLabel){
+      const key = select.value === "rating" ? "rating" : select.value === "popular" ? "popular" : "nearest";
+      sortLabel.textContent = text[key];
+      sortTrigger.setAttribute("aria-label", text[key]);
+    }
+  }
+
+  document.addEventListener("click", event=>{if(!root.contains(event.target)) closeMenus();});
+  document.addEventListener("keydown", event=>{if(event.key === "Escape") closeMenus();});
+  policyFilters.addEventListener("click", event=>{if(event.target.closest(".pet-policy-filter")) setTimeout(updateLabels,0);});
+  document.addEventListener("click", event=>{
+    if(event.target.closest(".categories .cat[data-cat]") || event.target.closest(".pd-category-group-subfilter")) setTimeout(updateLabels,0);
+    if(event.target.closest(".pd-category-group-tab")) setTimeout(updateLabels,0);
+  });
+  sortControl.querySelector(".pd-sort-trigger")?.addEventListener("click", ()=>{
+    category.menu.hidden = true;
+    policy.menu.hidden = true;
+    category.trigger.setAttribute("aria-expanded","false");
+    policy.trigger.setAttribute("aria-expanded","false");
+    category.control.classList.remove("open");
+    policy.control.classList.remove("open");
+  });
+  document.addEventListener("petsdogue:languagechange", ()=>setTimeout(updateLabels,0));
+  document.getElementById("sort")?.addEventListener("change", ()=>setTimeout(updateLabels,0));
+  updateLabels();
+}
+
+function pdInstallNextControlsStyles(){
+  if(document.getElementById("pd-map-next-controls-style")) return;
+  const style = document.createElement("style");
+  style.id = "pd-map-next-controls-style";
+  style.textContent = [
+    ".pd-category-groups{display:grid;gap:6px;width:100%;margin:5px 0 2px;min-width:0}",
+    ".pd-category-group-tabs,.pd-category-group-subfilters{display:flex;gap:7px;align-items:center;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:2px 1px 5px}",
+    ".pd-category-group-tabs::-webkit-scrollbar,.pd-category-group-subfilters::-webkit-scrollbar{display:none}",
+    ".pd-category-group-tab,.pd-category-group-subfilter{flex:0 0 auto;min-height:36px;border:1px solid #cfc5b4;border-radius:999px;background:#fffdf8;color:#171717;padding:0 12px;font-size:12px;font-weight:800;white-space:nowrap}",
+    ".pd-category-group-tab[aria-selected=true],.pd-category-group-subfilter[aria-pressed=true]{background:#111;color:#f1d384;border-color:#111;box-shadow:0 3px 8px rgba(0,0,0,.18)}",
+    ".pd-category-group-subfilter{min-height:34px;background:#f8f4eb}",
+    ".pd-event-add-wrap .map-add{min-height:46px!important;border-radius:999px!important}",
+    ".discovery .categories[hidden]{display:none!important}",
+    ".pd-compact-filter-bar{display:block!important;width:100%;margin:7px 0 2px!important;padding:0!important;min-width:0;position:relative;z-index:1100}",
+    ".pd-compact-filter-row{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;width:100%;align-items:start}",
+    ".pd-compact-policy,.pd-compact-sort{display:none!important}",
+    "main.page.pd-final-page #more[hidden]{display:none!important}",
+    ".pd-compact-control{position:relative;min-width:0;flex:initial!important}",
+    ".pd-compact-trigger{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;width:100%!important;min-width:0!important;min-height:46px!important;padding:0 9px!important;border:1.5px solid #171717!important;border-radius:16px!important;background:#fffdf8!important;color:#111!important;box-shadow:0 2px 5px rgba(0,0,0,.08)!important;font-size:12px!important;font-weight:900!important;white-space:nowrap!important;overflow:hidden!important}",
+    ".pd-compact-trigger:focus-visible{outline:3px solid #1d78f2!important;outline-offset:2px!important}",
+    ".pd-compact-control.open>.pd-compact-trigger{background:#111!important;color:#f3cf63!important;border-color:#111!important}",
+    ".pd-compact-icon{flex:0 0 auto;font-size:16px;line-height:1}",
+    ".pd-compact-label{min-width:0;overflow:hidden;text-overflow:ellipsis}",
+    ".pd-compact-chevron{flex:0 0 auto;font-size:16px;line-height:1;color:#8a6418}",
+    ".pd-compact-menu{position:absolute;top:calc(100% + 7px);left:0;right:auto;z-index:20000;width:min(440px,calc(100vw - 28px));max-height:min(56vh,440px);overflow:auto;padding:12px;border:1px solid #d8d0c1;border-radius:18px;background:#fffdf8;box-shadow:0 16px 38px rgba(0,0,0,.22)}",
+    ".pd-compact-menu[hidden]{display:none!important}",
+    ".pd-compact-policy .pd-compact-menu{left:50%;transform:translateX(-50%)}",
+    ".pd-compact-category .pd-category-group-tabs{border:0;padding:0 0 9px;margin:0 0 8px}",
+    ".pd-compact-category .pd-category-group-subfilters{display:flex;flex-wrap:wrap;overflow:visible;padding:0;gap:7px}",
+    ".pd-compact-category .pd-category-group-tab,.pd-compact-category .pd-category-group-subfilter{min-height:40px;font-size:13px}",
+    ".pd-compact-policy .pet-policy-filters{display:flex!important;flex-wrap:wrap!important;overflow:visible!important;gap:8px!important;padding:0!important;margin:0!important}",
+    ".pd-compact-policy .pet-policy-filter-label{width:100%;margin:0 0 3px;font-size:12px!important}",
+    ".pd-compact-policy .pet-policy-filter{min-height:42px!important;padding:0 14px!important;font-size:12px!important}",
+    ".pd-compact-sort .pd-sort-trigger{min-height:46px;max-width:none;width:100%;border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;color:#111;font-size:12px;font-weight:900}",
+    ".pd-compact-sort .pd-sort-chevron{display:none}",
+    ".pd-compact-sort .pd-sort-trigger:before{content:'↕';font-size:16px;color:#111}",
+    ".pd-compact-sort .pd-sort-menu{top:calc(100% + 7px);right:0;min-width:190px}",
+    ".pd-compact-sort{min-height:46px;border:1.5px solid #171717;border-radius:16px;background:#fffdf8;box-shadow:0 2px 5px rgba(0,0,0,.08)}",
+    "@media(max-width:610px){.pd-compact-filter-row{gap:6px}.pd-compact-trigger{min-height:43px!important;padding:0 6px!important;gap:4px!important;border-radius:13px!important;font-size:10px!important}.pd-compact-icon{font-size:14px}.pd-compact-chevron{font-size:14px}.pd-compact-menu{width:min(420px,calc(100vw - 24px));max-height:58vh;padding:10px}.pd-compact-policy .pd-compact-menu{left:auto;right:0;transform:none}.pd-compact-sort .pd-sort-trigger{min-height:43px;font-size:10px}.pd-compact-sort{min-height:43px;border-radius:13px}}",
+    "#mapFull.map-full{position:absolute!important;right:14px!important;bottom:14px!important;left:auto!important;top:auto!important;z-index:1200!important;display:grid!important;place-items:center!important;width:58px!important;height:58px!important;min-width:58px!important;min-height:58px!important;padding:0!important;border:0!important;border-radius:14px!important;background:#0878f9!important;color:#fff!important;box-shadow:0 5px 16px rgba(0,75,190,.35)!important;font-size:30px!important;font-weight:900!important;line-height:1!important;cursor:pointer!important}",
+    "#mapFull.map-full:hover{background:#0067e8!important;transform:translateY(-1px)}",
+    "#mapFull.map-full:focus-visible{outline:3px solid #111!important;outline-offset:3px!important}",
+    "#policySave.pd-policy-done{background:#65e51f!important;color:#111!important;border-color:#65e51f!important;font-weight:900!important}",
+    ".pd-place-suggestion-overlay{display:none;position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.68);align-items:center;justify-content:center;padding:16px}",
+    ".pd-place-suggestion-overlay.open{display:flex}",
+    ".pd-place-suggestion-open{overflow:hidden}",
+    ".pd-place-suggestion-dialog{width:min(560px,100%);max-height:min(88vh,820px);overflow:auto;background:#f7f2e8;color:#111;border:2px solid #111;border-radius:22px;box-shadow:0 20px 65px rgba(0,0,0,.35);padding:18px}",
+    ".pd-place-suggestion-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;border-bottom:1px solid #d9d0c0;padding-bottom:10px;margin-bottom:12px}",
+    ".pd-place-suggestion-header h2{font:400 27px/1.05 Georgia,serif;margin:0}",
+    ".pd-place-suggestion-close{width:40px;height:40px;border:1px solid #111;border-radius:50%;background:#fff;font-size:25px;line-height:1}",
+    ".pd-place-suggestion-form{display:grid;gap:11px}",
+    ".pd-place-suggestion-field{display:grid;gap:5px;font-size:12px;font-weight:800}",
+    ".pd-place-suggestion-field input,.pd-place-suggestion-field select{width:100%;min-height:44px;padding:9px 11px;border:1px solid #aaa08e;border-radius:11px;background:#fff;color:#111}",
+    ".pd-place-suggestion-note,.pd-place-suggestion-local-only{margin:0;padding:10px 11px;border-radius:10px;font-size:12px;line-height:1.4}",
+    ".pd-place-suggestion-note{background:#fff4d2;border:1px solid #d6b45e}",
+    ".pd-place-suggestion-local-only{background:#f4e5e4;border:1px solid #c98d8b}",
+    ".pd-place-suggestion-message{min-height:18px;margin:0;font-size:12px;font-weight:800}",
+    ".pd-place-suggestion-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}",
+    ".pd-place-suggestion-actions button{min-height:44px;border:1px solid #111;border-radius:999px;font-weight:900}",
+    ".pd-place-suggestion-cancel{background:#fff;color:#111}",
+    ".pd-place-suggestion-save{background:#65e51f;color:#111}",
+    "@media(max-width:610px){.pd-category-group-tab,.pd-category-group-subfilter{min-height:36px;padding:0 10px;font-size:11px}.pd-place-suggestion-dialog{padding:15px;border-radius:18px}.pd-place-suggestion-header h2{font-size:24px}}"
+  ].join("\n");
+  document.head.appendChild(style);
+}
+
+function pdInstallApprovedCardFinish(){
+  if(document.getElementById("pd-approved-card-final-20261129")) return;
+  const style=document.createElement("style");
+  style.id="pd-approved-card-final-20261129";
+  style.textContent=`
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-card-media .pd-category-photo-badge{
+      position:absolute!important;z-index:7!important;top:10px!important;left:10px!important;
+      display:inline-flex!important;align-items:center!important;justify-content:center!important;
+      max-width:calc(100% - 72px)!important;min-height:38px!important;padding:7px 13px!important;
+      overflow:hidden!important;border:1px solid rgba(17,17,17,.35)!important;border-radius:999px!important;
+      background:#ffd75b!important;color:#111!important;box-shadow:0 2px 8px rgba(0,0,0,.22)!important;
+      font:900 13px/1.1 Arial,Helvetica,sans-serif!important;text-overflow:ellipsis!important;white-space:nowrap!important
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card[data-policy-state="yes"] .pd-category-photo-badge{
+      background:#54ef0b!important;border-color:#309d13!important;color:#071007!important
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card[data-policy-state="no"] .pd-category-photo-badge{
+      background:#f04452!important;border-color:#c61628!important;color:#fff!important
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row{
+      display:flex!important;align-items:center!important;gap:8px!important;width:100%!important;min-width:0!important
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row h2{
+      flex:1 1 auto!important;min-width:0!important;margin:0!important;overflow-wrap:anywhere!important
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row .heart{
+      position:relative!important;inset:auto!important;flex:0 0 42px!important;width:42px!important;height:42px!important;
+      min-width:42px!important;min-height:42px!important;margin:0!important;padding:0!important;
+      border:0!important;border-radius:0!important;background:transparent!important;color:#ed1b35!important;
+      box-shadow:none!important;font-size:32px!important;line-height:1!important
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row .heart.on{color:#ed1b35!important}
+    @media(max-width:600px){
+      main.page.pd-final-page #cards .card.pd-venue-card .pd-card-media .pd-category-photo-badge{
+        top:8px!important;left:8px!important;min-height:34px!important;padding:6px 10px!important;font-size:12px!important
+      }
+      main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row .heart{
+        flex-basis:38px!important;width:38px!important;height:38px!important;min-width:38px!important;min-height:38px!important;font-size:29px!important
+      }
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+function pdInstallReferenceCardLayout(){
+  if(document.getElementById("pd-reference-card-layout-20261130")) return;
+  const style=document.createElement("style");
+  style.id="pd-reference-card-layout-20261130";
+  style.textContent=`
+    main.page.pd-final-page .pd-final-results-layout{grid-template-columns:repeat(12,minmax(0,1fr))!important;grid-auto-flow:row!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card{grid-column:span 6!important;grid-row:auto!important;order:0!important;align-self:stretch!important;width:auto!important;min-width:0!important;min-height:0!important;height:auto!important;max-height:none!important;overflow:hidden!important;border:2px solid #138b43!important;border-radius:17px!important;background:#f6f0e5!important;color:#171717!important;box-shadow:0 2px 0 rgba(0,0,0,.12),0 5px 12px rgba(0,0,0,.12)!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card[data-policy-state="unknown"]{border-color:#d69b00!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card[data-policy-state="no"]{border-color:#de2337!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card::before,main.page.pd-final-page #cards>.card.pd-venue-card::after{content:none!important;display:none!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-media{position:relative!important;display:block!important;flex:0 0 auto!important;width:calc(100% - 12px)!important;height:auto!important;min-height:0!important;max-height:none!important;aspect-ratio:1.27/1!important;margin:6px auto 0!important;overflow:hidden!important;border:1px solid #171717!important;border-radius:12px!important;background:#ddd!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-media .card-bg,main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-media .card-photo{position:absolute!important;inset:0!important;display:block!important;width:100%!important;height:100%!important;min-height:0!important;max-height:none!important;flex:none!important;object-fit:cover!important;border-radius:0!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-media .card-bg{z-index:0!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-media .card-photo{z-index:1!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-category-photo-badge{position:absolute!important;z-index:7!important;top:7px!important;left:7px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;max-width:calc(100% - 16px)!important;min-height:27px!important;padding:5px 10px!important;overflow:hidden!important;border:1px solid rgba(0,0,0,.28)!important;border-radius:999px!important;background:#ffd75b!important;color:#111!important;box-shadow:0 2px 5px rgba(0,0,0,.2)!important;font:900 11px/1.05 Arial,Helvetica,sans-serif!important;text-overflow:ellipsis!important;text-transform:uppercase!important;white-space:nowrap!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card[data-policy-state="yes"] .pd-category-photo-badge{background:#54ef0b!important;border-color:#309d13!important;color:#071007!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card[data-policy-state="no"] .pd-category-photo-badge{background:#f04452!important;border-color:#c61628!important;color:#fff!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-gallery{position:absolute!important;z-index:4!important;right:0!important;bottom:0!important;left:0!important;min-height:30px!important;padding:5px 7px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:5px!important;background:linear-gradient(transparent,rgba(0,0,0,.76))!important;color:#fff!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-dots{gap:5px!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-dot{flex-basis:8px!important;width:8px!important;height:8px!important;min-width:8px!important;min-height:8px!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-card-count{padding:3px 7px!important;font-size:9px!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .card-body{position:relative!important;inset:auto!important;z-index:2!important;display:flex!important;flex:1 1 auto!important;flex-direction:column!important;justify-content:flex-start!important;gap:6px!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;padding:8px!important;background:#f6f0e5!important;color:#171717!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-venue-title-row{display:flex!important;align-items:center!important;gap:4px!important;width:100%!important;min-width:0!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-venue-title-row h2{flex:1 1 auto!important;min-width:0!important;margin:0!important;color:#153c27!important;font:900 clamp(14px,4.2vw,20px)/1.06 Arial,Helvetica,sans-serif!important;letter-spacing:-.02em!important;overflow-wrap:anywhere!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-venue-title-row .heart{position:static!important;inset:auto!important;flex:0 0 32px!important;width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;color:#ed1b35!important;box-shadow:none!important;font-size:26px!important;line-height:1!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-venue-title-row .heart.on{color:#ed1b35!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .address{display:flex!important;align-items:flex-start!important;gap:5px!important;min-width:0!important;margin:0!important;padding:0!important;color:#20201d!important;font:400 10px/1.25 Arial,Helvetica,sans-serif!important;overflow:visible!important;white-space:normal!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .address span{display:block!important;min-width:0!important;overflow-wrap:anywhere!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-address-pin{flex:0 0 15px!important;width:15px!important;height:15px!important;margin-top:1px!important;fill:none!important;stroke:#111!important;stroke-width:2!important;stroke-linecap:round!important;stroke-linejoin:round!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .meta{display:flex!important;align-items:center!important;gap:5px!important;min-width:0!important;margin:0!important;padding:0!important;color:#171717!important;font:850 11px/1.15 Arial,Helvetica,sans-serif!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pet-row,main.page.pd-final-page #cards>.card.pd-venue-card .pd-community-state{display:none!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-question{margin:2px 0 0!important;padding-top:6px!important;border-top:1px solid rgba(17,17,17,.24)!important;color:#171717!important;font:850 11px/1.15 Arial,Helvetica,sans-serif!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-row{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;gap:6px!important;min-width:0!important;margin:0!important;padding:0 0 6px!important;border:0!important;border-bottom:1px solid rgba(17,17,17,.24)!important;background:transparent!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-btn{display:flex!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:100%!important;min-width:0!important;min-height:29px!important;height:auto!important;margin:0!important;padding:4px!important;border:1.5px solid!important;border-radius:9px!important;box-shadow:none!important;font:850 11px/1.05 Arial,Helvetica,sans-serif!important;white-space:nowrap!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-btn.yes{border-color:#128143!important;background:#e7f5e7!important;color:#075d2b!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-btn.no{border-color:#de2337!important;background:#ffebec!important;color:#b3091f!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-number{display:inline-grid!important;place-items:center!important;min-width:16px!important;height:16px!important;padding:0 4px!important;border-radius:999px!important;background:rgba(0,0,0,.08)!important;color:inherit!important;font-size:9px!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-count{display:none!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .actions{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;min-width:0!important;margin:0!important;padding:0!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .actions button{display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:7px!important;width:100%!important;min-width:0!important;min-height:31px!important;height:auto!important;margin:0!important;padding:5px 2px!important;border:0!important;border-bottom:1px solid rgba(17,17,17,.18)!important;border-radius:0!important;background:transparent!important;color:#171717!important;box-shadow:none!important;font:750 11px/1.1 Arial,Helvetica,sans-serif!important;text-align:left!important;white-space:normal!important;overflow-wrap:anywhere!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .actions button:last-child{border-bottom:0!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .actions button::after{content:"›";margin-left:auto;font-size:17px;line-height:1}
+    main.page.pd-final-page #cards>.card.pd-venue-card .actions [data-route]{border:0!important;background:transparent!important;color:#171717!important;box-shadow:none!important}
+    main.page.pd-final-page #cards>.card.pd-venue-card .pd-google-pin{font-size:14px!important}
+    @media(max-width:600px){
+      main.page.pd-final-page .pd-final-results-layout{grid-template-columns:repeat(12,minmax(0,1fr))!important;gap:7px!important}
+      /* On phones, make the cards wrapper a real nested two-column grid.
+         The desktop display:contents layout otherwise lets the parent 12-column
+         grid squeeze early cards into leftover tracks beside the map/help panel. */
+      main.page.pd-final-page #cards{display:grid!important;grid-column:1/-1!important;grid-row:auto!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important;align-items:stretch!important;width:100%!important;min-width:0!important}
+      main.page.pd-final-page #cards>.empty{grid-column:1/-1!important;width:100%!important;min-width:0!important}
+      main.page.pd-final-page #cards>.card.pd-venue-card{grid-column:auto!important;grid-row:auto!important;order:0!important;align-self:stretch!important;width:100%!important;min-width:0!important;min-height:0!important}
+      main.page.pd-final-page #cards>.card.pd-venue-card:first-child{grid-column:auto!important;grid-row:auto!important;order:0!important;min-height:0!important}
+      main.page.pd-final-page #cards>.card.pd-venue-card .card-body{gap:5px!important;padding:7px!important}
+      main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-question{font-size:10px!important}
+      main.page.pd-final-page #cards>.card.pd-venue-card .address{font-size:9.5px!important}
+      main.page.pd-final-page #cards>.card.pd-venue-card .pd-vote-btn{min-height:27px!important;font-size:10px!important}
+      main.page.pd-final-page #cards>.card.pd-venue-card .actions button{min-height:29px!important;font-size:10px!important}
+    }
+    @media(prefers-reduced-motion:reduce){main.page.pd-final-page #cards>.card.pd-venue-card{transition:none!important}}
+  `;
+  document.head.appendChild(style);
+}
+
+function pdInstallCurrentCardCategoryFixes(){
+  if(document.getElementById("pd-current-card-category-fixes-20261130")) return;
+  const style=document.createElement("style");
+  style.id="pd-current-card-category-fixes-20261130";
+  style.textContent=`
+    .pd-category-menu .pd-category-group-tabs{
+      display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+      gap:7px!important;width:100%!important;margin:0 0 12px!important;padding:0 0 12px!important;
+      overflow:visible!important;border-bottom:1px solid #ddd5c8!important
+    }
+    .pd-category-menu .pd-category-group-tab{
+      display:flex!important;align-items:center!important;justify-content:flex-start!important;
+      width:100%!important;min-width:0!important;min-height:42px!important;padding:8px 10px!important;
+      border:1px solid #d7cfbf!important;border-radius:12px!important;background:#f8f4eb!important;
+      color:#222!important;font:800 12px/1.2 Arial,Helvetica,sans-serif!important;
+      text-align:left!important;white-space:normal!important;overflow-wrap:break-word!important
+    }
+    .pd-category-menu .pd-category-group-tab[aria-selected=true]{
+      border-color:#111!important;background:#111!important;color:#f1d384!important;
+      box-shadow:0 2px 7px rgba(0,0,0,.16)!important
+    }
+    .pd-category-menu .pd-category-group-subfilters{
+      display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+      gap:7px!important;width:100%!important;padding:0!important;margin:0!important;overflow:visible!important
+    }
+    .pd-category-menu .pd-category-group-subfilter{
+      display:flex!important;align-items:center!important;justify-content:flex-start!important;
+      width:100%!important;min-width:0!important;min-height:42px!important;padding:8px 10px!important;
+      border:1px solid #ddd5c8!important;border-radius:12px!important;background:#fff!important;
+      color:#20201c!important;font:750 12px/1.2 Arial,Helvetica,sans-serif!important;
+      text-align:left!important;white-space:normal!important;overflow-wrap:break-word!important;
+      box-shadow:0 1px 2px rgba(0,0,0,.04)!important
+    }
+    .pd-category-menu .pd-category-group-subfilter[aria-pressed=true]{
+      border-color:#138b43!important;background:#e7f5e7!important;color:#075d2b!important;
+      box-shadow:inset 0 0 0 1px #138b43!important
+    }
+    .pd-category-menu .pd-category-group-subfilter[aria-pressed=true]::after{
+      content:"✓";flex:0 0 auto;margin-left:auto;padding-left:5px;color:#138b43;font-weight:900
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row{order:1!important}
+    main.page.pd-final-page #cards .card.pd-venue-card .address{order:2!important}
+    main.page.pd-final-page #cards .card.pd-venue-card .meta{order:3!important}
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-vote-question{order:4!important}
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-vote-row{order:5!important}
+    main.page.pd-final-page #cards .card.pd-venue-card .actions{order:6!important}
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-card-media .pd-category-photo-badge{
+      width:max-content!important;height:auto!important;min-width:0!important;max-width:calc(100% - 20px)!important;
+      display:inline-flex!important;flex-direction:row!important;align-items:center!important;
+      white-space:nowrap!important;word-break:normal!important;overflow:hidden!important;text-overflow:ellipsis!important
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row h2{
+      overflow-wrap:break-word!important;word-break:normal!important;hyphens:auto!important
+    }
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-card-media img[data-pd-card-photo][hidden]{display:none!important}
+    main.page.pd-final-page #cards .card.pd-venue-card .pd-card-media.pd-card-photo-failed .card-bg{z-index:1!important}
+    @media(max-width:850px){
+      main.page.pd-final-page .pd-final-results-layout{
+        width:100%!important;max-width:none!important;min-width:0!important;justify-self:stretch!important
+      }
+      main.page.pd-final-page #cards{
+        display:grid!important;grid-column:1/-1!important;grid-row:auto!important;justify-self:stretch!important;
+        width:100%!important;max-width:none!important;min-width:0!important;
+        grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;align-items:stretch!important
+      }
+      main.page.pd-final-page #cards>.card.pd-venue-card{
+        grid-column:auto!important;width:100%!important;min-width:0!important;min-height:0!important
+      }
+      main.page.pd-final-page #cards>.empty{grid-column:1/-1!important;width:100%!important}
+      main.page.pd-final-page #cards .card.pd-venue-card .pd-venue-title-row h2{
+        font-size:clamp(15px,4.4vw,21px)!important
+      }
+      .pd-category-menu .pd-category-group-tabs,
+      .pd-category-menu .pd-category-group-subfilters{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+      .pd-category-menu .pd-category-group-tab,
+      .pd-category-menu .pd-category-group-subfilter{min-height:40px!important;padding:7px 8px!important;font-size:11px!important}
+    }
+    @media(max-width:360px){
+      .pd-category-menu .pd-category-group-tabs,
+      .pd-category-menu .pd-category-group-subfilters{grid-template-columns:minmax(0,1fr)!important}
+    }
+  `;
+  document.head.appendChild(style);
+}
+
+function pdInstallLateMobileCardLayout(){
+  const install = ()=>{
+    if(document.getElementById("pd-late-mobile-card-layout-20261201")) return;
+    const style = document.createElement("style");
+    style.id = "pd-late-mobile-card-layout-20261201";
+    style.textContent = `
+      @media(max-width:850px){
+        #pdFinalResultsLayout{
+          display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr))!important;
+          grid-auto-flow:row!important;align-items:stretch!important;width:100%!important;
+          max-width:none!important;min-width:0!important;gap:8px!important
+        }
+        #pdFinalResultsLayout>.map-shell{grid-column:1/span 8!important;grid-row:1!important;min-width:0!important}
+        #pdFinalResultsLayout>#pdeNearbyHelp{grid-column:9/span 4!important;grid-row:1!important;min-width:0!important}
+        #pdFinalResultsLayout>#cards{
+          display:grid!important;grid-column:1/-1!important;grid-row:2!important;
+          grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:stretch!important;
+          justify-self:stretch!important;width:100%!important;max-width:none!important;min-width:0!important;
+          gap:8px!important
+        }
+        #pdFinalResultsLayout>#cards>.card.pd-venue-card{
+          grid-column:auto!important;grid-row:auto!important;order:0!important;align-self:stretch!important;
+          width:100%!important;max-width:none!important;min-width:0!important;min-height:0!important
+        }
+        #pdFinalResultsLayout>#cards>.empty{grid-column:1/-1!important;width:100%!important}
+        #pdFinalResultsLayout>#cards>.card.pd-venue-card .pd-card-media .pd-category-photo-badge{
+          top:7px!important;left:7px!important;width:auto!important;min-width:0!important;
+          max-width:calc(100% - 14px)!important;min-height:27px!important;height:auto!important;
+          padding:5px 9px!important;display:inline-flex!important;align-items:center!important;
+          white-space:nowrap!important;word-break:normal!important;overflow:hidden!important;
+          text-overflow:ellipsis!important;font-size:clamp(9px,2.7vw,12px)!important
+        }
+        #pdFinalResultsLayout>#cards>.card.pd-venue-card .pd-venue-title-row h2{
+          overflow-wrap:break-word!important;word-break:normal!important;hyphens:manual!important
+        }
+        #pdFinalResultsLayout>#cards>.card.pd-venue-card .pd-card-media img[hidden],
+        #pdFinalResultsLayout>#cards>.card.pd-venue-card .pd-card-media img[style*="display: none"]{
+          display:none!important
+        }
+      }
+      @media(max-width:390px){
+        #pdFinalResultsLayout>#cards{gap:6px!important}
+        #pdFinalResultsLayout>#cards>.card.pd-venue-card .card-body{padding:6px!important}
+      }
+    `;
+    document.head.appendChild(style);
+  };
+  if(document.readyState === "complete") install();
+  else window.addEventListener("load", install, {once:true});
+}
+
+function pdBoot(){
+  pdInstallApprovedCardFinish();
+  pdInstallStyles();
+  pdInstallReferenceCardLayout();
+  pdInstallCurrentCardCategoryFixes();
+  pdInstallLateMobileCardLayout();
+  pdInstallPlacesLayout();
+  pdInstallNextControlsStyles();
+  pdInstallCategoryGroups();
+  pdInstallSortControl();
+  pdInstallCompactFilterBar();
+  pdInstallFullMapBack();
+  pdInstallPolicyDone();
+  pdInstallAddPlaceDraft();
+  pdInstallPhotoModal();
+  pdUpdatePhotoModalText();
+  loadCommunity();
+}
+
+
+if(
+  document.readyState ===
+  "loading"
+){
+
+  document.addEventListener(
+    "DOMContentLoaded",
+    pdBoot,
+    {
+      once:true
+    }
+  );
+
+}else{
+
+  pdBoot();
+
+}
+
+
+window.addEventListener(
+  "petsdogue:languagechange",
+  ()=>{
+
+    setTimeout(
+      ()=>{
+
+        pdUpdatePhotoModalText();
+
+        render();
+
+      },
+      0
+    );
+
+  }
+);
+
+(function(){
+  if(window.__pdAuditFixes20261201) return;
+  window.__pdAuditFixes20261201 = true;
+
+  const style = document.createElement("style");
+  style.id = "pd-audit-fixes-20261201";
+  style.textContent = `
+    /* Keep category and policy menus above the map controls. */
+    .pd-compact-filter-bar.pd-audit-menu-open{
+      position:relative!important;
+      z-index:30000!important
+    }
+    .pd-compact-filter-bar .pd-compact-menu{
+      z-index:30001!important;
+      max-height:min(44dvh,360px)!important;
+      overflow-x:hidden!important;
+      overflow-y:auto!important;
+      overscroll-behavior:contain!important
+    }
+
+    /* Keep long addresses from making phone cards excessively tall. */
+    @media(max-width:850px){
+      #cards .pd-venue-card .address span{
+        display:-webkit-box!important;
+        overflow:hidden!important;
+        -webkit-box-orient:vertical!important;
+        -webkit-line-clamp:4!important;
+        overflow-wrap:anywhere!important
+      }
+    }
+
+    /* Hide the floating help bubble only while it covers a venue card. */
+    .pd-audit-help-covered{
+      visibility:hidden!important;
+      pointer-events:none!important
+    }
+  `;
+  document.head.appendChild(style);
+
+  const eventEmptyText = {
+    en:"No events found",
+    uk:"Подій не знайдено",
+    ru:"События не найдены",
+    fr:"Aucun événement trouvé",
+    de:"Keine Veranstaltungen gefunden",
+    es:"No se encontraron eventos",
+    it:"Nessun evento trovato",
+    pt:"Não foram encontrados eventos",
+    nl:"Geen evenementen gevonden",
+    pl:"Nie znaleziono wydarzeń",
+    cs:"Nebyly nalezeny žádné události",
+    sk:"Nenašli sa žiadne podujatia",
+    hu:"Nem találhatók események",
+    ro:"Nu au fost găsite evenimente",
+    bg:"Няма намерени събития",
+    el:"Δεν βρέθηκαν εκδηλώσεις",
+    sv:"Inga evenemang hittades",
+    da:"Ingen begivenheder fundet",
+    no:"Ingen arrangementer funnet",
+    fi:"Tapahtumia ei löytynyt",
+    tr:"Etkinlik bulunamadı",
+    ar:"لم يتم العثور على فعاليات",
+    hi:"कोई कार्यक्रम नहीं मिला"
+  };
+
+  const eventEmptyHint = {
+    en:"Try another area or add an event.",
+    uk:"Спробуйте інший район або додайте подію.",
+    ru:"Попробуйте другой район или добавьте событие.",
+    fr:"Essayez une autre zone ou ajoutez un événement.",
+    de:"Versuche ein anderes Gebiet oder füge eine Veranstaltung hinzu.",
+    es:"Prueba otra zona o añade un evento.",
+    it:"Prova un’altra zona o aggiungi un evento.",
+    pt:"Tente outra área ou adicione um evento.",
+    nl:"Probeer een andere buurt of voeg een evenement toe.",
+    pl:"Spróbuj innej okolicy lub dodaj wydarzenie.",
+    cs:"Zkuste jinou oblast nebo přidejte událost.",
+    sk:"Skúste inú oblasť alebo pridajte podujatie.",
+    hu:"Próbálj másik környéket vagy adj hozzá eseményt.",
+    ro:"Încearcă altă zonă sau adaugă un eveniment.",
+    bg:"Опитайте друг район или добавете събитие.",
+    el:"Δοκιμάστε άλλη περιοχή ή προσθέστε εκδήλωση.",
+    sv:"Prova ett annat område eller lägg till ett evenemang.",
+    da:"Prøv et andet område eller tilføj en begivenhed.",
+    no:"Prøv et annet område eller legg til et arrangement.",
+    fi:"Kokeile toista aluetta tai lisää tapahtuma.",
+    tr:"Başka bir bölge deneyin veya etkinlik ekleyin.",
+    ar:"جرّب منطقة أخرى أو أضف فعالية.",
+    hi:"दूसरा इलाका चुनें या कार्यक्रम जोड़ें।"
+  };
+
+  function currentLanguage(){
+    const value =
+      (window.aliases && window.lang && window.aliases[window.lang]) ||
+      window.lang ||
+      document.documentElement.lang ||
+      "en";
+    return String(value).toLowerCase();
+  }
+
+  function isEventsCategory(){
+    return document.querySelector(
+      ".categories .cat.active[data-cat='events']"
+    ) !== null;
+  }
+
+  function repairEventsEmptyState(){
+    if(!isEventsCategory()) return;
+
+    const empty = document.querySelector("#cards .empty");
+    if(!empty) return;
+
+    const language = currentLanguage();
+    const title = empty.querySelector("h2");
+    const hint = empty.querySelector("p");
+
+    if(title){
+      title.textContent = eventEmptyText[language] || eventEmptyText.en;
+    }
+    if(hint){
+      hint.textContent = eventEmptyHint[language] || eventEmptyHint.en;
+    }
+  }  function menuIsOpen(root){
+    return !!root.querySelector(
+      ".pd-compact-menu:not([hidden])"
+    );
+  }
+
+  function repairCategoryMenu(){
+    const root = document.querySelector(".pd-compact-filter-bar");
+    if(!root) return;
+
+    const open = menuIsOpen(root);
+    root.classList.toggle("pd-audit-menu-open", open);
+
+    root.querySelectorAll(".pd-compact-menu:not([hidden])").forEach(menu=>{
+      const trigger = menu.parentElement?.querySelector(".pd-compact-trigger");
+      if(!trigger) return;
+
+      const rect = trigger.getBoundingClientRect();
+      const width = Math.min(440, window.innerWidth - 24);
+      const height = Math.min(
+        Math.round(window.innerHeight * 0.44),
+        360
+      );
+      const left = Math.max(
+        12,
+        Math.min(rect.left, window.innerWidth - width - 12)
+      );
+      const top = Math.max(
+        8,
+        Math.min(rect.bottom + 7, window.innerHeight - height - 8)
+      );
+
+      menu.style.position = "fixed";
+      menu.style.left = `${left}px`;
+      menu.style.right = "auto";
+      menu.style.top = `${top}px`;
+      menu.style.width = `${width}px`;
+      menu.style.maxHeight = `${height}px`;
+    });
+
+    root.querySelectorAll(".pd-compact-menu[hidden]").forEach(menu=>{
+      menu.style.removeProperty("position");
+      menu.style.removeProperty("left");
+      menu.style.removeProperty("right");
+      menu.style.removeProperty("top");
+      menu.style.removeProperty("width");
+      menu.style.removeProperty("max-height");
+    });
+  }
+
+  function overlaps(a,b){
+    return (
+      a.left < b.right &&
+      a.right > b.left &&
+      a.top < b.bottom &&
+      a.bottom > b.top
+    );
+  }
+
+  function findFloatingHelp(){
+    const candidates = document.querySelectorAll(
+      "button,a,[role='button']"
+    );
+
+    candidates.forEach(control=>{
+      if(control.dataset.pdAuditHelpChecked === "true") return;
+      control.dataset.pdAuditHelpChecked = "true";
+
+      const rect = control.getBoundingClientRect();
+      const style = getComputedStyle(control);
+      const label = [
+        control.getAttribute("aria-label"),
+        control.getAttribute("title"),
+        control.textContent,
+        ...[...control.querySelectorAll("img")].map(image=>image.alt)
+      ].filter(Boolean).join(" ");
+
+      const isSmallRound =
+        rect.width >= 38 &&
+        rect.width <= 120 &&
+        rect.height >= 38 &&
+        rect.height <= 120 &&
+        Math.abs(rect.width - rect.height) <= 18;
+
+      const isBottomRight =
+        rect.right > window.innerWidth * 0.68 &&
+        rect.bottom > window.innerHeight * 0.45;
+
+      const looksLikeHelp =
+        /help|miso|дог|помощ|допом|поддерж|підтрим|\?/i.test(label);
+
+      if(
+        style.position === "fixed" &&
+        isSmallRound &&
+        isBottomRight &&
+        looksLikeHelp
+      ){
+        control.classList.add("pd-audit-help-candidate");
+      }
+    });
+  }
+
+  function hideHelpWhenItCoversCards(){
+    const helpers = document.querySelectorAll(
+      ".pd-audit-help-candidate"
+    );
+    const cards = document.querySelectorAll(
+      "#cards .pd-venue-card"
+    );
+
+    helpers.forEach(helper=>{
+      const helperRect = helper.getBoundingClientRect();
+      const covered = [...cards].some(card=>{
+        const cardRect = card.getBoundingClientRect();
+        return (
+          cardRect.bottom > 0 &&
+          cardRect.top < window.innerHeight &&
+          overlaps(helperRect, cardRect)
+        );
+      });
+
+      helper.classList.toggle("pd-audit-help-covered", covered);
+    });
+  }
+
+  let scheduled = false;
+  function scheduleRepairs(){
+    if(scheduled) return;
+    scheduled = true;
+
+    requestAnimationFrame(()=>{
+      scheduled = false;
+      repairCategoryMenu();
+      repairEventsEmptyState();
+      findFloatingHelp();
+      hideHelpWhenItCoversCards();
+    });
+  }
+
+  function init(){
+    scheduleRepairs();
+
+    document.addEventListener("click", event=>{
+      if(
+        event.target.closest(
+          ".pd-compact-trigger,.pd-sort-trigger,.pd-category-group-tab," +
+          ".pd-category-group-subfilter,.categories .cat[data-cat]"
+        )
+      ){
+        requestAnimationFrame(scheduleRepairs);
+      }
+    });
+
+    window.addEventListener("resize", scheduleRepairs, {passive:true});
+    window.addEventListener("scroll", scheduleRepairs, {passive:true});
+
+    const observer = new MutationObserver(scheduleRepairs);
+    observer.observe(document.body, {
+      childList:true,
+      subtree:true,
+      attributes:true,
+      attributeFilter:["hidden","class"]
+    });
+  }
+
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", init, {once:true});
+  }else{
+    init();
+  }
+
+  window.addEventListener("petsdogue:languagechange", scheduleRepairs);
+})();
