@@ -498,7 +498,7 @@ color:#111;font-size:13px
 .stars-cta{
 width:100%;min-height:clamp(330px,44vw,520px);
 display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;
-background:linear-gradient(90deg,rgba(8,5,8,.88) 0%,rgba(8,5,8,.58) 46%,rgba(8,5,8,.08) 100%),url("/cover-star.jpg") center 38%/cover no-repeat;
+background:linear-gradient(90deg,rgba(8,5,8,.88) 0%,rgba(8,5,8,.58) 46%,rgba(8,5,8,.08) 100%),url("/101929.png") center 38%/cover no-repeat;
 border:1px solid #c99a2e;border-radius:4px;color:#fff;
 padding:clamp(22px,5vw,48px);margin-bottom:0;text-align:left;
 box-shadow:inset 4px 0 #c99a2e
@@ -521,7 +521,13 @@ animation:pdCoverStarShimmer 5s ease-in-out infinite
 display:inline-flex;
 align-items:center;
 gap:.38em;
-margin-top:10px;
+width:fit-content;
+margin-top:14px;
+padding:10px 17px;
+border:2px solid #ff163b;
+border-radius:999px;
+background:rgba(15,5,8,.72);
+box-shadow:0 0 0 2px rgba(255,22,59,.18),0 0 18px rgba(255,22,59,.32);
 font-size:clamp(17px,2.4vw,21px);
 line-height:1.35;
 font-weight:900;
@@ -611,3 +617,4 @@ document.addEventListener("DOMContentLoaded",setup);
 setup();
 }
 })();
+
