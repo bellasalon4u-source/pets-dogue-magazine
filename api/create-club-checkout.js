@@ -1147,14 +1147,12 @@ async function handler(
     );
 
     /*
-    Card also enables eligible Apple Pay / Google Pay
-    through Stripe Checkout when supported.
-    */
+    Let Stripe choose eligible payment methods dynamically.
 
-    params.append(
-      "payment_method_types[]",
-      "card"
-    );
+    This is required for Checkout to present wallets such as
+    Google Pay when supported for the customer, device, country,
+    currency, and recurring subscription.
+    */
 
     /*
     Known member email.
