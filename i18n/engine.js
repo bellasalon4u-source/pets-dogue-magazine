@@ -742,6 +742,20 @@
       return;
     }
 
+    const translationKey =
+      (anchor.getAttribute("data-i18n") || "")
+        .trim();
+
+    if (
+      translationKey === "common.menu.joinClub" ||
+      translationKey === "common.account.joinClub"
+    ) {
+      anchor.setAttribute(
+        "href",
+        "account.html?mode=signup"
+      );
+    }
+
     const rawHref =
       anchor.getAttribute("href");
 
