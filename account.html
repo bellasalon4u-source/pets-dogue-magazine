@@ -4138,7 +4138,8 @@ ar:{password:"كلمة المرور",register:"إنشاء حساب",login:"تس�
 hi:{password:"पासवर्ड",register:"खाता बनाएँ",login:"साइन इन करें",switchSignup:"खाता बनाएँ",switchLogin:"पहले से खाता है? साइन इन करें",consent:"मैं सहमत हूँ",policy:"गोपनीयता नीति से",consentRequired:"खाता बनाने के लिए गोपनीयता नीति स्वीकार करें.",failed:"अनुरोध पूरा नहीं हो सका। जानकारी जाँचकर फिर कोशिश करें।",confirm:"खाता बन गया। ईमेल की पुष्टि करें, फिर साइन इन करें।",signedIn:"आप साइन इन हैं।"}
 };
 
-let authMode="login";
+const accountMode = new URLSearchParams(window.location.search).get("mode");
+let authMode = accountMode === "signup" ? "signup" : "login";
 let activeHelpSession=null;
 
 function authWords(){
