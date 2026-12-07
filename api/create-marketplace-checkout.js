@@ -355,7 +355,7 @@ export default async function handler(req, res) {
 
     const sessionValues = {
       mode: "payment",
-      locale: language,
+      locale: "auto",
       success_url:
         `${siteUrl}/pet-marketplace.html` +
         `?listing_payment=success` +
