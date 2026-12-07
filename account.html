@@ -8,7 +8,7 @@ content="width=device-width,initial-scale=1,viewport-fit=cover">
 
 <meta
 name="description"
-content="PETS & DOGUE account and Club membership.">
+content="PETS & DOGUE account registration, pet profiles and community access.">
 
 <title>PETS & DOGUE — My Account</title>
 
@@ -166,7 +166,7 @@ align-items:center;
 gap:5px;
 }
 
-.subscribe-head{
+.register-head{
 min-height:40px;
 padding:0 12px;
 border:0;
@@ -327,7 +327,7 @@ letter-spacing:.6px;
 text-transform:uppercase;
 }
 
-.menu-top-action.subscribe{
+.menu-top-action.register{
 background:var(--green);
 border-color:var(--green);
 }
@@ -637,7 +637,7 @@ font-size:11px;
 text-decoration:underline;
 }
 
-.join-button{
+.register-button{
 display:flex;
 align-items:center;
 justify-content:center;
@@ -751,143 +751,27 @@ line-height:1.05;
 }
 
 /* =========================================================
-   CLUB
+   ACCOUNT ACCESS
 ========================================================= */
-
-.club-card{
-margin-top:15px;
-border:1px solid #bfb8ad;
-background:#fff;
-}
-
-.club-card-head{
-background:#090909;
-color:#fff;
-padding:16px;
-display:flex;
-justify-content:space-between;
-gap:15px;
-align-items:flex-start;
-}
-
-.club-card-label{
-display:block;
-font-size:7px;
-font-weight:900;
-letter-spacing:1.7px;
-color:var(--gold-light);
-margin-bottom:5px;
-}
-
-.club-card-plan{
-font-family:var(--serif);
-font-size:23px;
-font-weight:400;
-line-height:1.05;
-}
-
-.club-card-price{
-font-family:var(--serif);
-font-size:20px;
-white-space:nowrap;
-}
-
-.club-row{
-display:flex;
-justify-content:space-between;
-gap:18px;
-padding:12px 14px;
-border-bottom:1px solid #ddd7ce;
-font-size:10px;
-line-height:1.4;
-}
-
-.club-row span{
-color:#777169;
-}
-
-.club-row strong{
-text-align:right;
-word-break:break-word;
-}
-
-.club-row:last-child{
-border-bottom:0;
-}
-
-.manage-button{
-width:100%;
-height:49px;
-border:0;
-background:#111;
-color:#fff;
-font-size:9px;
-font-weight:900;
-letter-spacing:1.3px;
-margin-top:10px;
-}
-
-.manage-button:disabled{
-opacity:.55;
-cursor:wait;
-}
-
-.billing-note{
-font-size:8px;
-line-height:1.5;
-color:#777;
-text-align:center;
-margin-top:9px;
-}
-
-.billing-message{
-display:none;
-padding:10px;
-margin-top:10px;
-border:1px solid #bfb8ad;
-background:#faf8f4;
-font-size:9px;
-line-height:1.5;
-}
-
-.billing-message.show{
-display:block;
-}
-
-.billing-message.error{
-border-color:var(--red);
-background:#fff5f5;
-color:var(--red);
-}
-
-.no-club{
+.account-access-card{
 margin-top:15px;
 padding:21px 17px;
 border:1px solid #c9c2b7;
 background:#fff;
 text-align:center;
 }
-
-.no-club h3{
+.account-access-card h3{
 font-family:var(--serif);
 font-size:25px;
 font-weight:400;
 }
-
-.no-club p{
+.account-access-card p{
+max-width:460px;
+margin:8px auto 0;
+color:#716b64;
 font-size:10px;
 line-height:1.5;
-color:#716b64;
-margin:8px auto 15px;
-max-width:460px;
 }
-
-.no-club .join-button{
-margin:0;
-max-width:none;
-min-height:48px;
-}
-
 /* =========================================================
    PET
 ========================================================= */
@@ -1134,7 +1018,7 @@ letter-spacing:1px;
 font-size:9px;
 }
 
-.subscribe-head{
+.register-head{
 min-height:38px;
 padding:0 8px;
 font-size:9px;
@@ -1229,10 +1113,10 @@ Profile
 </a>
 
 <a
-href="club.html"
-class="menu-top-action subscribe"
-id="menuSubscribe">
-Subscribe
+href="account.html?mode=signup"
+class="menu-top-action register"
+id="menuRegister">
+Register
 </a>
 
 </div>
@@ -1364,10 +1248,10 @@ DOGUE
 <div class="header-actions">
 
 <a
-href="club.html"
-class="subscribe-head"
-id="headerSubscribe">
-Subscribe
+href="account.html?mode=signup"
+class="register-head"
+id="headerRegister">
+Register
 </a>
 
 <button
@@ -1500,9 +1384,9 @@ id="signinHelp">
 </a>
 
 <a
-href="club.html"
-class="join-button"
-id="joinClubButton">
+href="account.html?mode=signup"
+class="register-button"
+id="registerAccountButton">
 </a>
 
 <p
@@ -1545,108 +1429,14 @@ id="profileStatus">
 
 </div>
 
-<!-- CLUB -->
-
+<!-- ACCOUNT ACCESS -->
 <section class="content-section">
-
-<div
-class="section-kicker"
-id="clubSectionKicker">
+<div class="section-kicker" id="accountSectionKicker"></div>
+<h2 class="section-title" id="accountSectionTitle"></h2>
+<div class="account-access-card" id="accountAccessBox">
+<h3 id="accountAccessTitle"></h3>
+<p id="accountAccessText"></p>
 </div>
-
-<h2
-class="section-title"
-id="clubSectionTitle">
-</h2>
-
-<div id="activeClubBox">
-
-<div class="club-card">
-
-<div class="club-card-head">
-
-<div>
-
-<span
-class="club-card-label"
-id="clubCardLabel">
-</span>
-
-<strong
-class="club-card-plan"
-id="clubPlan">
-</strong>
-
-</div>
-
-<div
-class="club-card-price"
-id="clubPrice">
-</div>
-
-</div>
-
-<div class="club-row">
-<span id="clubStatusLabel"></span>
-<strong id="clubStatus"></strong>
-</div>
-
-<div class="club-row">
-<span id="clubStartLabel"></span>
-<strong id="clubStart"></strong>
-</div>
-
-<div class="club-row">
-<span id="clubUntilLabel"></span>
-<strong id="clubUntil"></strong>
-</div>
-
-<div class="club-row">
-<span id="clubNextLabel"></span>
-<strong id="clubNext"></strong>
-</div>
-
-<div class="club-row">
-<span id="clubEmailLabel"></span>
-<strong id="clubEmail"></strong>
-</div>
-
-</div>
-
-<button
-class="manage-button"
-id="manageMembership"
-type="button">
-</button>
-
-<p
-class="billing-note"
-id="billingNote">
-</p>
-
-<div
-class="billing-message"
-id="billingMessage">
-</div>
-
-</div>
-
-<div
-class="no-club"
-id="noClubBox">
-
-<h3 id="noClubTitle"></h3>
-
-<p id="noClubText"></p>
-
-<a
-href="club.html"
-class="join-button"
-id="noClubJoin">
-</a>
-
-</div>
-
 </section>
 
 <!-- PET -->
@@ -1845,6 +1635,8 @@ id="footerSubtitle">
 <script>
 "use strict";
 
+const ACCOUNT_COPY={"en":["Register","ACCOUNT","Your account","Free access after registration","All Club and community sections are available after registration. Only advertising placements on the Marketplace are paid.","ACCOUNT ACTIVE"],"uk":["Зареєструватися","АКАУНТ","Ваш акаунт","Безкоштовний доступ після реєстрації","Усі розділи клубу та спільноти доступні після реєстрації. Оплачується лише розміщення реклами на маркетплейсі.","АКАУНТ АКТИВНИЙ"],"ru":["Зарегистрироваться","АККАУНТ","Ваш аккаунт","Бесплатный доступ после регистрации","Все разделы клуба и сообщества доступны после регистрации. Оплачивается только размещение рекламы на маркетплейсе.","АККАУНТ АКТИВЕН"],"fr":["S’inscrire","COMPTE","Votre compte","Accès gratuit après inscription","Les espaces Club et communauté sont accessibles après inscription. Seuls les emplacements publicitaires du Marketplace sont payants.","COMPTE ACTIF"],"de":["Registrieren","KONTO","Dein Konto","Kostenloser Zugang nach der Registrierung","Alle Club- und Community-Bereiche sind nach der Registrierung verfügbar. Nur Werbeplätze im Marketplace sind kostenpflichtig.","KONTO AKTIV"],"es":["Registrarse","CUENTA","Tu cuenta","Acceso gratis al registrarte","Todas las secciones del Club y la comunidad están disponibles al registrarte. Solo se pagan los espacios publicitarios del Marketplace.","CUENTA ACTIVA"],"it":["Registrati","ACCOUNT","Il tuo account","Accesso gratuito dopo la registrazione","Tutte le sezioni Club e community sono disponibili dopo la registrazione. Si pagano solo gli spazi pubblicitari nel Marketplace.","ACCOUNT ATTIVO"],"pt":["Registar","CONTA","A sua conta","Acesso gratuito após o registo","Todas as áreas do Club e da comunidade estão disponíveis após o registo. Só os espaços publicitários no Marketplace são pagos.","CONTA ATIVA"],"nl":["Registreren","ACCOUNT","Je account","Gratis toegang na registratie","Alle Club- en communityonderdelen zijn beschikbaar na registratie. Alleen advertentieplaatsen op de Marketplace zijn betaald.","ACCOUNT ACTIEF"],"pl":["Zarejestruj się","KONTO","Twoje konto","Bezpłatny dostęp po rejestracji","Wszystkie sekcje Klubu i społeczności są dostępne po rejestracji. Płatne są tylko miejsca reklamowe na Marketplace.","KONTO AKTYWNE"],"cs":["Zaregistrovat se","ÚČET","Váš účet","Bezplatný přístup po registraci","Všechny sekce Klubu a komunity jsou dostupné po registraci. Platí se pouze za reklamní plochy na Marketplace.","ÚČET AKTIVNÍ"],"sk":["Zaregistrovať sa","ÚČET","Váš účet","Bezplatný prístup po registrácii","Všetky sekcie Klubu a komunity sú dostupné po registrácii. Platia sa iba reklamné plochy na Marketplace.","ÚČET AKTÍVNY"],"hu":["Regisztrálj","FIÓK","A fiókod","Ingyenes hozzáférés regisztráció után","A regisztráció után a Klub és a közösség minden része elérhető. Csak a Marketplace hirdetési felületei fizetősek.","FIÓK AKTÍV"],"ro":["Înregistrează-te","CONT","Contul tău","Acces gratuit după înregistrare","Toate secțiunile Clubului și comunității sunt disponibile după înregistrare. Se plătesc doar spațiile publicitare din Marketplace.","CONT ACTIV"],"bg":["Регистрирай се","АКАУНТ","Твоят акаунт","Безплатен достъп след регистрация","Всички раздели на клуба и общността са достъпни след регистрация. Плащат се само рекламните места в Marketplace.","АКАУНТЪТ Е АКТИВЕН"],"el":["Εγγραφή","ΛΟΓΑΡΙΑΣΜΟΣ","Ο λογαριασμός σας","Δωρεάν πρόσβαση μετά την εγγραφή","Όλες οι ενότητες του Club και της κοινότητας είναι διαθέσιμες μετά την εγγραφή. Πληρώνονται μόνο οι διαφημιστικές καταχωρίσεις στο Marketplace.","ΕΝΕΡΓΟΣ ΛΟΓΑΡΙΑΣΜΟΣ"],"sv":["Registrera","KONTO","Ditt konto","Kostnadsfri åtkomst efter registrering","Alla delar av Club och communityn är tillgängliga efter registrering. Endast annonsplatser på Marketplace kostar.","KONTOT ÄR AKTIVT"],"da":["Registrer","KONTO","Din konto","Gratis adgang efter registrering","Alle Club- og fællesskabsområder er tilgængelige efter registrering. Kun annonceplaceringer på Marketplace koster.","KONTOEN ER AKTIV"],"no":["Registrer","KONTO","Kontoen din","Gratis tilgang etter registrering","Alle Club- og fellesskapsområder er tilgjengelige etter registrering. Bare annonseplasser på Marketplace koster.","KONTOEN ER AKTIV"],"fi":["Rekisteröidy","TILI","Tilisi","Maksuton pääsy rekisteröitymisen jälkeen","Kaikki Clubin ja yhteisön osiot ovat käytettävissä rekisteröitymisen jälkeen. Vain Marketplacen mainospaikat ovat maksullisia.","TILI ON AKTIIVINEN"],"tr":["Kaydol","HESAP","Hesabınız","Kayıttan sonra ücretsiz erişim","Club ve topluluk bölümlerinin tamamı kayıt olduktan sonra kullanılabilir. Yalnızca Marketplace reklam alanları ücretlidir.","HESAP AKTİF"],"ar":["إنشاء حساب","الحساب","حسابك","وصول مجاني بعد التسجيل","جميع أقسام النادي والمجتمع متاحة بعد التسجيل. أماكن الإعلانات في Marketplace فقط مدفوعة.","الحساب نشط"],"hi":["रजिस्टर करें","खाता","आपका खाता","रजिस्ट्रेशन के बाद मुफ़्त पहुँच","रजिस्ट्रेशन के बाद क्लब और कम्युनिटी के सभी सेक्शन उपलब्ध हैं। केवल Marketplace पर विज्ञापन की जगहें सशुल्क हैं।","खाता सक्रिय"]};
+
 const LANGUAGE_KEY="pets_dogue_language";
 
 const SUPPORTED=[
@@ -1881,7 +1673,6 @@ hi:"hi-IN"
 const EN={
 contents:"Contents",
 profile:"Profile",
-subscribe:"Subscribe",
 language:"Language",
 contact:"Contact Us",
 privacy:"Privacy",
@@ -1913,35 +1704,12 @@ signinIntro:"Enter the email you use with PETS & DOGUE.",
 email:"Email address",
 continue:"CONTINUE",
 help:"Need help?",
-join:"SUBSCRIBE TO PETS & DOGUE",
 legal:"By continuing, you agree to our Terms and Privacy Policy.",
 invalid:"Please enter a valid email address.",
 
 profileKicker:"PETS & DOGUE ACCOUNT",
 profileTitle:"My Account",
-reader:"PETS & DOGUE MEMBER",
-clubMember:"CLUB MEMBER",
 
-clubKicker:"MEMBERSHIP",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"YOUR MEMBERSHIP",
-status:"Status",
-active:"Active",
-trial:"30-day free trial",
-start:"Membership starts",
-until:"Valid until",
-next:"Next payment",
-memberEmail:"Member email",
-
-manage:"MANAGE MEMBERSHIP & PAYMENT",
-billingNote:"Change your payment method, view billing or cancel securely through Stripe.",
-billingOpening:"OPENING SECURE BILLING…",
-billingError:"We couldn't open membership management. Please try again.",
-billingReturn:"You have returned from secure membership management.",
-
-noClubTitle:"You are not a Club member yet",
-noClubText:"Subscribe for Cover Star opportunities, partner benefits and member access.",
-noClubJoin:"SUBSCRIBE",
 
 petKicker:"PROFILE",
 petTitle:"My pet",
@@ -1974,17 +1742,6 @@ home:"Home",
 articles:"Articles",
 club:"Club",
 
-plans:{
-free:"30-day free trial",
-monthly:"Monthly membership",
-annual:"Annual membership"
-},
-
-prices:{
-free:"£0 today",
-monthly:"£1/month",
-annual:"£10/year"
-}
 };
 
 const TRANSLATIONS={en:EN};
@@ -1994,7 +1751,6 @@ const DATA={
 ru:{
 contents:"Содержание",
 profile:"Профиль",
-subscribe:"Подписка",
 language:"Язык",
 contact:"Связаться с нами",
 privacy:"Конфиденциальность",
@@ -2006,31 +1762,10 @@ signinIntro:"Введите email, который вы используете в
 email:"Email адрес",
 continue:"ПРОДОЛЖИТЬ",
 help:"Нужна помощь?",
-join:"ОФОРМИТЬ ПОДПИСКУ PETS & DOGUE",
 legal:"Продолжая, вы соглашаетесь с Условиями и Политикой конфиденциальности.",
 invalid:"Введите правильный email адрес.",
 profileKicker:"АККАУНТ PETS & DOGUE",
 profileTitle:"Мой профиль",
-reader:"УЧАСТНИК PETS & DOGUE",
-clubMember:"УЧАСТНИК CLUB",
-clubKicker:"ЧЛЕНСТВО",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"ВАШЕ ЧЛЕНСТВО",
-status:"Статус",
-active:"Активно",
-trial:"30 дней бесплатно",
-start:"Начало членства",
-until:"Действует до",
-next:"Следующая оплата",
-memberEmail:"Email участника",
-manage:"УПРАВЛЯТЬ ЧЛЕНСТВОМ И ОПЛАТОЙ",
-billingNote:"Изменить карту, посмотреть платежи или отменить членство можно безопасно через Stripe.",
-billingOpening:"ОТКРЫВАЕМ УПРАВЛЕНИЕ ОПЛАТОЙ…",
-billingError:"Не удалось открыть управление членством. Попробуйте ещё раз.",
-billingReturn:"Вы вернулись из безопасного управления членством.",
-noClubTitle:"У вас пока нет членства Club",
-noClubText:"Оформите подписку для участия в Cover Star, скидок партнёров и доступа участника.",
-noClubJoin:"ОФОРМИТЬ ПОДПИСКУ",
 petKicker:"ПРОФИЛЬ",
 petTitle:"Мой питомец",
 petEmpty:"Питомец пока не добавлен. Данные о питомце необязательны.",
@@ -2058,22 +1793,11 @@ footer:"МЕЖДУНАРОДНЫЙ ЛЮКСОВЫЙ ЖУРНАЛ О ЖИВОТН
 home:"Главная",
 articles:"Статьи",
 club:"Клуб",
-plans:{
-free:"30 дней бесплатно",
-monthly:"Месячное членство",
-annual:"Годовое членство"
-},
-prices:{
-free:"£0 сегодня",
-monthly:"£1/месяц",
-annual:"£10/год"
-}
 },
 
 uk:{
 contents:"Зміст",
 profile:"Профіль",
-subscribe:"Підписка",
 language:"Мова",
 contact:"Зв’язатися з нами",
 privacy:"Конфіденційність",
@@ -2085,31 +1809,10 @@ signinIntro:"Введіть email, який ви використовуєте в
 email:"Email адреса",
 continue:"ПРОДОВЖИТИ",
 help:"Потрібна допомога?",
-join:"ОФОРМИТИ ПІДПИСКУ PETS & DOGUE",
 legal:"Продовжуючи, ви погоджуєтеся з Умовами та Політикою конфіденційності.",
 invalid:"Введіть правильну email адресу.",
 profileKicker:"АКАУНТ PETS & DOGUE",
 profileTitle:"Мій профіль",
-reader:"УЧАСНИК PETS & DOGUE",
-clubMember:"УЧАСНИК CLUB",
-clubKicker:"ЧЛЕНСТВО",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"ВАШЕ ЧЛЕНСТВО",
-status:"Статус",
-active:"Активне",
-trial:"30 днів безкоштовно",
-start:"Початок членства",
-until:"Діє до",
-next:"Наступна оплата",
-memberEmail:"Email учасника",
-manage:"КЕРУВАТИ ЧЛЕНСТВОМ ТА ОПЛАТОЮ",
-billingNote:"Змінити картку, переглянути платежі або скасувати членство можна безпечно через Stripe.",
-billingOpening:"ВІДКРИВАЄМО КЕРУВАННЯ ОПЛАТОЮ…",
-billingError:"Не вдалося відкрити керування членством. Спробуйте ще раз.",
-billingReturn:"Ви повернулися з безпечного керування членством.",
-noClubTitle:"У вас ще немає членства Club",
-noClubText:"Оформіть підписку для Cover Star, партнерських переваг і доступу учасника.",
-noClubJoin:"ОФОРМИТИ ПІДПИСКУ",
 petKicker:"ПРОФІЛЬ",
 petTitle:"Мій улюбленець",
 petEmpty:"Улюбленця ще не додано. Дані необов’язкові.",
@@ -2137,22 +1840,11 @@ footer:"МІЖНАРОДНИЙ ЛЮКСОВИЙ ЖУРНАЛ ПРО ТВАРИН
 home:"Головна",
 articles:"Статті",
 club:"Клуб",
-plans:{
-free:"30 днів безкоштовно",
-monthly:"Місячне членство",
-annual:"Річне членство"
-},
-prices:{
-free:"£0 сьогодні",
-monthly:"£1/місяць",
-annual:"£10/рік"
-}
 },
 
 fr:{
 contents:"Sommaire",
 profile:"Profil",
-subscribe:"S’abonner",
 language:"Langue",
 contact:"Nous contacter",
 privacy:"Confidentialité",
@@ -2164,31 +1856,10 @@ signinIntro:"Saisissez l’adresse e-mail utilisée avec PETS & DOGUE.",
 email:"Adresse e-mail",
 continue:"CONTINUER",
 help:"Besoin d’aide ?",
-join:"S’ABONNER À PETS & DOGUE",
 legal:"En continuant, vous acceptez nos Conditions et notre Politique de confidentialité.",
 invalid:"Saisissez une adresse e-mail valide.",
 profileKicker:"COMPTE PETS & DOGUE",
 profileTitle:"Mon compte",
-reader:"MEMBRE PETS & DOGUE",
-clubMember:"MEMBRE DU CLUB",
-clubKicker:"ADHÉSION",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"VOTRE ADHÉSION",
-status:"Statut",
-active:"Active",
-trial:"30 jours gratuits",
-start:"Début",
-until:"Valable jusqu’au",
-next:"Prochain paiement",
-memberEmail:"E-mail du membre",
-manage:"GÉRER L’ADHÉSION ET LE PAIEMENT",
-billingNote:"Modifiez votre moyen de paiement, consultez la facturation ou annulez via Stripe.",
-billingOpening:"OUVERTURE DE LA FACTURATION…",
-billingError:"Impossible d’ouvrir la gestion de l’adhésion.",
-billingReturn:"Vous êtes revenu de la gestion sécurisée de l’adhésion.",
-noClubTitle:"Vous n’êtes pas encore membre du Club",
-noClubText:"Abonnez-vous pour les concours Cover Star, les avantages partenaires et l’accès membre.",
-noClubJoin:"S’ABONNER",
 petKicker:"PROFIL",
 petTitle:"Mon animal",
 petEmpty:"Aucun animal n’a encore été ajouté. Ces informations sont facultatives.",
@@ -2216,22 +1887,11 @@ footer:"LE MAGAZINE INTERNATIONAL DE LUXE POUR ANIMAUX",
 home:"Accueil",
 articles:"Articles",
 club:"Club",
-plans:{
-free:"30 jours gratuits",
-monthly:"Adhésion mensuelle",
-annual:"Adhésion annuelle"
-},
-prices:{
-free:"£0 aujourd’hui",
-monthly:"£1/mois",
-annual:"£10/an"
-}
 },
 
 de:{
 contents:"Inhalt",
 profile:"Profil",
-subscribe:"Abonnieren",
 language:"Sprache",
 contact:"Kontakt",
 privacy:"Datenschutz",
@@ -2243,31 +1903,10 @@ signinIntro:"Geben Sie die E-Mail-Adresse ein, die Sie bei PETS & DOGUE verwende
 email:"E-Mail-Adresse",
 continue:"WEITER",
 help:"Brauchen Sie Hilfe?",
-join:"PETS & DOGUE ABONNIEREN",
 legal:"Mit dem Fortfahren stimmen Sie unseren Bedingungen und Datenschutzrichtlinien zu.",
 invalid:"Bitte geben Sie eine gültige E-Mail-Adresse ein.",
 profileKicker:"PETS & DOGUE KONTO",
 profileTitle:"Mein Konto",
-reader:"PETS & DOGUE MITGLIED",
-clubMember:"CLUBMITGLIED",
-clubKicker:"MITGLIEDSCHAFT",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"IHRE MITGLIEDSCHAFT",
-status:"Status",
-active:"Aktiv",
-trial:"30 Tage kostenlos",
-start:"Beginn",
-until:"Gültig bis",
-next:"Nächste Zahlung",
-memberEmail:"Mitglieds-E-Mail",
-manage:"MITGLIEDSCHAFT & ZAHLUNG VERWALTEN",
-billingNote:"Zahlungsmethode ändern, Rechnungen ansehen oder sicher über Stripe kündigen.",
-billingOpening:"ABRECHNUNG WIRD GEÖFFNET…",
-billingError:"Mitgliedschaftsverwaltung konnte nicht geöffnet werden.",
-billingReturn:"Sie sind von der sicheren Mitgliedschaftsverwaltung zurückgekehrt.",
-noClubTitle:"Noch keine Club-Mitgliedschaft",
-noClubText:"Abonnieren Sie für Cover Star, Partnervorteile und Mitgliederzugang.",
-noClubJoin:"ABONNIEREN",
 petKicker:"PROFIL",
 petTitle:"Mein Tier",
 petEmpty:"Noch kein Tier hinzugefügt. Tierdaten sind optional.",
@@ -2295,22 +1934,11 @@ footer:"DAS INTERNATIONALE LUXUS-TIERMAGAZIN",
 home:"Startseite",
 articles:"Artikel",
 club:"Club",
-plans:{
-free:"30 Tage kostenlos",
-monthly:"Monatliche Mitgliedschaft",
-annual:"Jährliche Mitgliedschaft"
-},
-prices:{
-free:"£0 heute",
-monthly:"£1/Monat",
-annual:"£10/Jahr"
-}
 },
 
 es:{
 contents:"Contenido",
 profile:"Perfil",
-subscribe:"Suscribirse",
 language:"Idioma",
 contact:"Contáctanos",
 privacy:"Privacidad",
@@ -2322,31 +1950,10 @@ signinIntro:"Introduce el email que utilizas con PETS & DOGUE.",
 email:"Correo electrónico",
 continue:"CONTINUAR",
 help:"¿Necesitas ayuda?",
-join:"SUSCRIBIRSE A PETS & DOGUE",
 legal:"Al continuar, aceptas nuestros Términos y Política de privacidad.",
 invalid:"Introduce un correo válido.",
 profileKicker:"CUENTA PETS & DOGUE",
 profileTitle:"Mi cuenta",
-reader:"MIEMBRO PETS & DOGUE",
-clubMember:"MIEMBRO DEL CLUB",
-clubKicker:"MEMBRESÍA",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"TU MEMBRESÍA",
-status:"Estado",
-active:"Activa",
-trial:"30 días gratis",
-start:"Inicio",
-until:"Válida hasta",
-next:"Próximo pago",
-memberEmail:"Email del miembro",
-manage:"GESTIONAR MEMBRESÍA Y PAGO",
-billingNote:"Cambia tu método de pago, consulta facturas o cancela de forma segura mediante Stripe.",
-billingOpening:"ABRIENDO FACTURACIÓN…",
-billingError:"No se pudo abrir la gestión de la membresía.",
-billingReturn:"Has vuelto de la gestión segura de la membresía.",
-noClubTitle:"Todavía no eres miembro del Club",
-noClubText:"Suscríbete para Cover Star, ventajas de socios y acceso de miembro.",
-noClubJoin:"SUSCRIBIRSE",
 petKicker:"PERFIL",
 petTitle:"Mi mascota",
 petEmpty:"Todavía no se ha añadido ninguna mascota. Es opcional.",
@@ -2374,22 +1981,11 @@ footer:"LA REVISTA INTERNACIONAL DE LUJO PARA ANIMALES",
 home:"Inicio",
 articles:"Artículos",
 club:"Club",
-plans:{
-free:"30 días gratis",
-monthly:"Membresía mensual",
-annual:"Membresía anual"
-},
-prices:{
-free:"£0 hoy",
-monthly:"£1/mes",
-annual:"£10/año"
-}
 },
 
 it:{
 contents:"Contenuti",
 profile:"Profilo",
-subscribe:"Abbonati",
 language:"Lingua",
 contact:"Contattaci",
 privacy:"Privacy",
@@ -2401,31 +1997,10 @@ signinIntro:"Inserisci l’email che utilizzi con PETS & DOGUE.",
 email:"Indirizzo email",
 continue:"CONTINUA",
 help:"Serve aiuto?",
-join:"ABBONATI A PETS & DOGUE",
 legal:"Continuando, accetti i nostri Termini e la Privacy Policy.",
 invalid:"Inserisci un indirizzo email valido.",
 profileKicker:"ACCOUNT PETS & DOGUE",
 profileTitle:"Il mio account",
-reader:"MEMBRO PETS & DOGUE",
-clubMember:"MEMBRO CLUB",
-clubKicker:"ISCRIZIONE",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"LA TUA ISCRIZIONE",
-status:"Stato",
-active:"Attiva",
-trial:"30 giorni gratuiti",
-start:"Inizio",
-until:"Valida fino al",
-next:"Prossimo pagamento",
-memberEmail:"Email membro",
-manage:"GESTISCI ISCRIZIONE E PAGAMENTO",
-billingNote:"Modifica il pagamento, consulta la fatturazione o annulla in sicurezza tramite Stripe.",
-billingOpening:"APERTURA FATTURAZIONE…",
-billingError:"Impossibile aprire la gestione dell’iscrizione.",
-billingReturn:"Sei tornato dalla gestione sicura dell’iscrizione.",
-noClubTitle:"Non sei ancora membro del Club",
-noClubText:"Abbonati per Cover Star, vantaggi partner e accesso membri.",
-noClubJoin:"ABBONATI",
 petKicker:"PROFILO",
 petTitle:"Il mio animale",
 petEmpty:"Nessun animale aggiunto. I dati sono facoltativi.",
@@ -2453,22 +2028,11 @@ footer:"LA RIVISTA INTERNAZIONALE DI LUSSO PER ANIMALI",
 home:"Home",
 articles:"Articoli",
 club:"Club",
-plans:{
-free:"30 giorni gratuiti",
-monthly:"Iscrizione mensile",
-annual:"Iscrizione annuale"
-},
-prices:{
-free:"£0 oggi",
-monthly:"£1/mese",
-annual:"£10/anno"
-}
 },
 
 pt:{
 contents:"Conteúdo",
 profile:"Perfil",
-subscribe:"Assinar",
 language:"Idioma",
 contact:"Contacte-nos",
 privacy:"Privacidade",
@@ -2480,31 +2044,10 @@ signinIntro:"Introduza o email que utiliza com PETS & DOGUE.",
 email:"Email",
 continue:"CONTINUAR",
 help:"Precisa de ajuda?",
-join:"ASSINAR PETS & DOGUE",
 legal:"Ao continuar, aceita os nossos Termos e Política de Privacidade.",
 invalid:"Introduza um email válido.",
 profileKicker:"CONTA PETS & DOGUE",
 profileTitle:"A minha conta",
-reader:"MEMBRO PETS & DOGUE",
-clubMember:"MEMBRO DO CLUB",
-clubKicker:"ADESÃO",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"A SUA ADESÃO",
-status:"Estado",
-active:"Ativa",
-trial:"30 dias grátis",
-start:"Início",
-until:"Válida até",
-next:"Próximo pagamento",
-memberEmail:"Email do membro",
-manage:"GERIR ADESÃO E PAGAMENTO",
-billingNote:"Altere o pagamento, consulte a faturação ou cancele em segurança através da Stripe.",
-billingOpening:"A ABRIR FATURAÇÃO…",
-billingError:"Não foi possível abrir a gestão da adesão.",
-billingReturn:"Regressou da gestão segura da adesão.",
-noClubTitle:"Ainda não é membro do Club",
-noClubText:"Assine para Cover Star, vantagens de parceiros e acesso de membro.",
-noClubJoin:"ASSINAR",
 petKicker:"PERFIL",
 petTitle:"O meu animal",
 petEmpty:"Ainda não foi adicionado nenhum animal. É opcional.",
@@ -2532,22 +2075,11 @@ footer:"A REVISTA INTERNACIONAL DE LUXO PARA ANIMAIS",
 home:"Início",
 articles:"Artigos",
 club:"Club",
-plans:{
-free:"30 dias grátis",
-monthly:"Adesão mensal",
-annual:"Adesão anual"
-},
-prices:{
-free:"£0 hoje",
-monthly:"£1/mês",
-annual:"£10/ano"
-}
 },
 
 nl:{
 contents:"Inhoud",
 profile:"Profiel",
-subscribe:"Abonneren",
 language:"Taal",
 contact:"Contact",
 privacy:"Privacy",
@@ -2559,31 +2091,10 @@ signinIntro:"Voer het e-mailadres in dat je gebruikt bij PETS & DOGUE.",
 email:"E-mailadres",
 continue:"DOORGAAN",
 help:"Hulp nodig?",
-join:"ABONNEER OP PETS & DOGUE",
 legal:"Door verder te gaan, ga je akkoord met onze Voorwaarden en Privacyverklaring.",
 invalid:"Voer een geldig e-mailadres in.",
 profileKicker:"PETS & DOGUE ACCOUNT",
 profileTitle:"Mijn account",
-reader:"PETS & DOGUE LID",
-clubMember:"CLUBLID",
-clubKicker:"LIDMAATSCHAP",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"JE LIDMAATSCHAP",
-status:"Status",
-active:"Actief",
-trial:"30 dagen gratis",
-start:"Start",
-until:"Geldig tot",
-next:"Volgende betaling",
-memberEmail:"E-mail lid",
-manage:"LIDMAATSCHAP & BETALING BEHEREN",
-billingNote:"Wijzig je betaalmethode, bekijk facturen of annuleer veilig via Stripe.",
-billingOpening:"FACTURATIE OPENEN…",
-billingError:"Lidmaatschapsbeheer kon niet worden geopend.",
-billingReturn:"Je bent teruggekeerd van veilig lidmaatschapsbeheer.",
-noClubTitle:"Je bent nog geen Club-lid",
-noClubText:"Abonneer voor Cover Star, partneraanbiedingen en ledenvoordelen.",
-noClubJoin:"ABONNEREN",
 petKicker:"PROFIEL",
 petTitle:"Mijn huisdier",
 petEmpty:"Nog geen huisdier toegevoegd. Dit is optioneel.",
@@ -2611,22 +2122,11 @@ footer:"HET INTERNATIONALE LUXE DIERENMAGAZINE",
 home:"Home",
 articles:"Artikelen",
 club:"Club",
-plans:{
-free:"30 dagen gratis",
-monthly:"Maandelijks lidmaatschap",
-annual:"Jaarlijks lidmaatschap"
-},
-prices:{
-free:"£0 vandaag",
-monthly:"£1/maand",
-annual:"£10/jaar"
-}
 },
 
 pl:{
 contents:"Spis treści",
 profile:"Profil",
-subscribe:"Subskrypcja",
 language:"Język",
 contact:"Kontakt",
 privacy:"Prywatność",
@@ -2638,31 +2138,10 @@ signinIntro:"Wpisz email używany w PETS & DOGUE.",
 email:"Adres email",
 continue:"DALEJ",
 help:"Potrzebujesz pomocy?",
-join:"SUBSKRYBUJ PETS & DOGUE",
 legal:"Kontynuując, akceptujesz Warunki i Politykę prywatności.",
 invalid:"Wprowadź prawidłowy adres email.",
 profileKicker:"KONTO PETS & DOGUE",
 profileTitle:"Moje konto",
-reader:"CZŁONEK PETS & DOGUE",
-clubMember:"CZŁONEK CLUB",
-clubKicker:"CZŁONKOSTWO",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"TWOJE CZŁONKOSTWO",
-status:"Status",
-active:"Aktywne",
-trial:"30 dni gratis",
-start:"Początek",
-until:"Ważne do",
-next:"Następna płatność",
-memberEmail:"Email członka",
-manage:"ZARZĄDZAJ CZŁONKOSTWEM I PŁATNOŚCIĄ",
-billingNote:"Zmień płatność, sprawdź rachunki lub anuluj bezpiecznie przez Stripe.",
-billingOpening:"OTWIERANIE PŁATNOŚCI…",
-billingError:"Nie udało się otworzyć zarządzania członkostwem.",
-billingReturn:"Wróciłeś z bezpiecznego zarządzania członkostwem.",
-noClubTitle:"Nie jesteś jeszcze członkiem Club",
-noClubText:"Subskrybuj, aby korzystać z Cover Star, ofert partnerów i dostępu członkowskiego.",
-noClubJoin:"SUBSKRYBUJ",
 petKicker:"PROFIL",
 petTitle:"Moje zwierzę",
 petEmpty:"Nie dodano jeszcze zwierzęcia. Dane są opcjonalne.",
@@ -2690,22 +2169,11 @@ footer:"MIĘDZYNARODOWY LUKSUSOWY MAGAZYN O ZWIERZĘTACH",
 home:"Strona główna",
 articles:"Artykuły",
 club:"Club",
-plans:{
-free:"30 dni gratis",
-monthly:"Członkostwo miesięczne",
-annual:"Członkostwo roczne"
-},
-prices:{
-free:"£0 dziś",
-monthly:"£1/miesiąc",
-annual:"£10/rok"
-}
 },
 
 cs:{
 contents:"Obsah",
 profile:"Profil",
-subscribe:"Předplatit",
 language:"Jazyk",
 contact:"Kontaktujte nás",
 privacy:"Soukromí",
@@ -2717,31 +2185,10 @@ signinIntro:"Zadejte e-mail, který používáte u PETS & DOGUE.",
 email:"E-mail",
 continue:"POKRAČOVAT",
 help:"Potřebujete pomoc?",
-join:"PŘEDPLATIT PETS & DOGUE",
 legal:"Pokračováním souhlasíte s Podmínkami a Zásadami ochrany soukromí.",
 invalid:"Zadejte platný e-mail.",
 profileKicker:"ÚČET PETS & DOGUE",
 profileTitle:"Můj účet",
-reader:"ČLEN PETS & DOGUE",
-clubMember:"ČLEN CLUB",
-clubKicker:"ČLENSTVÍ",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"VAŠE ČLENSTVÍ",
-status:"Stav",
-active:"Aktivní",
-trial:"30 dní zdarma",
-start:"Začátek",
-until:"Platné do",
-next:"Další platba",
-memberEmail:"E-mail člena",
-manage:"SPRAVOVAT ČLENSTVÍ A PLATBU",
-billingNote:"Změňte platbu, zobrazte fakturaci nebo členství bezpečně zrušte přes Stripe.",
-billingOpening:"OTEVÍRÁNÍ FAKTURACE…",
-billingError:"Správu členství se nepodařilo otevřít.",
-billingReturn:"Vrátili jste se z bezpečné správy členství.",
-noClubTitle:"Zatím nejste členem Club",
-noClubText:"Předplaťte si Cover Star, partnerské výhody a členský přístup.",
-noClubJoin:"PŘEDPLATIT",
 petKicker:"PROFIL",
 petTitle:"Můj mazlíček",
 petEmpty:"Zatím nebyl přidán žádný mazlíček. Je to volitelné.",
@@ -2769,22 +2216,11 @@ footer:"MEZINÁRODNÍ LUXUSNÍ MAGAZÍN O ZVÍŘATECH",
 home:"Domů",
 articles:"Články",
 club:"Club",
-plans:{
-free:"30 dní zdarma",
-monthly:"Měsíční členství",
-annual:"Roční členství"
-},
-prices:{
-free:"£0 dnes",
-monthly:"£1/měsíc",
-annual:"£10/rok"
-}
 },
 
 sk:{
 contents:"Obsah",
 profile:"Profil",
-subscribe:"Predplatné",
 language:"Jazyk",
 contact:"Kontaktujte nás",
 privacy:"Súkromie",
@@ -2796,31 +2232,10 @@ signinIntro:"Zadajte email, ktorý používate v PETS & DOGUE.",
 email:"Email",
 continue:"POKRAČOVAŤ",
 help:"Potrebujete pomoc?",
-join:"PREDPLATIŤ PETS & DOGUE",
 legal:"Pokračovaním súhlasíte s Podmienkami a Zásadami ochrany súkromia.",
 invalid:"Zadajte platný email.",
 profileKicker:"ÚČET PETS & DOGUE",
 profileTitle:"Môj účet",
-reader:"ČLEN PETS & DOGUE",
-clubMember:"ČLEN CLUB",
-clubKicker:"ČLENSTVO",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"VAŠE ČLENSTVO",
-status:"Stav",
-active:"Aktívne",
-trial:"30 dní zadarmo",
-start:"Začiatok",
-until:"Platné do",
-next:"Ďalšia platba",
-memberEmail:"Email člena",
-manage:"SPRAVOVAŤ ČLENSTVO A PLATBU",
-billingNote:"Zmeňte platbu, pozrite fakturáciu alebo bezpečne zrušte členstvo cez Stripe.",
-billingOpening:"OTVÁRANIE FAKTURÁCIE…",
-billingError:"Správu členstva sa nepodarilo otvoriť.",
-billingReturn:"Vrátili ste sa z bezpečnej správy členstva.",
-noClubTitle:"Zatiaľ nie ste členom Club",
-noClubText:"Predplaťte si Cover Star, partnerské výhody a členský prístup.",
-noClubJoin:"PREDPLATIŤ",
 petKicker:"PROFIL",
 petTitle:"Môj miláčik",
 petEmpty:"Zatiaľ nebolo pridané žiadne zviera. Je to voliteľné.",
@@ -2848,22 +2263,11 @@ footer:"MEDZINÁRODNÝ LUXUSNÝ MAGAZÍN O ZVIERATÁCH",
 home:"Domov",
 articles:"Články",
 club:"Club",
-plans:{
-free:"30 dní zadarmo",
-monthly:"Mesačné členstvo",
-annual:"Ročné členstvo"
-},
-prices:{
-free:"£0 dnes",
-monthly:"£1/mesiac",
-annual:"£10/rok"
-}
 },
 
 hu:{
 contents:"Tartalom",
 profile:"Profil",
-subscribe:"Előfizetés",
 language:"Nyelv",
 contact:"Kapcsolat",
 privacy:"Adatvédelem",
@@ -2875,31 +2279,10 @@ signinIntro:"Add meg a PETS & DOGUE-hoz használt e-mail címedet.",
 email:"E-mail cím",
 continue:"TOVÁBB",
 help:"Segítségre van szükséged?",
-join:"PETS & DOGUE ELŐFIZETÉS",
 legal:"A folytatással elfogadod a Feltételeket és az Adatvédelmi szabályzatot.",
 invalid:"Adj meg érvényes e-mail címet.",
 profileKicker:"PETS & DOGUE FIÓK",
 profileTitle:"Fiókom",
-reader:"PETS & DOGUE TAG",
-clubMember:"CLUB TAG",
-clubKicker:"TAGSÁG",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"AZ ÖN TAGSÁGA",
-status:"Állapot",
-active:"Aktív",
-trial:"30 nap ingyen",
-start:"Kezdés",
-until:"Érvényes",
-next:"Következő fizetés",
-memberEmail:"Tag e-mail",
-manage:"TAGSÁG ÉS FIZETÉS KEZELÉSE",
-billingNote:"Fizetés módosítása, számlázás megtekintése vagy lemondás biztonságosan Stripe-on keresztül.",
-billingOpening:"SZÁMLÁZÁS MEGNYITÁSA…",
-billingError:"A tagságkezelés nem nyitható meg.",
-billingReturn:"Visszatért a biztonságos tagságkezelésből.",
-noClubTitle:"Még nem Club-tag",
-noClubText:"Fizessen elő a Cover Star lehetőségekért, partnerelőnyökért és tagsági hozzáférésért.",
-noClubJoin:"ELŐFIZETÉS",
 petKicker:"PROFIL",
 petTitle:"Háziállatom",
 petEmpty:"Még nincs hozzáadott állat. Ez opcionális.",
@@ -2927,22 +2310,11 @@ footer:"A NEMZETKÖZI LUXUS ÁLLATMAGAZIN",
 home:"Kezdőlap",
 articles:"Cikkek",
 club:"Club",
-plans:{
-free:"30 nap ingyen",
-monthly:"Havi tagság",
-annual:"Éves tagság"
-},
-prices:{
-free:"£0 ma",
-monthly:"£1/hó",
-annual:"£10/év"
-}
 },
 
 ro:{
 contents:"Cuprins",
 profile:"Profil",
-subscribe:"Abonare",
 language:"Limbă",
 contact:"Contactează-ne",
 privacy:"Confidențialitate",
@@ -2954,31 +2326,10 @@ signinIntro:"Introdu emailul folosit pentru PETS & DOGUE.",
 email:"Adresă email",
 continue:"CONTINUĂ",
 help:"Ai nevoie de ajutor?",
-join:"ABONEAZĂ-TE LA PETS & DOGUE",
 legal:"Continuând, accepți Termenii și Politica de confidențialitate.",
 invalid:"Introdu un email valid.",
 profileKicker:"CONT PETS & DOGUE",
 profileTitle:"Contul meu",
-reader:"MEMBRU PETS & DOGUE",
-clubMember:"MEMBRU CLUB",
-clubKicker:"ABONAMENT",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"ABONAMENTUL TĂU",
-status:"Stare",
-active:"Activ",
-trial:"30 de zile gratuit",
-start:"Început",
-until:"Valabil până la",
-next:"Următoarea plată",
-memberEmail:"Email membru",
-manage:"GESTIONEAZĂ ABONAMENTUL ȘI PLATA",
-billingNote:"Schimbă plata, consultă facturile sau anulează în siguranță prin Stripe.",
-billingOpening:"SE DESCHIDE FACTURAREA…",
-billingError:"Administrarea abonamentului nu a putut fi deschisă.",
-billingReturn:"Ai revenit din administrarea securizată a abonamentului.",
-noClubTitle:"Nu ești încă membru Club",
-noClubText:"Abonează-te pentru Cover Star, beneficii de partener și acces de membru.",
-noClubJoin:"ABONEAZĂ-TE",
 petKicker:"PROFIL",
 petTitle:"Animalul meu",
 petEmpty:"Nu a fost adăugat încă niciun animal. Este opțional.",
@@ -3006,22 +2357,11 @@ footer:"REVISTA INTERNAȚIONALĂ DE LUX PENTRU ANIMALE",
 home:"Acasă",
 articles:"Articole",
 club:"Club",
-plans:{
-free:"30 de zile gratuit",
-monthly:"Abonament lunar",
-annual:"Abonament anual"
-},
-prices:{
-free:"£0 azi",
-monthly:"£1/lună",
-annual:"£10/an"
-}
 },
 
 bg:{
 contents:"Съдържание",
 profile:"Профил",
-subscribe:"Абонамент",
 language:"Език",
 contact:"Свържете се с нас",
 privacy:"Поверителност",
@@ -3033,31 +2373,10 @@ signinIntro:"Въведете имейла, който използвате с P
 email:"Имейл адрес",
 continue:"ПРОДЪЛЖИ",
 help:"Нужна е помощ?",
-join:"АБОНИРАЙТЕ СЕ ЗА PETS & DOGUE",
 legal:"Продължавайки, приемате Условията и Политиката за поверителност.",
 invalid:"Въведете валиден имейл.",
 profileKicker:"АКАУНТ PETS & DOGUE",
 profileTitle:"Моят профил",
-reader:"ЧЛЕН PETS & DOGUE",
-clubMember:"ЧЛЕН НА CLUB",
-clubKicker:"ЧЛЕНСТВО",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"ВАШЕТО ЧЛЕНСТВО",
-status:"Статус",
-active:"Активно",
-trial:"30 дни безплатно",
-start:"Начало",
-until:"Валидно до",
-next:"Следващо плащане",
-memberEmail:"Имейл на член",
-manage:"УПРАВЛЯВАЙ ЧЛЕНСТВО И ПЛАЩАНЕ",
-billingNote:"Променете плащането, вижте фактурите или отменете сигурно чрез Stripe.",
-billingOpening:"ОТВАРЯНЕ НА ФАКТУРИРАНЕ…",
-billingError:"Управлението на членството не можа да се отвори.",
-billingReturn:"Върнахте се от сигурното управление на членството.",
-noClubTitle:"Все още не сте член на Club",
-noClubText:"Абонирайте се за Cover Star, партньорски предимства и членски достъп.",
-noClubJoin:"АБОНИРАЙТЕ СЕ",
 petKicker:"ПРОФИЛ",
 petTitle:"Моят любимец",
 petEmpty:"Все още няма добавен любимец. Данните са незадължителни.",
@@ -3085,22 +2404,11 @@ footer:"МЕЖДУНАРОДНОТО ЛУКСОЗНО СПИСАНИЕ ЗА ЖИ
 home:"Начало",
 articles:"Статии",
 club:"Club",
-plans:{
-free:"30 дни безплатно",
-monthly:"Месечно членство",
-annual:"Годишно членство"
-},
-prices:{
-free:"£0 днес",
-monthly:"£1/месец",
-annual:"£10/година"
-}
 },
 
 el:{
 contents:"Περιεχόμενα",
 profile:"Προφίλ",
-subscribe:"Συνδρομή",
 language:"Γλώσσα",
 contact:"Επικοινωνία",
 privacy:"Απόρρητο",
@@ -3112,31 +2420,10 @@ signinIntro:"Εισαγάγετε το email που χρησιμοποιείτε
 email:"Email",
 continue:"ΣΥΝΕΧΕΙΑ",
 help:"Χρειάζεστε βοήθεια;",
-join:"ΕΓΓΡΑΦΗ ΣΤΟ PETS & DOGUE",
 legal:"Συνεχίζοντας, αποδέχεστε τους Όρους και την Πολιτική Απορρήτου.",
 invalid:"Εισαγάγετε έγκυρο email.",
 profileKicker:"ΛΟΓΑΡΙΑΣΜΟΣ PETS & DOGUE",
 profileTitle:"Ο λογαριασμός μου",
-reader:"ΜΕΛΟΣ PETS & DOGUE",
-clubMember:"ΜΕΛΟΣ CLUB",
-clubKicker:"ΣΥΝΔΡΟΜΗ",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"Η ΣΥΝΔΡΟΜΗ ΣΑΣ",
-status:"Κατάσταση",
-active:"Ενεργή",
-trial:"30 ημέρες δωρεάν",
-start:"Έναρξη",
-until:"Ισχύει έως",
-next:"Επόμενη πληρωμή",
-memberEmail:"Email μέλους",
-manage:"ΔΙΑΧΕΙΡΙΣΗ ΣΥΝΔΡΟΜΗΣ ΚΑΙ ΠΛΗΡΩΜΗΣ",
-billingNote:"Αλλάξτε πληρωμή, δείτε χρεώσεις ή ακυρώστε με ασφάλεια μέσω Stripe.",
-billingOpening:"ΑΝΟΙΓΜΑ ΧΡΕΩΣΕΩΝ…",
-billingError:"Δεν ήταν δυνατή η διαχείριση της συνδρομής.",
-billingReturn:"Επιστρέψατε από την ασφαλή διαχείριση συνδρομής.",
-noClubTitle:"Δεν είστε ακόμη μέλος του Club",
-noClubText:"Εγγραφείτε για Cover Star, προνόμια συνεργατών και πρόσβαση μέλους.",
-noClubJoin:"ΕΓΓΡΑΦΗ",
 petKicker:"ΠΡΟΦΙΛ",
 petTitle:"Το κατοικίδιό μου",
 petEmpty:"Δεν έχει προστεθεί κατοικίδιο. Είναι προαιρετικό.",
@@ -3164,22 +2451,11 @@ footer:"ΤΟ ΔΙΕΘΝΕΣ ΠΟΛΥΤΕΛΕΣ ΠΕΡΙΟΔΙΚΟ ΓΙΑ ΖΩΑ"
 home:"Αρχική",
 articles:"Άρθρα",
 club:"Club",
-plans:{
-free:"30 ημέρες δωρεάν",
-monthly:"Μηνιαία συνδρομή",
-annual:"Ετήσια συνδρομή"
-},
-prices:{
-free:"£0 σήμερα",
-monthly:"£1/μήνα",
-annual:"£10/έτος"
-}
 },
 
 sv:{
 contents:"Innehåll",
 profile:"Profil",
-subscribe:"Prenumerera",
 language:"Språk",
 contact:"Kontakta oss",
 privacy:"Integritet",
@@ -3191,31 +2467,10 @@ signinIntro:"Ange e-postadressen du använder med PETS & DOGUE.",
 email:"E-postadress",
 continue:"FORTSÄTT",
 help:"Behöver du hjälp?",
-join:"PRENUMERERA PÅ PETS & DOGUE",
 legal:"Genom att fortsätta godkänner du våra Villkor och Integritetspolicy.",
 invalid:"Ange en giltig e-postadress.",
 profileKicker:"PETS & DOGUE KONTO",
 profileTitle:"Mitt konto",
-reader:"PETS & DOGUE-MEDLEM",
-clubMember:"CLUBMEDLEM",
-clubKicker:"MEDLEMSKAP",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"DITT MEDLEMSKAP",
-status:"Status",
-active:"Aktivt",
-trial:"30 dagar gratis",
-start:"Start",
-until:"Giltigt till",
-next:"Nästa betalning",
-memberEmail:"Medlemsmail",
-manage:"HANTERA MEDLEMSKAP OCH BETALNING",
-billingNote:"Ändra betalning, se fakturering eller avsluta säkert via Stripe.",
-billingOpening:"ÖPPNAR FAKTURERING…",
-billingError:"Kunde inte öppna medlemskapshanteringen.",
-billingReturn:"Du har återvänt från säker medlemshantering.",
-noClubTitle:"Du är inte Clubmedlem ännu",
-noClubText:"Prenumerera för Cover Star, partnerförmåner och medlemsåtkomst.",
-noClubJoin:"PRENUMERERA",
 petKicker:"PROFIL",
 petTitle:"Mitt djur",
 petEmpty:"Inget djur har lagts till ännu. Det är valfritt.",
@@ -3243,22 +2498,11 @@ footer:"DET INTERNATIONELLA LYXIGA DJURMAGASINET",
 home:"Hem",
 articles:"Artiklar",
 club:"Club",
-plans:{
-free:"30 dagar gratis",
-monthly:"Månadsmedlemskap",
-annual:"Årsmedlemskap"
-},
-prices:{
-free:"£0 idag",
-monthly:"£1/mån",
-annual:"£10/år"
-}
 },
 
 da:{
 contents:"Indhold",
 profile:"Profil",
-subscribe:"Abonner",
 language:"Sprog",
 contact:"Kontakt os",
 privacy:"Privatliv",
@@ -3270,31 +2514,10 @@ signinIntro:"Indtast den e-mail, du bruger med PETS & DOGUE.",
 email:"E-mailadresse",
 continue:"FORTSÆT",
 help:"Brug for hjælp?",
-join:"ABONNER PÅ PETS & DOGUE",
 legal:"Ved at fortsætte accepterer du vores Vilkår og Privatlivspolitik.",
 invalid:"Indtast en gyldig e-mailadresse.",
 profileKicker:"PETS & DOGUE KONTO",
 profileTitle:"Min konto",
-reader:"PETS & DOGUE-MEDLEM",
-clubMember:"CLUBMEDLEM",
-clubKicker:"MEDLEMSKAB",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"DIT MEDLEMSKAB",
-status:"Status",
-active:"Aktivt",
-trial:"30 dage gratis",
-start:"Start",
-until:"Gyldigt til",
-next:"Næste betaling",
-memberEmail:"Medlemsmail",
-manage:"ADMINISTRER MEDLEMSKAB OG BETALING",
-billingNote:"Skift betaling, se fakturering eller opsig sikkert via Stripe.",
-billingOpening:"ÅBNER FAKTURERING…",
-billingError:"Kunne ikke åbne medlemsadministration.",
-billingReturn:"Du er vendt tilbage fra sikker medlemsadministration.",
-noClubTitle:"Du er endnu ikke Clubmedlem",
-noClubText:"Abonner for Cover Star, partnerfordele og medlemsadgang.",
-noClubJoin:"ABONNER",
 petKicker:"PROFIL",
 petTitle:"Mit dyr",
 petEmpty:"Intet dyr er tilføjet endnu. Det er valgfrit.",
@@ -3322,22 +2545,11 @@ footer:"DET INTERNATIONALE LUKSUSMAGASIN FOR DYR",
 home:"Hjem",
 articles:"Artikler",
 club:"Club",
-plans:{
-free:"30 dage gratis",
-monthly:"Månedligt medlemskab",
-annual:"Årligt medlemskab"
-},
-prices:{
-free:"£0 i dag",
-monthly:"£1/md.",
-annual:"£10/år"
-}
 },
 
 no:{
 contents:"Innhold",
 profile:"Profil",
-subscribe:"Abonner",
 language:"Språk",
 contact:"Kontakt oss",
 privacy:"Personvern",
@@ -3349,31 +2561,10 @@ signinIntro:"Skriv inn e-posten du bruker med PETS & DOGUE.",
 email:"E-postadresse",
 continue:"FORTSETT",
 help:"Trenger du hjelp?",
-join:"ABONNER PÅ PETS & DOGUE",
 legal:"Ved å fortsette godtar du våre Vilkår og Personvernregler.",
 invalid:"Skriv inn en gyldig e-postadresse.",
 profileKicker:"PETS & DOGUE KONTO",
 profileTitle:"Min konto",
-reader:"PETS & DOGUE-MEDLEM",
-clubMember:"CLUBMEDLEM",
-clubKicker:"MEDLEMSKAP",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"DITT MEDLEMSKAP",
-status:"Status",
-active:"Aktivt",
-trial:"30 dager gratis",
-start:"Start",
-until:"Gyldig til",
-next:"Neste betaling",
-memberEmail:"Medlemsmail",
-manage:"ADMINISTRER MEDLEMSKAP OG BETALING",
-billingNote:"Endre betaling, se fakturering eller avslutt sikkert via Stripe.",
-billingOpening:"ÅPNER FAKTURERING…",
-billingError:"Kunne ikke åpne medlemsadministrasjon.",
-billingReturn:"Du er tilbake fra sikker medlemsadministrasjon.",
-noClubTitle:"Du er ikke Clubmedlem ennå",
-noClubText:"Abonner for Cover Star, partnerfordeler og medlemstilgang.",
-noClubJoin:"ABONNER",
 petKicker:"PROFIL",
 petTitle:"Kjæledyret mitt",
 petEmpty:"Ingen kjæledyr er lagt til ennå. Det er valgfritt.",
@@ -3401,22 +2592,11 @@ footer:"DET INTERNASJONALE LUKSUSMAGASINET FOR DYR",
 home:"Hjem",
 articles:"Artikler",
 club:"Club",
-plans:{
-free:"30 dager gratis",
-monthly:"Månedlig medlemskap",
-annual:"Årlig medlemskap"
-},
-prices:{
-free:"£0 i dag",
-monthly:"£1/mnd.",
-annual:"£10/år"
-}
 },
 
 fi:{
 contents:"Sisältö",
 profile:"Profiili",
-subscribe:"Tilaa",
 language:"Kieli",
 contact:"Ota yhteyttä",
 privacy:"Tietosuoja",
@@ -3428,31 +2608,10 @@ signinIntro:"Anna sähköpostiosoite, jota käytät PETS & DOGUEssa.",
 email:"Sähköpostiosoite",
 continue:"JATKA",
 help:"Tarvitsetko apua?",
-join:"TILAA PETS & DOGUE",
 legal:"Jatkamalla hyväksyt Ehdot ja Tietosuojakäytännön.",
 invalid:"Anna kelvollinen sähköpostiosoite.",
 profileKicker:"PETS & DOGUE TILI",
 profileTitle:"Oma tili",
-reader:"PETS & DOGUE -JÄSEN",
-clubMember:"CLUB-JÄSEN",
-clubKicker:"JÄSENYYS",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"JÄSENYYTESI",
-status:"Tila",
-active:"Aktiivinen",
-trial:"30 päivää ilmaiseksi",
-start:"Alkaa",
-until:"Voimassa asti",
-next:"Seuraava maksu",
-memberEmail:"Jäsenen email",
-manage:"HALLITSE JÄSENYYTTÄ JA MAKSUA",
-billingNote:"Vaihda maksutapaa, katso laskutusta tai peruuta turvallisesti Stripen kautta.",
-billingOpening:"AVATAAN LASKUTUSTA…",
-billingError:"Jäsenyyden hallintaa ei voitu avata.",
-billingReturn:"Palasit turvallisesta jäsenyyden hallinnasta.",
-noClubTitle:"Et ole vielä Club-jäsen",
-noClubText:"Tilaa Cover Star -mahdollisuuksia, kumppanietuja ja jäsenkäyttöä varten.",
-noClubJoin:"TILAA",
 petKicker:"PROFIILI",
 petTitle:"Lemmikkini",
 petEmpty:"Lemmikkiä ei ole vielä lisätty. Tiedot ovat valinnaisia.",
@@ -3480,22 +2639,11 @@ footer:"KANSAINVÄLINEN LUKSUSLEHTI ELÄIMISTÄ",
 home:"Etusivu",
 articles:"Artikkelit",
 club:"Club",
-plans:{
-free:"30 päivää ilmaiseksi",
-monthly:"Kuukausijäsenyys",
-annual:"Vuosijäsenyys"
-},
-prices:{
-free:"£0 tänään",
-monthly:"£1/kk",
-annual:"£10/vuosi"
-}
 },
 
 tr:{
 contents:"İçindekiler",
 profile:"Profil",
-subscribe:"Abone Ol",
 language:"Dil",
 contact:"Bize Ulaşın",
 privacy:"Gizlilik",
@@ -3507,31 +2655,10 @@ signinIntro:"PETS & DOGUE ile kullandığınız e-postayı girin.",
 email:"E-posta adresi",
 continue:"DEVAM ET",
 help:"Yardıma mı ihtiyacınız var?",
-join:"PETS & DOGUE'A ABONE OL",
 legal:"Devam ederek Koşullarımızı ve Gizlilik Politikamızı kabul edersiniz.",
 invalid:"Geçerli bir e-posta girin.",
 profileKicker:"PETS & DOGUE HESABI",
 profileTitle:"Hesabım",
-reader:"PETS & DOGUE ÜYESİ",
-clubMember:"CLUB ÜYESİ",
-clubKicker:"ÜYELİK",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"ÜYELİĞİNİZ",
-status:"Durum",
-active:"Aktif",
-trial:"30 gün ücretsiz",
-start:"Başlangıç",
-until:"Geçerli olduğu tarih",
-next:"Sonraki ödeme",
-memberEmail:"Üye e-postası",
-manage:"ÜYELİK VE ÖDEMEYİ YÖNET",
-billingNote:"Ödemeyi değiştirin, faturaları görüntüleyin veya Stripe üzerinden güvenle iptal edin.",
-billingOpening:"FATURALAMA AÇILIYOR…",
-billingError:"Üyelik yönetimi açılamadı.",
-billingReturn:"Güvenli üyelik yönetiminden geri döndünüz.",
-noClubTitle:"Henüz Club üyesi değilsiniz",
-noClubText:"Cover Star, ortak avantajları ve üye erişimi için abone olun.",
-noClubJoin:"ABONE OL",
 petKicker:"PROFİL",
 petTitle:"Evcil hayvanım",
 petEmpty:"Henüz evcil hayvan eklenmedi. Bilgiler isteğe bağlıdır.",
@@ -3559,22 +2686,11 @@ footer:"ULUSLARARASI LÜKS HAYVAN DERGİSİ",
 home:"Ana Sayfa",
 articles:"Makaleler",
 club:"Club",
-plans:{
-free:"30 gün ücretsiz",
-monthly:"Aylık üyelik",
-annual:"Yıllık üyelik"
-},
-prices:{
-free:"Bugün £0",
-monthly:"£1/ay",
-annual:"£10/yıl"
-}
 },
 
 ar:{
 contents:"المحتويات",
 profile:"الملف الشخصي",
-subscribe:"اشترك",
 language:"اللغة",
 contact:"اتصل بنا",
 privacy:"الخصوصية",
@@ -3586,31 +2702,10 @@ signinIntro:"أدخل البريد الإلكتروني الذي تستخدمه 
 email:"البريد الإلكتروني",
 continue:"متابعة",
 help:"هل تحتاج إلى مساعدة؟",
-join:"اشترك في PETS & DOGUE",
 legal:"بالمتابعة، فإنك توافق على الشروط وسياسة الخصوصية.",
 invalid:"أدخل بريداً إلكترونياً صالحاً.",
 profileKicker:"حساب PETS & DOGUE",
 profileTitle:"حسابي",
-reader:"عضو PETS & DOGUE",
-clubMember:"عضو CLUB",
-clubKicker:"العضوية",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"عضويتك",
-status:"الحالة",
-active:"نشطة",
-trial:"30 يوماً مجاناً",
-start:"بداية العضوية",
-until:"صالحة حتى",
-next:"الدفعة التالية",
-memberEmail:"بريد العضو",
-manage:"إدارة العضوية والدفع",
-billingNote:"يمكنك تغيير وسيلة الدفع أو مراجعة الفواتير أو الإلغاء بأمان عبر Stripe.",
-billingOpening:"جارٍ فتح إدارة الدفع…",
-billingError:"تعذر فتح إدارة العضوية.",
-billingReturn:"لقد عدت من إدارة العضوية الآمنة.",
-noClubTitle:"لست عضواً في Club بعد",
-noClubText:"اشترك للاستفادة من Cover Star ومزايا الشركاء والوصول للأعضاء.",
-noClubJoin:"اشترك",
 petKicker:"الملف الشخصي",
 petTitle:"حيواني",
 petEmpty:"لم تتم إضافة حيوان بعد. البيانات اختيارية.",
@@ -3638,22 +2733,11 @@ footer:"المجلة الدولية الفاخرة للحيوانات",
 home:"الرئيسية",
 articles:"المقالات",
 club:"Club",
-plans:{
-free:"30 يوماً مجاناً",
-monthly:"عضوية شهرية",
-annual:"عضوية سنوية"
-},
-prices:{
-free:"£0 اليوم",
-monthly:"£1 شهرياً",
-annual:"£10 سنوياً"
-}
 },
 
 hi:{
 contents:"विषय सूची",
 profile:"प्रोफ़ाइल",
-subscribe:"सदस्यता",
 language:"भाषा",
 contact:"हमसे संपर्क करें",
 privacy:"गोपनीयता",
@@ -3665,31 +2749,10 @@ signinIntro:"वह ईमेल दर्ज करें जिसे आप P
 email:"ईमेल पता",
 continue:"आगे",
 help:"मदद चाहिए?",
-join:"PETS & DOGUE की सदस्यता लें",
 legal:"आगे बढ़कर आप हमारी शर्तों और गोपनीयता नीति से सहमत होते हैं।",
 invalid:"सही ईमेल पता दर्ज करें।",
 profileKicker:"PETS & DOGUE खाता",
 profileTitle:"मेरा खाता",
-reader:"PETS & DOGUE सदस्य",
-clubMember:"CLUB सदस्य",
-clubKicker:"सदस्यता",
-clubTitle:"PETS & DOGUE Club",
-clubCard:"आपकी सदस्यता",
-status:"स्थिति",
-active:"सक्रिय",
-trial:"30 दिन मुफ़्त",
-start:"सदस्यता शुरू",
-until:"मान्य तक",
-next:"अगला भुगतान",
-memberEmail:"सदस्य ईमेल",
-manage:"सदस्यता और भुगतान प्रबंधित करें",
-billingNote:"Stripe के माध्यम से भुगतान बदलें, बिल देखें या सुरक्षित रूप से सदस्यता रद्द करें।",
-billingOpening:"भुगतान प्रबंधन खुल रहा है…",
-billingError:"सदस्यता प्रबंधन नहीं खुल सका।",
-billingReturn:"आप सुरक्षित सदस्यता प्रबंधन से वापस आ गए हैं।",
-noClubTitle:"आप अभी Club सदस्य नहीं हैं",
-noClubText:"Cover Star, पार्टनर लाभ और सदस्य एक्सेस के लिए सदस्यता लें।",
-noClubJoin:"सदस्यता लें",
 petKicker:"प्रोफ़ाइल",
 petTitle:"मेरा पालतू",
 petEmpty:"अभी कोई पालतू नहीं जोड़ा गया है। जानकारी वैकल्पिक है।",
@@ -3717,16 +2780,6 @@ footer:"अंतरराष्ट्रीय लक्ज़री पशु 
 home:"होम",
 articles:"लेख",
 club:"Club",
-plans:{
-free:"30 दिन मुफ़्त",
-monthly:"मासिक सदस्यता",
-annual:"वार्षिक सदस्यता"
-},
-prices:{
-free:"आज £0",
-monthly:"£1/माह",
-annual:"£10/वर्ष"
-}
 }
 
 };
@@ -3758,14 +2811,6 @@ Object.entries(DATA).forEach(([code,patch])=>{
 TRANSLATIONS[code]={
 ...EN,
 ...patch,
-plans:{
-...EN.plans,
-...(patch.plans||{})
-},
-prices:{
-...EN.prices,
-...(patch.prices||{})
-}
 };
 
 });
@@ -3799,7 +2844,6 @@ TRANSLATIONS[code]={
 const $=id=>document.getElementById(id);
 
 let currentLanguage="en";
-let currentMembership=null;
 
 /* =========================================================
    HELPERS
@@ -3842,54 +2886,9 @@ String(value||"").trim()
 
 }
 
-function formatDate(value){
-
-if(!value){
-return "—";
-}
-
-const date=new Date(value);
-
-if(Number.isNaN(date.getTime())){
-return "—";
-}
-
-try{
-
-return new Intl.DateTimeFormat(
-LOCALES[currentLanguage]||"en-GB",
-{
-day:"numeric",
-month:"long",
-year:"numeric"
-}
-).format(date);
-
-}catch(error){
-
-return date.toLocaleDateString();
-
-}
-
-}
-
-function getSavedMembership(){
-
-const data=
-safeJSON(
-localStorage.getItem("petsDogueMembership")||"{}"
-);
-
-if(
-data &&
-data.plan &&
-data.status
-){
-return data;
-}
-
-return null;
-
+function getSavedAccountData(){
+const data=safeJSON(localStorage.getItem("petsDogueMembership")||"{}");
+return data&&data.pet?data:null;
 }
 
 function getAccountEmail(){
@@ -3925,11 +2924,12 @@ document.documentElement.dir=code==="ar"?"rtl":"ltr";
 $("languageSelect").value=code;
 
 const x=t();
+const accountCopy=ACCOUNT_COPY[code]||ACCOUNT_COPY.en;
 
 text("menuContents",x.contents);
 text("menuProfile",x.profile);
-text("menuSubscribe",x.subscribe);
-text("headerSubscribe",x.subscribe);
+text("menuRegister",accountCopy[0]);
+text("headerRegister",accountCopy[0]);
 text("languageLabel",x.language);
 text("menuContact",x.contact);
 text("menuPrivacy",x.privacy);
@@ -3965,7 +2965,7 @@ text("signinIntro",x.signinIntro);
 text("signinEmailLabel",x.email);
 text("signinButton",x.continue);
 text("signinHelp",x.help);
-text("joinClubButton",x.join);
+text("registerAccountButton",accountCopy[0]);
 text("signinLegal",x.legal);
 text("signinError",x.invalid);
 renderAuthLabels();
@@ -3973,20 +2973,10 @@ renderAuthLabels();
 text("profileKicker",x.profileKicker);
 text("profileTitle",x.profileTitle);
 
-text("clubSectionKicker",x.clubKicker);
-text("clubSectionTitle",x.clubTitle);
-text("clubCardLabel",x.clubCard);
-text("clubStatusLabel",x.status);
-text("clubStartLabel",x.start);
-text("clubUntilLabel",x.until);
-text("clubNextLabel",x.next);
-text("clubEmailLabel",x.memberEmail);
-text("manageMembership",x.manage);
-text("billingNote",x.billingNote);
-
-text("noClubTitle",x.noClubTitle);
-text("noClubText",x.noClubText);
-text("noClubJoin",x.noClubJoin);
+text("accountSectionKicker",accountCopy[1]);
+text("accountSectionTitle",accountCopy[2]);
+text("accountAccessTitle",accountCopy[3]);
+text("accountAccessText",accountCopy[4]);
 
 text("petSectionKicker",x.petKicker);
 text("petSectionTitle",x.petTitle);
@@ -4266,141 +3256,34 @@ $("signinError").classList.remove("show");
 ========================================================= */
 
 function renderAccount(){
-
-const x=t();
-
 const email=getAccountEmail();
-
-currentMembership=getSavedMembership();
-
+const accountData=getSavedAccountData();
 if(!email){
-
 $("signinView").style.display="block";
 $("profileView").style.display="none";
-
 return;
-
 }
-
 $("signinView").style.display="none";
 $("profileView").style.display="block";
-
 text("profileEmail",email);
-
-if(currentMembership){
-
 $("profileStatus").classList.add("active");
-
-text(
-"profileStatusText",
-currentMembership.status==="trialing"
-?x.trial
-:x.clubMember
-);
-
-$("activeClubBox").style.display="block";
-$("noClubBox").style.display="none";
-
-renderMembership(currentMembership);
-renderPet(currentMembership);
-
-}else{
-
-$("profileStatus").classList.remove("active");
-
-text(
-"profileStatusText",
-x.reader
-);
-
-$("activeClubBox").style.display="none";
-$("noClubBox").style.display="block";
-
-renderPet(null);
-
-}
-
-}
-
-/* =========================================================
-   MEMBERSHIP
-========================================================= */
-
-function renderMembership(membership){
-
-const x=t();
-
-const plan=
-membership.plan||
-"monthly";
-
-text(
-"clubPlan",
-x.plans[plan]||
-plan
-);
-
-text(
-"clubPrice",
-x.prices[plan]||
-""
-);
-
-text(
-"clubStatus",
-membership.status==="trialing"
-?x.trial
-:x.active
-);
-
-const dates=
-membership.dates||
-{};
-
-text(
-"clubStart",
-formatDate(
-dates.startedAt||
-membership.startedAt
-)
-);
-
-text(
-"clubUntil",
-formatDate(
-dates.validUntil||
-membership.validUntil
-)
-);
-
-text(
-"clubNext",
-formatDate(
-dates.nextPayment||
-membership.nextPayment
-)
-);
-
-text(
-"clubEmail",
-membership.email||
-getAccountEmail()
-);
-
+text("profileStatusText",ACCOUNT_COPY[currentLanguage][5]);
+$("accountAccessBox").style.display="block";
+renderPet(accountData);
 }
 
 /* =========================================================
    PET
 ========================================================= */
 
-function renderPet(membership){
+function renderPet(accountData){
 
 const x=t();
 
 const pet=
-membership &&
-membership.pet
-?membership.pet
+accountData &&
+accountData.pet
+?accountData.pet
 :null;
 
 if(
@@ -4442,117 +3325,11 @@ x.notAdded
 
 text(
 "petProfileValue",
-membership.email||
+accountData.email||
 x.notAdded
 );
 
 }
-
-/* =========================================================
-   STRIPE PORTAL
-========================================================= */
-
-$("manageMembership").addEventListener(
-"click",
-async()=>{
-
-const x=t();
-
-const button=$("manageMembership");
-const message=$("billingMessage");
-
-message.classList.remove(
-"show",
-"error"
-);
-
-message.textContent="";
-
-const membership=
-getSavedMembership();
-
-const sessionId=
-membership &&
-membership.stripe &&
-membership.stripe.checkoutSessionId
-?membership.stripe.checkoutSessionId
-:"";
-
-if(!sessionId){
-
-message.textContent=x.billingError;
-
-message.classList.add(
-"show",
-"error"
-);
-
-return;
-
-}
-
-button.disabled=true;
-button.textContent=x.billingOpening;
-
-try{
-
-const response=
-await fetch(
-"/api/create-club-portal",
-{
-method:"POST",
-headers:{
-"Content-Type":"application/json"
-},
-body:JSON.stringify({
-sessionId
-})
-}
-);
-
-let data={};
-
-try{
-data=await response.json();
-}catch(error){}
-
-if(
-!response.ok ||
-!data.portalUrl
-){
-
-throw new Error(
-data.error||
-x.billingError
-);
-
-}
-
-window.location.assign(
-data.portalUrl
-);
-
-}catch(error){
-
-console.error(
-"PETS & DOGUE billing:",
-error
-);
-
-message.textContent=x.billingError;
-
-message.classList.add(
-"show",
-"error"
-);
-
-button.disabled=false;
-button.textContent=x.manage;
-
-}
-
-}
-);
 
 /* =========================================================
    SIGN OUT
@@ -4577,55 +3354,6 @@ renderAccount();
 
 }
 );
-
-/* =========================================================
-   BILLING RETURN
-========================================================= */
-
-function processBillingReturn(){
-
-const params=
-new URLSearchParams(
-window.location.search
-);
-
-if(
-params.get("billing")!=="return"
-){
-return;
-}
-
-const message=$("billingMessage");
-
-if(message){
-
-message.textContent=
-t().billingReturn;
-
-message.classList.add("show");
-
-}
-
-try{
-
-const url=
-new URL(
-window.location.href
-);
-
-url.searchParams.delete("billing");
-
-window.history.replaceState(
-{},
-document.title,
-url.pathname+
-url.search+
-url.hash
-);
-
-}catch(error){}
-
-}
 
 /* =========================================================
    LANGUAGE
@@ -4721,7 +3449,6 @@ $("signinEmail").value=savedEmail;
 renderLanguage(initialLanguage);
 
 renderAuthLabels();
-processBillingReturn();
 
 </script>
 
