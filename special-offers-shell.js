@@ -119,7 +119,7 @@ const NAV_TEXT={
 en:{
 menu:"Contents",
 profile:"Profile",
-subscribe:"Subscribe",
+register:"Register",
 language:"Language",
 magazine:"Magazine",
 coverStars:"Cover Stars",
@@ -138,7 +138,7 @@ partners:"Partners"
 uk:{
 menu:"Зміст",
 profile:"Профіль",
-subscribe:"Підписка",
+register:"Зареєструватися",
 language:"Мова",
 magazine:"Журнал",
 coverStars:"Зірки обкладинки",
@@ -157,7 +157,7 @@ partners:"Партнери"
 ru:{
 menu:"Содержание",
 profile:"Профиль",
-subscribe:"Подписка",
+register:"Зарегистрироваться",
 language:"Язык",
 magazine:"Журнал",
 coverStars:"Звёзды обложки",
@@ -176,7 +176,7 @@ partners:"Партнёры"
 fr:{
 menu:"Sommaire",
 profile:"Profil",
-subscribe:"Abonnement",
+register:"S’inscrire",
 language:"Langue",
 magazine:"Magazine",
 coverStars:"Stars de couverture",
@@ -195,7 +195,7 @@ partners:"Partenaires"
 de:{
 menu:"Inhalt",
 profile:"Profil",
-subscribe:"Abo",
+register:"Registrieren",
 language:"Sprache",
 magazine:"Magazin",
 coverStars:"Cover Stars",
@@ -214,7 +214,7 @@ partners:"Partner"
 es:{
 menu:"Contenido",
 profile:"Perfil",
-subscribe:"Suscripción",
+register:"Registrarse",
 language:"Idioma",
 magazine:"Revista",
 coverStars:"Estrellas de portada",
@@ -233,7 +233,7 @@ partners:"Socios"
 it:{
 menu:"Contenuti",
 profile:"Profilo",
-subscribe:"Abbonamento",
+register:"Registrati",
 language:"Lingua",
 magazine:"Rivista",
 coverStars:"Cover Star",
@@ -252,7 +252,7 @@ partners:"Partner"
 pt:{
 menu:"Conteúdo",
 profile:"Perfil",
-subscribe:"Assinatura",
+register:"Registar-se",
 language:"Idioma",
 magazine:"Revista",
 coverStars:"Estrelas da capa",
@@ -271,7 +271,7 @@ partners:"Parceiros"
 nl:{
 menu:"Inhoud",
 profile:"Profiel",
-subscribe:"Abonnement",
+register:"Registreren",
 language:"Taal",
 magazine:"Magazine",
 coverStars:"Coversterren",
@@ -290,7 +290,7 @@ partners:"Partners"
 pl:{
 menu:"Spis treści",
 profile:"Profil",
-subscribe:"Subskrypcja",
+register:"Zarejestruj się",
 language:"Język",
 magazine:"Magazyn",
 coverStars:"Gwiazdy okładki",
@@ -309,7 +309,7 @@ partners:"Partnerzy"
 cs:{
 menu:"Obsah",
 profile:"Profil",
-subscribe:"Předplatné",
+register:"Zaregistrovat se",
 language:"Jazyk",
 magazine:"Magazín",
 coverStars:"Hvězdy obálky",
@@ -328,7 +328,7 @@ partners:"Partneři"
 sk:{
 menu:"Obsah",
 profile:"Profil",
-subscribe:"Predplatné",
+register:"Zaregistrovať sa",
 language:"Jazyk",
 magazine:"Magazín",
 coverStars:"Hviezdy obálky",
@@ -347,7 +347,7 @@ partners:"Partneri"
 hu:{
 menu:"Tartalom",
 profile:"Profil",
-subscribe:"Előfizetés",
+register:"Regisztrálj",
 language:"Nyelv",
 magazine:"Magazin",
 coverStars:"Címlapsztárok",
@@ -366,7 +366,7 @@ partners:"Partnerek"
 ro:{
 menu:"Conținut",
 profile:"Profil",
-subscribe:"Abonament",
+register:"Înregistrează-te",
 language:"Limbă",
 magazine:"Revistă",
 coverStars:"Vedete de copertă",
@@ -385,7 +385,7 @@ partners:"Parteneri"
 bg:{
 menu:"Съдържание",
 profile:"Профил",
-subscribe:"Абонамент",
+register:"Регистрирай се",
 language:"Език",
 magazine:"Списание",
 coverStars:"Звезди на корицата",
@@ -404,7 +404,7 @@ partners:"Партньори"
 el:{
 menu:"Περιεχόμενα",
 profile:"Προφίλ",
-subscribe:"Συνδρομή",
+register:"Εγγραφή",
 language:"Γλώσσα",
 magazine:"Περιοδικό",
 coverStars:"Αστέρια εξωφύλλου",
@@ -423,7 +423,7 @@ partners:"Συνεργάτες"
 sv:{
 menu:"Innehåll",
 profile:"Profil",
-subscribe:"Prenumeration",
+register:"Registrera dig",
 language:"Språk",
 magazine:"Magasin",
 coverStars:"Omslagsstjärnor",
@@ -442,7 +442,7 @@ partners:"Partners"
 da:{
 menu:"Indhold",
 profile:"Profil",
-subscribe:"Abonnement",
+register:"Registrer dig",
 language:"Sprog",
 magazine:"Magasin",
 coverStars:"Forsidestjerner",
@@ -461,7 +461,7 @@ partners:"Partnere"
 no:{
 menu:"Innhold",
 profile:"Profil",
-subscribe:"Abonnement",
+register:"Registrer deg",
 language:"Språk",
 magazine:"Magasin",
 coverStars:"Forsidestjerner",
@@ -480,7 +480,7 @@ partners:"Partnere"
 fi:{
 menu:"Sisältö",
 profile:"Profiili",
-subscribe:"Tilaus",
+register:"Rekisteröidy",
 language:"Kieli",
 magazine:"Lehti",
 coverStars:"Kansitähdet",
@@ -499,7 +499,7 @@ partners:"Kumppanit"
 tr:{
 menu:"İçindekiler",
 profile:"Profil",
-subscribe:"Abonelik",
+register:"Kaydol",
 language:"Dil",
 magazine:"Dergi",
 coverStars:"Kapak yıldızları",
@@ -518,7 +518,7 @@ partners:"Ortaklar"
 ar:{
 menu:"المحتويات",
 profile:"الملف الشخصي",
-subscribe:"الاشتراك",
+register:"إنشاء حساب",
 language:"اللغة",
 magazine:"المجلة",
 coverStars:"نجوم الغلاف",
@@ -537,7 +537,7 @@ partners:"الشركاء"
 hi:{
 menu:"सामग्री",
 profile:"प्रोफ़ाइल",
-subscribe:"सदस्यता",
+register:"रजिस्टर करें",
 language:"भाषा",
 magazine:"पत्रिका",
 coverStars:"कवर स्टार",
@@ -1945,9 +1945,9 @@ ${tr.profile}
 
 <a
 class="pd-shell-tool club"
-href="club.html"
+href="account.html?mode=signup"
 >
-${tr.subscribe}
+${tr.register}
 </a>
 
 </div>
