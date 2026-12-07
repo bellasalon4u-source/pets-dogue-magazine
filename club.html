@@ -1932,11 +1932,11 @@ Profile
 </a>
 
 <a
-href="club.html"
+href="account.html?mode=signup"
 class="menu-top-action subscribe"
 id="menuSubscribe"
 >
-Subscribe
+Register
 </a>
 
 </div>
@@ -2139,11 +2139,11 @@ aria-label="Home"
 </a>
 
 <a
-href="club.html"
+href="account.html?mode=signup"
 class="subscribe-head"
 id="headerSubscribe"
 >
-Subscribe
+Register
 </a>
 
 <a
@@ -2404,128 +2404,6 @@ aria-label="Next benefit"
 >
 →
 </button>
-
-</div>
-
-</section>
-
-<section class="plans-section">
-
-<div class="plans-inner">
-
-<div class="plans-heading">
-
-<div class="kicker" id="plansKicker">
-MEMBERSHIP
-</div>
-
-<h2 id="plansTitle">
-Choose your plan
-</h2>
-
-<p id="plansIntro">
-Tap a plan to continue.
-</p>
-
-</div>
-
-<div class="plans-grid">
-
-<button
-class="plan-card trial"
-data-plan="free"
-type="button"
->
-
-<div class="plan-top">
-
-<span class="plan-badge free" id="freeBadge">
-30 DAYS FREE
-</span>
-
-</div>
-
-<div class="plan-price">
-£0
-</div>
-
-<div class="plan-period" id="freePeriod">
-first 30 days
-</div>
-
-<div class="plan-note" id="freeNote">
-£0 today · then £1/month
-</div>
-
-<div class="plan-action" id="freeAction">
-START FREE →
-</div>
-
-</button>
-
-<button
-class="plan-card"
-data-plan="monthly"
-type="button"
->
-
-<div class="plan-top"></div>
-
-<div class="plan-price">
-£1
-</div>
-
-<div class="plan-period" id="monthlyPeriod">
-per month
-</div>
-
-<div class="plan-note" id="monthlyNote">
-£1 charged today
-</div>
-
-<div class="plan-action" id="monthlyAction">
-CHOOSE MONTHLY →
-</div>
-
-</button>
-
-<button
-class="plan-card annual"
-data-plan="annual"
-type="button"
->
-
-<div class="plan-top">
-
-<span class="plan-badge best" id="annualBadge">
-BEST VALUE
-</span>
-
-</div>
-
-<div class="plan-price">
-£10
-</div>
-
-<div class="plan-period" id="annualPeriod">
-per year
-</div>
-
-<div class="plan-note" id="annualNote">
-£10 charged today
-</div>
-
-<div class="plan-action" id="annualAction">
-CHOOSE ANNUAL →
-</div>
-
-</button>
-
-</div>
-
-<p class="plans-smallprint" id="plansSmallprint">
-The 30-day free trial applies to the £1 monthly membership. Annual membership is £10 per year.
-</p>
 
 </div>
 
@@ -4115,6 +3993,32 @@ translated;
 
 }
 
+const REGISTER_LABELS = {
+en:"Register",
+uk:"Зареєструватися",
+ru:"Зарегистрироваться",
+fr:"S’inscrire",
+de:"Registrieren",
+es:"Registrarse",
+it:"Registrati",
+pt:"Registar",
+nl:"Registreren",
+pl:"Zarejestruj się",
+cs:"Zaregistrovat se",
+sk:"Zaregistrovať sa",
+hu:"Regisztrálj",
+ro:"Înregistrează-te",
+bg:"Регистрирай се",
+el:"Εγγραφή",
+sv:"Registrera",
+da:"Registrer",
+no:"Registrer",
+fi:"Rekisteröidy",
+tr:"Kaydol",
+ar:"إنشاء حساب",
+hi:"रजिस्टर करें"
+};
+
 function renderLanguage(code){
 
 code =
@@ -4143,8 +4047,8 @@ const x = t();
 
 txt("menuContents",x.contents);
 txt("menuProfile",x.profile);
-txt("menuSubscribe",x.subscribe);
-txt("headerSubscribe",x.subscribe);
+txt("menuSubscribe",REGISTER_LABELS[code]||REGISTER_LABELS.en);
+txt("headerSubscribe",REGISTER_LABELS[code]||REGISTER_LABELS.en);
 txt("languageLabel",x.language);
 
 renderShell();
