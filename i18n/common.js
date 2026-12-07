@@ -9,7 +9,7 @@ description:"PETS & DOGUE — digital lifestyle platform for pets and the people
 },
 account:{
 signIn:"SIGN IN",
-joinClub:"JOIN CLUB",
+joinClub:"Register",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -55,7 +55,7 @@ admin:"Admin"
 },
 system:{
 stop:"Stop",
-subscribe:"SUBSCRIBE",
+subscribe:"Get updates",
 invalidEmail:"Please enter a valid email address.",
 newsletterSuccess:"Welcome to the PETS & DOGUE community.",
 narrationUnsupported:"Article narration is not supported by this browser."
@@ -63,7 +63,7 @@ narrationUnsupported:"Article narration is not supported by this browser."
 menu:{
 contents:"Contents",
 signIn:"Sign In",
-joinClub:"Join Club",
+joinClub:"Register",
 home:"Home",
 homeDescription:"Return to the PETS & DOGUE homepage.",
 latestIssue:"Edition 01",
@@ -96,7 +96,7 @@ description:"PETS & DOGUE — цифрова платформа для твар�
 },
 account:{
 signIn:"УВІЙТИ",
-joinClub:"ПРИЄДНАТИСЯ ДО КЛУБУ",
+joinClub:"Зареєструватися",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -142,7 +142,7 @@ admin:"Адмін"
 },
 system:{
 stop:"Стоп",
-subscribe:"ПІДПИСАТИСЯ",
+subscribe:"Отримувати новини",
 invalidEmail:"Введіть правильну електронну адресу.",
 newsletterSuccess:"Ласкаво просимо до спільноти PETS & DOGUE.",
 narrationUnsupported:"Цей браузер не підтримує озвучування статей."
@@ -150,7 +150,7 @@ narrationUnsupported:"Цей браузер не підтримує озвучу
 menu:{
 contents:"Зміст",
 signIn:"Увійти",
-joinClub:"Приєднатися до клубу",
+joinClub:"Зареєструватися",
 home:"Головна",
 homeDescription:"Повернутися на головну сторінку PETS & DOGUE.",
 latestIssue:"Edition 01",
@@ -183,7 +183,7 @@ description:"PETS & DOGUE — цифровая платформа для пит�
 },
 account:{
 signIn:"ВОЙТИ",
-joinClub:"ВСТУПИТЬ В КЛУБ",
+joinClub:"Зарегистрироваться",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -229,7 +229,7 @@ admin:"Админ"
 },
 system:{
 stop:"Стоп",
-subscribe:"ПОДПИСАТЬСЯ",
+subscribe:"Получать новости",
 invalidEmail:"Введите правильный адрес электронной почты.",
 newsletterSuccess:"Добро пожаловать в сообщество PETS & DOGUE.",
 narrationUnsupported:"Этот браузер не поддерживает озвучивание статей."
@@ -237,7 +237,7 @@ narrationUnsupported:"Этот браузер не поддерживает оз
 menu:{
 contents:"Содержание",
 signIn:"Войти",
-joinClub:"Вступить в клуб",
+joinClub:"Зарегистрироваться",
 home:"Главная",
 homeDescription:"Вернуться на главную страницу PETS & DOGUE.",
 latestIssue:"Edition 01",
@@ -270,7 +270,7 @@ description:"PETS & DOGUE — plateforme digitale lifestyle pour les animaux et 
 },
 account:{
 signIn:"SE CONNECTER",
-joinClub:"REJOINDRE LE CLUB",
+joinClub:"S’inscrire",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -316,7 +316,7 @@ admin:"Admin"
 },
 system:{
 stop:"Arrêter",
-subscribe:"S’ABONNER",
+subscribe:"Recevoir les actualités",
 invalidEmail:"Veuillez saisir une adresse e-mail valide.",
 newsletterSuccess:"Bienvenue dans la communauté PETS & DOGUE.",
 narrationUnsupported:"La lecture audio n’est pas prise en charge par ce navigateur."
@@ -324,7 +324,7 @@ narrationUnsupported:"La lecture audio n’est pas prise en charge par ce naviga
 menu:{
 contents:"Sommaire",
 signIn:"Se connecter",
-joinClub:"Rejoindre le club",
+joinClub:"S’inscrire",
 home:"Accueil",
 homeDescription:"Retourner à la page d’accueil de PETS & DOGUE.",
 latestIssue:"Edition 01",
@@ -357,7 +357,7 @@ description:"PETS & DOGUE — digitale Lifestyle-Plattform für Haustiere und Me
 },
 account:{
 signIn:"ANMELDEN",
-joinClub:"CLUB BEITRETEN",
+joinClub:"Registrieren",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -403,7 +403,7 @@ admin:"Admin"
 },
 system:{
 stop:"Stopp",
-subscribe:"ABONNIEREN",
+subscribe:"Neuigkeiten erhalten",
 invalidEmail:"Bitte geben Sie eine gültige E-Mail-Adresse ein.",
 newsletterSuccess:"Willkommen in der PETS & DOGUE Community.",
 narrationUnsupported:"Die Artikelwiedergabe wird von diesem Browser nicht unterstützt."
@@ -411,7 +411,7 @@ narrationUnsupported:"Die Artikelwiedergabe wird von diesem Browser nicht unters
 menu:{
 contents:"Inhalt",
 signIn:"Anmelden",
-joinClub:"Club beitreten",
+joinClub:"Registrieren",
 home:"Startseite",
 homeDescription:"Zur PETS & DOGUE Startseite zurückkehren.",
 latestIssue:"Edition 01",
@@ -444,7 +444,7 @@ description:"PETS & DOGUE — plataforma digital lifestyle para mascotas y las p
 },
 account:{
 signIn:"INICIAR SESIÓN",
-joinClub:"UNIRSE AL CLUB",
+joinClub:"Registrarse",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -490,7 +490,7 @@ admin:"Admin"
 },
 system:{
 stop:"Detener",
-subscribe:"SUSCRIBIRSE",
+subscribe:"Recibir novedades",
 invalidEmail:"Introduce una dirección de correo válida.",
 newsletterSuccess:"Bienvenido a la comunidad PETS & DOGUE.",
 narrationUnsupported:"Este navegador no admite la narración de artículos."
@@ -498,7 +498,7 @@ narrationUnsupported:"Este navegador no admite la narración de artículos."
 menu:{
 contents:"Contenido",
 signIn:"Iniciar sesión",
-joinClub:"Unirse al club",
+joinClub:"Registrarse",
 home:"Inicio",
 homeDescription:"Volver a la página principal de PETS & DOGUE.",
 latestIssue:"Edition 01",
@@ -531,7 +531,7 @@ description:"PETS & DOGUE — piattaforma digitale lifestyle per animali e perso
 },
 account:{
 signIn:"ACCEDI",
-joinClub:"UNISCITI AL CLUB",
+joinClub:"Registrati",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -577,7 +577,7 @@ admin:"Admin"
 },
 system:{
 stop:"Stop",
-subscribe:"ISCRIVITI",
+subscribe:"Ricevi aggiornamenti",
 invalidEmail:"Inserisci un indirizzo e-mail valido.",
 newsletterSuccess:"Benvenuto nella community PETS & DOGUE.",
 narrationUnsupported:"La lettura degli articoli non è supportata da questo browser."
@@ -585,7 +585,7 @@ narrationUnsupported:"La lettura degli articoli non è supportata da questo brow
 menu:{
 contents:"Contenuti",
 signIn:"Accedi",
-joinClub:"Unisciti al club",
+joinClub:"Registrati",
 home:"Home",
 homeDescription:"Torna alla pagina principale di PETS & DOGUE.",
 latestIssue:"Edition 01",
@@ -618,7 +618,7 @@ description:"PETS & DOGUE — plataforma digital lifestyle para animais e pessoa
 },
 account:{
 signIn:"ENTRAR",
-joinClub:"ADERIR AO CLUBE",
+joinClub:"Registar-se",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -664,7 +664,7 @@ admin:"Admin"
 },
 system:{
 stop:"Parar",
-subscribe:"SUBSCREVER",
+subscribe:"Receber novidades",
 invalidEmail:"Introduza um endereço de e-mail válido.",
 newsletterSuccess:"Bem-vindo à comunidade PETS & DOGUE.",
 narrationUnsupported:"A narração de artigos não é suportada por este navegador."
@@ -672,7 +672,7 @@ narrationUnsupported:"A narração de artigos não é suportada por este navegad
 menu:{
 contents:"Conteúdos",
 signIn:"Entrar",
-joinClub:"Aderir ao clube",
+joinClub:"Registar-se",
 home:"Início",
 homeDescription:"Voltar à página inicial da PETS & DOGUE.",
 latestIssue:"Edition 01",
@@ -705,7 +705,7 @@ description:"PETS & DOGUE — digitaal lifestyleplatform voor huisdieren en de m
 },
 account:{
 signIn:"INLOGGEN",
-joinClub:"WORD LID",
+joinClub:"Registreren",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -751,7 +751,7 @@ admin:"Admin"
 },
 system:{
 stop:"Stop",
-subscribe:"ABONNEREN",
+subscribe:"Updates ontvangen",
 invalidEmail:"Voer een geldig e-mailadres in.",
 newsletterSuccess:"Welkom bij de PETS & DOGUE community.",
 narrationUnsupported:"Artikelvoorlezing wordt niet ondersteund door deze browser."
@@ -759,7 +759,7 @@ narrationUnsupported:"Artikelvoorlezing wordt niet ondersteund door deze browser
 menu:{
 contents:"Inhoud",
 signIn:"Inloggen",
-joinClub:"Word lid",
+joinClub:"Registreren",
 home:"Home",
 homeDescription:"Ga terug naar de PETS & DOGUE-homepage.",
 latestIssue:"Edition 01",
@@ -792,7 +792,7 @@ description:"PETS & DOGUE — cyfrowa platforma lifestyle dla zwierząt i ludzi,
 },
 account:{
 signIn:"ZALOGUJ SIĘ",
-joinClub:"DOŁĄCZ DO KLUBU",
+joinClub:"Zarejestruj się",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -838,7 +838,7 @@ admin:"Admin"
 },
 system:{
 stop:"Stop",
-subscribe:"SUBSKRYBUJ",
+subscribe:"Otrzymuj aktualności",
 invalidEmail:"Wprowadź prawidłowy adres e-mail.",
 newsletterSuccess:"Witamy w społeczności PETS & DOGUE.",
 narrationUnsupported:"Ta przeglądarka nie obsługuje czytania artykułów."
@@ -846,7 +846,7 @@ narrationUnsupported:"Ta przeglądarka nie obsługuje czytania artykułów."
 menu:{
 contents:"Spis treści",
 signIn:"Zaloguj się",
-joinClub:"Dołącz do klubu",
+joinClub:"Zarejestruj się",
 home:"Strona główna",
 homeDescription:"Wróć na stronę główną PETS & DOGUE.",
 latestIssue:"Edition 01",
@@ -879,7 +879,7 @@ description:"PETS & DOGUE — digitální lifestyle platforma pro zvířata a li
 },
 account:{
 signIn:"PŘIHLÁSIT SE",
-joinClub:"VSTOUPIT DO KLUBU",
+joinClub:"Zaregistrovat se",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -925,7 +925,7 @@ admin:"Admin"
 },
 system:{
 stop:"Stop",
-subscribe:"ODEBÍRAT",
+subscribe:"Odebírat novinky",
 invalidEmail:"Zadejte platnou e-mailovou adresu.",
 newsletterSuccess:"Vítejte v komunitě PETS & DOGUE.",
 narrationUnsupported:"Tento prohlížeč nepodporuje předčítání článků."
@@ -933,7 +933,7 @@ narrationUnsupported:"Tento prohlížeč nepodporuje předčítání článků."
 menu:{
 contents:"Obsah",
 signIn:"Přihlásit se",
-joinClub:"Vstoupit do klubu",
+joinClub:"Zaregistrovat se",
 home:"Domů",
 homeDescription:"Zpět na domovskou stránku PETS & DOGUE.",
 latestIssue:"Edition 01",
@@ -966,7 +966,7 @@ description:"PETS & DOGUE — digitálna lifestyle platforma pre zvieratá a ľu
 },
 account:{
 signIn:"PRIHLÁSIŤ SA",
-joinClub:"VSTÚPIŤ DO KLUBU",
+joinClub:"Zaregistrovať sa",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -1012,7 +1012,7 @@ admin:"Admin"
 },
 system:{
 stop:"Stop",
-subscribe:"ODOBERAŤ",
+subscribe:"Odoberajte novinky",
 invalidEmail:"Zadajte platnú e-mailovú adresu.",
 newsletterSuccess:"Vitajte v komunite PETS & DOGUE.",
 narrationUnsupported:"Tento prehliadač nepodporuje čítanie článkov."
@@ -1020,7 +1020,7 @@ narrationUnsupported:"Tento prehliadač nepodporuje čítanie článkov."
 menu:{
 contents:"Obsah",
 signIn:"Prihlásiť sa",
-joinClub:"Vstúpiť do klubu",
+joinClub:"Zaregistrovať sa",
 home:"Domov",
 homeDescription:"Späť na domovskú stránku PETS & DOGUE.",
 latestIssue:"Edition 01",
@@ -1053,7 +1053,7 @@ description:"PETS & DOGUE — digitális lifestyle platform kisállatoknak és a
 },
 account:{
 signIn:"BELÉPÉS",
-joinClub:"CSATLAKOZÁS A KLUBHOZ",
+joinClub:"Regisztrálj",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -1099,7 +1099,7 @@ admin:"Admin"
 },
 system:{
 stop:"Leállítás",
-subscribe:"FELIRATKOZÁS",
+subscribe:"Kérj híreket",
 invalidEmail:"Adjon meg egy érvényes e-mail-címet.",
 newsletterSuccess:"Üdvözöljük a PETS & DOGUE közösségében.",
 narrationUnsupported:"Ez a böngésző nem támogatja a cikkek felolvasását."
@@ -1107,7 +1107,7 @@ narrationUnsupported:"Ez a böngésző nem támogatja a cikkek felolvasását."
 menu:{
 contents:"Tartalom",
 signIn:"Belépés",
-joinClub:"Csatlakozás a klubhoz",
+joinClub:"Regisztrálj",
 home:"Kezdőlap",
 homeDescription:"Vissza a PETS & DOGUE kezdőlapjára.",
 latestIssue:"Edition 01",
@@ -1140,7 +1140,7 @@ description:"PETS & DOGUE — platformă digitală lifestyle pentru animale și 
 },
 account:{
 signIn:"AUTENTIFICARE",
-joinClub:"ALĂTURĂ-TE CLUBULUI",
+joinClub:"Înregistrează-te",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -1186,7 +1186,7 @@ admin:"Admin"
 },
 system:{
 stop:"Oprire",
-subscribe:"ABONEAZĂ-TE",
+subscribe:"Primește noutăți",
 invalidEmail:"Introdu o adresă de e-mail validă.",
 newsletterSuccess:"Bine ai venit în comunitatea PETS & DOGUE.",
 narrationUnsupported:"Acest browser nu acceptă redarea audio a articolelor."
@@ -1194,7 +1194,7 @@ narrationUnsupported:"Acest browser nu acceptă redarea audio a articolelor."
 menu:{
 contents:"Cuprins",
 signIn:"Autentificare",
-joinClub:"Alătură-te clubului",
+joinClub:"Înregistrează-te",
 home:"Acasă",
 homeDescription:"Revino la pagina principală PETS & DOGUE.",
 latestIssue:"Edition 01",
@@ -1227,7 +1227,7 @@ description:"PETS & DOGUE — дигитална lifestyle платформа з
 },
 account:{
 signIn:"ВХОД",
-joinClub:"ПРИСЪЕДИНИ СЕ КЪМ КЛУБА",
+joinClub:"Регистрирай се",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -1273,7 +1273,7 @@ admin:"Админ"
 },
 system:{
 stop:"Стоп",
-subscribe:"АБОНИРАЙ СЕ",
+subscribe:"Получавай новини",
 invalidEmail:"Въведете валиден имейл адрес.",
 newsletterSuccess:"Добре дошли в общността PETS & DOGUE.",
 narrationUnsupported:"Този браузър не поддържа озвучаване на статии."
@@ -1281,7 +1281,7 @@ narrationUnsupported:"Този браузър не поддържа озвуча
 menu:{
 contents:"Съдържание",
 signIn:"Вход",
-joinClub:"Присъедини се към клуба",
+joinClub:"Регистрирай се",
 home:"Начало",
 homeDescription:"Върнете се към началната страница на PETS & DOGUE.",
 latestIssue:"Edition 01",
@@ -1314,7 +1314,7 @@ description:"PETS & DOGUE — ψηφιακή lifestyle πλατφόρμα για
 },
 account:{
 signIn:"ΣΥΝΔΕΣΗ",
-joinClub:"ΓΙΝΕ ΜΕΛΟΣ",
+joinClub:"Εγγραφή",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -1360,7 +1360,7 @@ admin:"Admin"
 },
 system:{
 stop:"Διακοπή",
-subscribe:"ΕΓΓΡΑΦΗ",
+subscribe:"Λήψη ενημερώσεων",
 invalidEmail:"Εισαγάγετε έγκυρη διεύθυνση email.",
 newsletterSuccess:"Καλώς ήρθατε στην κοινότητα PETS & DOGUE.",
 narrationUnsupported:"Αυτό το πρόγραμμα περιήγησης δεν υποστηρίζει αφήγηση άρθρων."
@@ -1368,7 +1368,7 @@ narrationUnsupported:"Αυτό το πρόγραμμα περιήγησης δε
 menu:{
 contents:"Περιεχόμενα",
 signIn:"Σύνδεση",
-joinClub:"Γίνε μέλος",
+joinClub:"Εγγραφή",
 home:"Αρχική",
 homeDescription:"Επιστροφή στην αρχική σελίδα του PETS & DOGUE.",
 latestIssue:"Edition 01",
@@ -1401,7 +1401,7 @@ description:"PETS & DOGUE — digital lifestyleplattform för husdjur och männi
 },
 account:{
 signIn:"LOGGA IN",
-joinClub:"GÅ MED I KLUBBEN",
+joinClub:"Registrera dig",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -1447,7 +1447,7 @@ admin:"Admin"
 },
 system:{
 stop:"Stoppa",
-subscribe:"PRENUMERERA",
+subscribe:"Få uppdateringar",
 invalidEmail:"Ange en giltig e-postadress.",
 newsletterSuccess:"Välkommen till PETS & DOGUE-communityn.",
 narrationUnsupported:"Artikeluppläsning stöds inte av den här webbläsaren."
@@ -1455,7 +1455,7 @@ narrationUnsupported:"Artikeluppläsning stöds inte av den här webbläsaren."
 menu:{
 contents:"Innehåll",
 signIn:"Logga in",
-joinClub:"Gå med i klubben",
+joinClub:"Registrera dig",
 home:"Hem",
 homeDescription:"Gå tillbaka till PETS & DOGUE-startsidan.",
 latestIssue:"Edition 01",
@@ -1488,7 +1488,7 @@ description:"PETS & DOGUE — digital lifestyleplatform for kæledyr og menneske
 },
 account:{
 signIn:"LOG IND",
-joinClub:"BLIV MEDLEM",
+joinClub:"Registrer dig",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -1534,7 +1534,7 @@ admin:"Admin"
 },
 system:{
 stop:"Stop",
-subscribe:"TILMELD",
+subscribe:"Få opdateringer",
 invalidEmail:"Indtast en gyldig e-mailadresse.",
 newsletterSuccess:"Velkommen til PETS & DOGUE-fællesskabet.",
 narrationUnsupported:"Artikeloplæsning understøttes ikke af denne browser."
@@ -1542,7 +1542,7 @@ narrationUnsupported:"Artikeloplæsning understøttes ikke af denne browser."
 menu:{
 contents:"Indhold",
 signIn:"Log ind",
-joinClub:"Bliv medlem",
+joinClub:"Registrer dig",
 home:"Forside",
 homeDescription:"Gå tilbage til PETS & DOGUE-forsiden.",
 latestIssue:"Edition 01",
@@ -1575,7 +1575,7 @@ description:"PETS & DOGUE — digital livsstilsplattform for kjæledyr og mennes
 },
 account:{
 signIn:"LOGG INN",
-joinClub:"BLI MED I KLUBBEN",
+joinClub:"Registrer deg",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -1621,7 +1621,7 @@ admin:"Admin"
 },
 system:{
 stop:"Stopp",
-subscribe:"ABONNER",
+subscribe:"Få oppdateringer",
 invalidEmail:"Skriv inn en gyldig e-postadresse.",
 newsletterSuccess:"Velkommen til PETS & DOGUE-fellesskapet.",
 narrationUnsupported:"Denne nettleseren støtter ikke opplesning av artikler."
@@ -1629,7 +1629,7 @@ narrationUnsupported:"Denne nettleseren støtter ikke opplesning av artikler."
 menu:{
 contents:"Innhold",
 signIn:"Logg inn",
-joinClub:"Bli med i klubben",
+joinClub:"Registrer deg",
 home:"Hjem",
 homeDescription:"Gå tilbake til PETS & DOGUE-forsiden.",
 latestIssue:"Edition 01",
@@ -1662,7 +1662,7 @@ description:"PETS & DOGUE — digitaalinen lifestyle-alusta lemmikeille ja niit�
 },
 account:{
 signIn:"KIRJAUDU",
-joinClub:"LIITY KLUBIIN",
+joinClub:"Rekisteröidy",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -1708,7 +1708,7 @@ admin:"Admin"
 },
 system:{
 stop:"Pysäytä",
-subscribe:"TILAA",
+subscribe:"Tilaa päivityksiä",
 invalidEmail:"Anna kelvollinen sähköpostiosoite.",
 newsletterSuccess:"Tervetuloa PETS & DOGUE -yhteisöön.",
 narrationUnsupported:"Tämä selain ei tue artikkelien ääneenlukua."
@@ -1716,7 +1716,7 @@ narrationUnsupported:"Tämä selain ei tue artikkelien ääneenlukua."
 menu:{
 contents:"Sisältö",
 signIn:"Kirjaudu",
-joinClub:"Liity klubiin",
+joinClub:"Rekisteröidy",
 home:"Etusivu",
 homeDescription:"Palaa PETS & DOGUE -etusivulle.",
 latestIssue:"Edition 01",
@@ -1749,7 +1749,7 @@ description:"PETS & DOGUE — evcil hayvanlar ve onları seven insanlar için di
 },
 account:{
 signIn:"GİRİŞ YAP",
-joinClub:"KULÜBE KATIL",
+joinClub:"Kaydol",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -1795,7 +1795,7 @@ admin:"Admin"
 },
 system:{
 stop:"Durdur",
-subscribe:"ABONE OL",
+subscribe:"Güncellemeleri al",
 invalidEmail:"Geçerli bir e-posta adresi girin.",
 newsletterSuccess:"PETS & DOGUE topluluğuna hoş geldiniz.",
 narrationUnsupported:"Bu tarayıcı makale seslendirmesini desteklemiyor."
@@ -1803,7 +1803,7 @@ narrationUnsupported:"Bu tarayıcı makale seslendirmesini desteklemiyor."
 menu:{
 contents:"İçindekiler",
 signIn:"Giriş yap",
-joinClub:"Kulübe katıl",
+joinClub:"Kaydol",
 home:"Ana sayfa",
 homeDescription:"PETS & DOGUE ana sayfasına dönün.",
 latestIssue:"Edition 01",
@@ -1836,7 +1836,7 @@ description:"PETS & DOGUE — منصة رقمية لأسلوب حياة الحي
 },
 account:{
 signIn:"تسجيل الدخول",
-joinClub:"انضم إلى النادي",
+joinClub:"إنشاء حساب",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -1882,7 +1882,7 @@ admin:"الإدارة"
 },
 system:{
 stop:"إيقاف",
-subscribe:"اشترك",
+subscribe:"تلقي التحديثات",
 invalidEmail:"يرجى إدخال بريد إلكتروني صالح.",
 newsletterSuccess:"مرحبًا بك في مجتمع PETS & DOGUE.",
 narrationUnsupported:"هذا المتصفح لا يدعم قراءة المقالات صوتيًا."
@@ -1890,7 +1890,7 @@ narrationUnsupported:"هذا المتصفح لا يدعم قراءة المقا�
 menu:{
 contents:"المحتويات",
 signIn:"تسجيل الدخول",
-joinClub:"انضم إلى النادي",
+joinClub:"إنشاء حساب",
 home:"الرئيسية",
 homeDescription:"العودة إلى الصفحة الرئيسية لـ PETS & DOGUE.",
 latestIssue:"Edition 01",
@@ -1923,7 +1923,7 @@ description:"PETS & DOGUE — पालतू जानवरों और उ�
 },
 account:{
 signIn:"साइन इन",
-joinClub:"क्लब से जुड़ें",
+joinClub:"रजिस्टर करें",
 edition:"DIGITAL LIFESTYLE PLATFORM"
 },
 navigation:{
@@ -1969,7 +1969,7 @@ admin:"एडमिन"
 },
 system:{
 stop:"रोकें",
-subscribe:"सदस्यता लें",
+subscribe:"अपडेट पाएँ",
 invalidEmail:"कृपया सही ईमेल पता दर्ज करें।",
 newsletterSuccess:"PETS & DOGUE समुदाय में आपका स्वागत है।",
 narrationUnsupported:"यह ब्राउज़र लेखों का वाचन समर्थित नहीं करता।"
@@ -1977,7 +1977,7 @@ narrationUnsupported:"यह ब्राउज़र लेखों का व
 menu:{
 contents:"विषय सूची",
 signIn:"साइन इन",
-joinClub:"क्लब से जुड़ें",
+joinClub:"रजिस्टर करें",
 home:"होम",
 homeDescription:"PETS & DOGUE होमपेज पर वापस जाएँ।",
 latestIssue:"Edition 01",
