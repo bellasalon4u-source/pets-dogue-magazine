@@ -130,7 +130,9 @@ export default async function handler(req, res) {
   }
 
   const stripeSecretKey = String(
-    process.env.STRIPE_SECRET_KEY || ""
+    String(process.env.VERCEL_ENV || "").toLowerCase() === "production"
+      ? process.env.STRIPE_SECRET_KEY || ""
+      : process.env.STRIPE_MARKETPLACE_TEST_SECRET_KEY || ""
   ).trim();
 
   const supabaseUrl = String(
