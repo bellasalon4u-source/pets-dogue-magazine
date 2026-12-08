@@ -125,7 +125,7 @@
 
     en:[
       "Open menu","Close menu","Contents","Profile","Advertise with us",
-      "Language","Sign In","Join Club","Home",
+      "Language","Sign In","Create account","Home",
       "Add Pet-Friendly to Home Screen","Keep Pet-Friendly close",
       "Add Pet-Friendly Places to your home screen so it is always one tap away.",
       "Add now","Later",
@@ -136,7 +136,7 @@
 
     uk:[
       "Відкрити меню","Закрити меню","Зміст","Профіль","Реклама у нас",
-      "Мова","Увійти","Вступити до клубу","Головна",
+      "Мова","Увійти","Створити обліковий запис","Головна",
       "Додати Pet-Friendly на головний екран","Тримайте Pet-Friendly під рукою",
       "Додайте Pet-Friendly Places на головний екран, щоб відкривати його одним дотиком.",
       "Додати","Пізніше",
@@ -147,7 +147,7 @@
 
     ru:[
       "Открыть меню","Закрыть меню","Содержание","Профиль","Реклама у нас",
-      "Язык","Войти","Вступить в клуб","Главная",
+      "Язык","Войти","Создать аккаунт","Главная",
       "Добавить Pet-Friendly на главный экран","Держите Pet-Friendly под рукой",
       "Добавьте Pet-Friendly Places на главный экран, чтобы открывать раздел в один тап.",
       "Добавить","Позже",
@@ -158,7 +158,7 @@
 
     fr:[
       "Ouvrir le menu","Fermer le menu","Sommaire","Profil","Faire de la publicité",
-      "Langue","Se connecter","Rejoindre le Club","Accueil",
+      "Langue","Se connecter","Créer un compte","Accueil",
       "Ajouter Pet-Friendly à l’écran d’accueil","Gardez Pet-Friendly à portée de main",
       "Ajoutez Pet-Friendly Places à votre écran d’accueil pour y accéder en un geste.",
       "Ajouter","Plus tard",
@@ -169,7 +169,7 @@
 
     de:[
       "Menü öffnen","Menü schließen","Inhalt","Profil","Bei uns werben",
-      "Sprache","Anmelden","Club beitreten","Startseite",
+      "Sprache","Anmelden","Konto erstellen","Startseite",
       "Pet-Friendly zum Startbildschirm hinzufügen","Pet-Friendly immer griffbereit",
       "Fügen Sie Pet-Friendly Places zum Startbildschirm hinzu, um es mit einem Tipp zu öffnen.",
       "Hinzufügen","Später",
@@ -180,7 +180,7 @@
 
     es:[
       "Abrir menú","Cerrar menú","Contenido","Perfil","Anúnciate con nosotros",
-      "Idioma","Iniciar sesión","Unirse al Club","Inicio",
+      "Idioma","Iniciar sesión","Crear cuenta","Inicio",
       "Añadir Pet-Friendly a la pantalla de inicio","Ten Pet-Friendly siempre a mano",
       "Añade Pet-Friendly Places a tu pantalla de inicio para abrirlo con un toque.",
       "Añadir","Más tarde",
@@ -191,7 +191,7 @@
 
     it:[
       "Apri menu","Chiudi menu","Contenuti","Profilo","Pubblicizza con noi",
-      "Lingua","Accedi","Unisciti al Club","Home",
+      "Lingua","Accedi","Crea un account","Home",
       "Aggiungi Pet-Friendly alla schermata Home","Tieni Pet-Friendly a portata di mano",
       "Aggiungi Pet-Friendly Places alla schermata Home per aprirlo con un tocco.",
       "Aggiungi","Più tardi",
@@ -202,7 +202,7 @@
 
     pt:[
       "Abrir menu","Fechar menu","Conteúdo","Perfil","Anuncie connosco",
-      "Idioma","Entrar","Entrar no Clube","Início",
+      "Idioma","Entrar","Criar conta","Início",
       "Adicionar Pet-Friendly ao ecrã principal","Tenha Pet-Friendly sempre à mão",
       "Adicione Pet-Friendly Places ao ecrã principal para abrir com um toque.",
       "Adicionar","Mais tarde",
@@ -213,7 +213,7 @@
 
     nl:[
       "Menu openen","Menu sluiten","Inhoud","Profiel","Adverteer bij ons",
-      "Taal","Inloggen","Word lid","Home",
+      "Taal","Inloggen","Account aanmaken","Home",
       "Pet-Friendly aan beginscherm toevoegen","Houd Pet-Friendly dichtbij",
       "Voeg Pet-Friendly Places toe aan je beginscherm zodat het altijd één tik verwijderd is.",
       "Toevoegen","Later",
@@ -224,7 +224,7 @@
 
     pl:[
       "Otwórz menu","Zamknij menu","Spis treści","Profil","Reklamuj się z nami",
-      "Język","Zaloguj się","Dołącz do klubu","Strona główna",
+      "Język","Zaloguj się","Utwórz konto","Strona główna",
       "Dodaj Pet-Friendly do ekranu głównego","Miej Pet-Friendly pod ręką",
       "Dodaj Pet-Friendly Places do ekranu głównego, aby otwierać je jednym dotknięciem.",
       "Dodaj","Później",
@@ -235,7 +235,7 @@
 
     cs:[
       "Otevřít menu","Zavřít menu","Obsah","Profil","Inzerujte u nás",
-      "Jazyk","Přihlásit se","Vstoupit do klubu","Domů",
+      "Jazyk","Přihlásit se","Vytvořit účet","Domů",
       "Přidat Pet-Friendly na plochu","Mějte Pet-Friendly po ruce",
       "Přidejte Pet-Friendly Places na plochu a otevřete je jedním klepnutím.",
       "Přidat","Později",
@@ -246,7 +246,7 @@
 
     sk:[
       "Otvoriť menu","Zavrieť menu","Obsah","Profil","Inzerujte u nás",
-      "Jazyk","Prihlásiť sa","Vstúpiť do klubu","Domov",
+      "Jazyk","Prihlásiť sa","Vytvoriť účet","Domov",
       "Pridať Pet-Friendly na plochu","Majte Pet-Friendly poruke",
       "Pridajte Pet-Friendly Places na plochu a otvorte ich jedným ťuknutím.",
       "Pridať","Neskôr",
@@ -257,7 +257,7 @@
 
     hu:[
       "Menü megnyitása","Menü bezárása","Tartalom","Profil","Hirdessen nálunk",
-      "Nyelv","Bejelentkezés","Csatlakozás a klubhoz","Kezdőlap",
+      "Nyelv","Bejelentkezés","Fiók létrehozása","Kezdőlap",
       "Pet-Friendly hozzáadása a kezdőképernyőhöz","Legyen kéznél a Pet-Friendly",
       "Adja hozzá a Pet-Friendly Places oldalt a kezdőképernyőhöz.",
       "Hozzáadás","Később",
@@ -268,7 +268,7 @@
 
     ro:[
       "Deschide meniul","Închide meniul","Cuprins","Profil","Publicitate cu noi",
-      "Limbă","Autentificare","Intră în Club","Acasă",
+      "Limbă","Autentificare","Creează un cont","Acasă",
       "Adaugă Pet-Friendly pe ecranul principal","Ține Pet-Friendly la îndemână",
       "Adaugă Pet-Friendly Places pe ecranul principal pentru acces dintr-o atingere.",
       "Adaugă","Mai târziu",
@@ -279,7 +279,7 @@
 
     bg:[
       "Отвори меню","Затвори меню","Съдържание","Профил","Рекламирайте при нас",
-      "Език","Вход","Влезте в клуба","Начало",
+      "Език","Вход","Създаване на профил","Начало",
       "Добавете Pet-Friendly на началния екран","Дръжте Pet-Friendly под ръка",
       "Добавете Pet-Friendly Places на началния екран за достъп с едно докосване.",
       "Добави","По-късно",
@@ -290,7 +290,7 @@
 
     el:[
       "Άνοιγμα μενού","Κλείσιμο μενού","Περιεχόμενα","Προφίλ","Διαφημιστείτε μαζί μας",
-      "Γλώσσα","Σύνδεση","Εγγραφή στο Club","Αρχική",
+      "Γλώσσα","Σύνδεση","Δημιουργία λογαριασμού","Αρχική",
       "Προσθήκη Pet-Friendly στην αρχική οθόνη","Έχετε το Pet-Friendly πάντα κοντά",
       "Προσθέστε το Pet-Friendly Places στην αρχική οθόνη.",
       "Προσθήκη","Αργότερα",
@@ -301,7 +301,7 @@
 
     sv:[
       "Öppna meny","Stäng meny","Innehåll","Profil","Annonsera hos oss",
-      "Språk","Logga in","Gå med i Club","Hem",
+      "Språk","Logga in","Skapa konto","Hem",
       "Lägg till Pet-Friendly på hemskärmen","Ha Pet-Friendly nära till hands",
       "Lägg till Pet-Friendly Places på hemskärmen så att det alltid är ett tryck bort.",
       "Lägg till","Senare",
@@ -312,7 +312,7 @@
 
     da:[
       "Åbn menu","Luk menu","Indhold","Profil","Annoncér hos os",
-      "Sprog","Log ind","Bliv medlem","Hjem",
+      "Sprog","Log ind","Opret konto","Hjem",
       "Føj Pet-Friendly til hjemmeskærmen","Hav Pet-Friendly lige ved hånden",
       "Føj Pet-Friendly Places til hjemmeskærmen, så det altid er ét tryk væk.",
       "Tilføj","Senere",
@@ -323,7 +323,7 @@
 
     no:[
       "Åpne meny","Lukk meny","Innhold","Profil","Annonser hos oss",
-      "Språk","Logg inn","Bli med i Club","Hjem",
+      "Språk","Logg inn","Opprett konto","Hjem",
       "Legg Pet-Friendly til på hjemskjermen","Ha Pet-Friendly lett tilgjengelig",
       "Legg Pet-Friendly Places til på hjemskjermen.",
       "Legg til","Senere",
@@ -334,7 +334,7 @@
 
     fi:[
       "Avaa valikko","Sulje valikko","Sisältö","Profiili","Mainosta kanssamme",
-      "Kieli","Kirjaudu","Liity Clubiin","Koti",
+      "Kieli","Kirjaudu","Luo tili","Koti",
       "Lisää Pet-Friendly aloitusnäyttöön","Pidä Pet-Friendly helposti saatavilla",
       "Lisää Pet-Friendly Places aloitusnäyttöön.",
       "Lisää","Myöhemmin",
@@ -345,7 +345,7 @@
 
     tr:[
       "Menüyü aç","Menüyü kapat","İçindekiler","Profil","Bizimle reklam verin",
-      "Dil","Giriş yap","Club'a katıl","Ana sayfa",
+      "Dil","Giriş yap","Hesap oluştur","Ana sayfa",
       "Pet-Friendly’yi ana ekrana ekle","Pet-Friendly her zaman elinizin altında",
       "Pet-Friendly Places’ı ana ekranınıza ekleyin.",
       "Ekle","Daha sonra",
@@ -356,7 +356,7 @@
 
     ar:[
       "فتح القائمة","إغلاق القائمة","المحتويات","الملف الشخصي","أعلن معنا",
-      "اللغة","تسجيل الدخول","انضم إلى النادي","الرئيسية",
+      "اللغة","تسجيل الدخول","إنشاء حساب","الرئيسية",
       "أضف Pet-Friendly إلى الشاشة الرئيسية","اجعل Pet-Friendly قريبًا دائمًا",
       "أضف Pet-Friendly Places إلى الشاشة الرئيسية للوصول إليه بلمسة واحدة.",
       "إضافة","لاحقًا",
@@ -367,7 +367,7 @@
 
     hi:[
       "मेनू खोलें","मेनू बंद करें","विषय सूची","प्रोफ़ाइल","हमारे साथ विज्ञापन करें",
-      "भाषा","साइन इन","क्लब में शामिल हों","होम",
+      "भाषा","साइन इन","खाता बनाएँ","होम",
       "Pet-Friendly को होम स्क्रीन पर जोड़ें","Pet-Friendly को पास रखें",
       "Pet-Friendly Places को होम स्क्रीन पर जोड़ें ताकि यह हमेशा एक टैप की दूरी पर रहे।",
       "जोड़ें","बाद में",
@@ -525,7 +525,7 @@
       advertise:a[4],
       language:a[5],
       signIn:a[6],
-      joinClub:a[7],
+      createAccount:a[7],
       home:a[8],
       installCta:a[9],
       installTitle:a[10],
@@ -1837,9 +1837,9 @@ ${esc(text.signIn)}
 
 <a
 class="pd-luxury-profile-link club"
-href="club.html"
+href="account.html?mode=signup"
 >
-${esc(text.joinClub)}
+${esc(text.createAccount)}
 </a>
 
 `;
@@ -2307,9 +2307,9 @@ ${esc(text.signIn)}
 
 <a
 class="club"
-href="club.html"
+href="account.html?mode=signup"
 >
-${esc(text.joinClub)}
+${esc(text.createAccount)}
 </a>
 
 </div>
@@ -4487,3 +4487,4 @@ type="button"
   }
   themeColor.content = "#111111";
 })();
+
