@@ -2,6 +2,7 @@
 
 const {
   createHash,
+  createHmac,
   timingSafeEqual,
   randomUUID
 } = require('node:crypto');
@@ -14,6 +15,53 @@ const reasons = ['no_animal', 'unsafe', 'rights', 'other'];
 const pathOK = value =>
   typeof value === 'string' &&
   /^[0-9a-f-]{36}\.(jpg|mp4)$/.test(value);
+
+function isAdminSession(req, signingKey, adminEmail) {
+  if (!signingKey || !adminEmail) return false;
+
+  let token = '';
+  for (const part of String(req.headers.cookie || '').split(';')) {
+    const separator = part.indexOf('=');
+    if (
+      separator < 0 ||
+      part.slice(0, separator).trim() !== 'pd_editor_session'
+    ) continue;
+
+    try {
+      token = decodeURIComponent(part.slice(separator + 1).trim());
+    } catch {
+      return false;
+    }
+    break;
+  }
+
+  const separator = token.lastIndexOf('.');
+  if (!token || separator < 1) return false;
+
+  const payload = token.slice(0, separator);
+  const supplied = Buffer.from(token.slice(separator + 1));
+  const expected = Buffer.from(
+    createHmac('sha256', signingKey).update(payload).digest('base64url')
+  );
+
+  if (
+    supplied.length !== expected.length ||
+    !timingSafeEqual(supplied, expected)
+  ) return false;
+
+  try {
+    const session = JSON.parse(
+      Buffer.from(payload, 'base64url').toString('utf8')
+    );
+
+    return (
+      session.email === adminEmail.toLowerCase() &&
+      Number(session.expiresAt) > Date.now()
+    );
+  } catch {
+    return false;
+  }
+}
 
 module.exports = async function (req, res) {
   res.setHeader('Cache-Control', 'no-store');
@@ -145,16 +193,21 @@ module.exports = async function (req, res) {
     }
 
     const supplied = req.headers['x-pets-dogue-admin-key'];
+    const adminEmail = String(
+      process.env.PETS_DOGUE_ADMIN_EMAIL || ''
+    ).trim().toLowerCase();
 
-    if (
-      !admin ||
-      typeof supplied !== 'string' ||
-      supplied.length > 1000 ||
-      !timingSafeEqual(
+    const keyAuthorized = Boolean(
+      admin &&
+      typeof supplied === 'string' &&
+      supplied.length <= 1000 &&
+      timingSafeEqual(
         Buffer.from(hash(supplied)),
         Buffer.from(hash(admin))
       )
-    ) {
+    );
+
+    if (!keyAuthorized && !isAdminSession(req, admin, adminEmail)) {
       return reply(401, { error: 'unauthorized' });
     }
 
@@ -401,3 +454,4 @@ module.exports = async function (req, res) {
     }
   }
 };
+
