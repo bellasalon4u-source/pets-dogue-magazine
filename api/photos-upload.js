@@ -73,7 +73,25 @@ module.exports=async function(req,res){
  if(typeof token!=='string'||! /^[a-f0-9]{64}$/.test(token))return reply(400,{error:'invalid_receipt'});
  const receiptHash=hash(token),headers={apikey:key,'Content-Type':'application/json'};
  if(key.startsWith('eyJ'))headers.Authorization=`Bearer ${key}`;
- const db=async(path,options={})=>{const r=await fetch(`${base}/rest/v1/${path}`,{...options,headers:{...headers,...options.headers},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('database');const s=await r.text();return s?JSON.parse(s):null;};
+ const db=async(path,options={})=>{
+  const endpoint=path.split('?')[0];
+  const response=await fetch(`${base}/rest/v1/${path}`,{
+   ...options,
+   headers:{...headers,...options.headers},
+   signal:AbortSignal.timeout(15000)
+  });
+  if(!response.ok){
+   let code='unknown';
+   try{
+    const body=await response.json();
+    if(typeof body.code==='string'&&/^[A-Z0-9]{4,12}$/.test(body.code))code=body.code;
+   }catch{}
+   console.error('photos-upload: database_failure',endpoint,response.status,code);
+   throw Error('database');
+  }
+  const text=await response.text();
+  return text?JSON.parse(text):null;
+ };
  const stored=[];let committed=false,insertAttempted=false;
  try{
   const retry=await db(`pd_public_photos?receipt_hash=eq.${receiptHash}&select=status,image_url&limit=2`);
@@ -112,3 +130,4 @@ module.exports=async function(req,res){
  }catch(error){console.error('photos-upload:',['database','storage'].includes(error.message)?error.message:'unavailable');return reply(503,{error:'unavailable'});}
  finally{if(insertAttempted&&!committed){try{const rows=await db(`pd_public_photos?receipt_hash=eq.${receiptHash}&select=id&limit=1`);committed=rows.length>0;}catch{committed=true;console.error('photos-upload: uncertain_insert_retained_public');}}if(!committed&&stored.length){try{await fetch(`${base}/storage/v1/object/pd-community-photos`,{method:'DELETE',headers,body:JSON.stringify({prefixes:stored}),signal:AbortSignal.timeout(10000)});}catch{console.error('photos-upload: cleanup_failed');}}}
 };
+
