@@ -693,11 +693,12 @@ grid-template-columns:1fr;
 <h2>Editorial Access</h2>
 
 <p>
-This is the demo CMS login. Replace it with secure authentication before publishing the real website.
+Sign in with the authorised editorial account to manage magazine content.
 </p>
 
-<input id="adminEmail" type="email" placeholder="Admin email">
-<input id="adminPassword" type="password" placeholder="Password">
+<input id="adminEmail" type="email" placeholder="Admin email" autocomplete="username">
+<input id="adminPassword" type="password" placeholder="Password" autocomplete="current-password">
+<p id="adminAuthMessage" role="status" aria-live="polite" style="min-height:1.4em;margin:0.5rem 0;color:#b42318;font-size:.9rem"></p>
 
 <button class="btn green" onclick="loginAdmin()">
 Enter Editorial CMS
@@ -1991,33 +1992,80 @@ renderStats();
 renderTrustCenter();
 }
 
-function loginAdmin(){
+function setAdminAuthMessage(message){
+const element = document.getElementById("adminAuthMessage");
+if(element){
+element.textContent = message || "";
+}
+}
+
+async function loginAdmin(){
 const email = document.getElementById("adminEmail").value.trim();
-const password = document.getElementById("adminPassword").value.trim();
+const password = document.getElementById("adminPassword").value;
+const button = document.querySelector("#loginOverlay button[onclick='loginAdmin()']");
 
 if(!email || !password){
-alert("Enter an email and password.");
+setAdminAuthMessage("Enter your admin email and password.");
 return;
 }
 
-sessionStorage.setItem(
-"pd_admin_logged_in",
-"true"
-);
+if(button) button.disabled = true;
+setAdminAuthMessage("Signing in…");
 
-document.getElementById("loginOverlay").style.display = "none";
+try{
+const response = await fetch("/api/admin-auth",{
+method:"POST",
+credentials:"same-origin",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({action:"login",email,password})
+});
+const result = await response.json().catch(() => ({}));
+
+if(!response.ok || result.authenticated !== true){
+throw new Error(result.error || "Sign-in failed. Check your email and password.");
 }
 
-function logoutAdmin(){
-sessionStorage.removeItem("pd_admin_logged_in");
+document.getElementById("adminPassword").value = "";
+document.getElementById("loginOverlay").style.display = "none";
+setAdminAuthMessage("");
+}catch(error){
+setAdminAuthMessage(error.message || "Sign-in is temporarily unavailable.");
+}finally{
+if(button) button.disabled = false;
+}
+}
+
+async function logoutAdmin(){
+try{
+await fetch("/api/admin-auth",{
+method:"POST",
+credentials:"same-origin",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({action:"logout"})
+});
+}catch(error){
+console.error("Could not end the editorial session.");
+}
+
 location.reload();
 }
 
-function checkAdminLogin(){
-if(
-sessionStorage.getItem("pd_admin_logged_in") === "true"
-){
+async function checkAdminLogin(){
+sessionStorage.removeItem("pd_admin_logged_in");
+
+try{
+const response = await fetch("/api/admin-auth",{
+method:"GET",
+credentials:"same-origin",
+cache:"no-store"
+});
+const result = await response.json().catch(() => ({}));
+
+if(response.ok && result.authenticated === true){
 document.getElementById("loginOverlay").style.display = "none";
+}
+}catch(error){
+console.error("Could not verify the editorial session.");
 }
 }
 
@@ -4220,3 +4268,4 @@ loadCMS();
 
 </body>
 </html>
+
