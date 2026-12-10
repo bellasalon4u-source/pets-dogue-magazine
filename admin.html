@@ -1910,6 +1910,7 @@ allowMarketplace:true
 };
 
 let imageCache = {};
+let photoUploadBusy = false;
 let placeSubmissions = [];
 let placeReports = [];
 let placeModeration = {};
@@ -2479,12 +2480,113 @@ saveAll(false);
 renderAll();
 }
 
-function createPhoto(){
+function compressPhotoForUpload(source){
+return new Promise((resolve,reject)=>{
+const image = new Image();
+
+image.onload = function(){
+try{
+const scale = Math.min(
+1,
+1600 / image.naturalWidth,
+1600 / image.naturalHeight
+);
+const canvas = document.createElement("canvas");
+canvas.width = Math.max(1,Math.round(image.naturalWidth * scale));
+canvas.height = Math.max(1,Math.round(image.naturalHeight * scale));
+
+const context = canvas.getContext("2d");
+
+if(!context){
+reject(new Error("This photo could not be prepared."));
+return;
+}
+
+context.fillStyle = "#ffffff";
+context.fillRect(0,0,canvas.width,canvas.height);
+context.drawImage(image,0,0,canvas.width,canvas.height);
+
+let data = canvas.toDataURL("image/jpeg",0.78);
+
+if(data.length > 1300000){
+data = canvas.toDataURL("image/jpeg",0.55);
+}
+
+if(data.length > 1300000){
+reject(new Error("Choose a smaller photo and try again."));
+return;
+}
+
+resolve(data);
+}catch(error){
+reject(new Error("This photo could not be prepared."));
+}
+};
+
+image.onerror = function(){
+reject(new Error("This photo could not be opened."));
+};
+
+image.src = source;
+});
+}
+
+async function createPhoto(){
+if(photoUploadBusy){
+return;
+}
+
 const title = getValue("photoTitle");
 
 if(!title){
 alert("Add a photo title.");
 return;
+}
+
+const source = imageCache.photoPreview || "";
+
+if(!source){
+alert("Choose a photo before adding it to the library.");
+return;
+}
+
+photoUploadBusy = true;
+
+try{
+const image = await compressPhotoForUpload(source);
+const bytes = crypto.getRandomValues(new Uint8Array(32));
+const receipt = Array.from(
+bytes,
+value => value.toString(16).padStart(2,"0")
+).join("");
+
+const response = await fetch("/api/photos-upload",{
+method:"POST",
+credentials:"same-origin",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+adminUpload:true,
+receipt,
+media:[{
+type:"image",
+data:image
+}]
+}),
+signal:AbortSignal.timeout(90000)
+});
+
+const result = await response.json().catch(() => ({}));
+
+if(!response.ok || result.status !== "approved" || !result.photos?.[0]?.url){
+const messages = {
+invalid_image:"This photo could not be uploaded. Choose a different photo.",
+duplicate:"This photo has already been uploaded.",
+unavailable:"The photo could not be published. Please try again."
+};
+
+throw new Error(messages[result.error] || "The photo could not be published. Please try again.");
 }
 
 cms.photos.unshift({
@@ -2493,7 +2595,7 @@ title,
 photographer:getValue("photoPhotographer"),
 category:getValue("photoCategory"),
 caption:getValue("photoCaption"),
-image:imageCache.photoPreview || ""
+image:result.photos[0].url
 });
 
 addActivity("Photo uploaded",title);
@@ -2509,8 +2611,26 @@ clearFields([
 document.getElementById("photoPreview").style.display = "none";
 imageCache.photoPreview = "";
 
+let localSaveFailed = false;
+
+try{
 saveAll(false);
+}catch(error){
+localSaveFailed = true;
+}
+
 renderAll();
+
+alert(
+localSaveFailed
+? "The photo is public, but this browser could not save the local library copy."
+: "The photo was published to the public gallery."
+);
+}catch(error){
+alert(error.message || "The photo could not be published. Please try again.");
+}finally{
+photoUploadBusy = false;
+}
 }
 
 function createCoverStar(){
