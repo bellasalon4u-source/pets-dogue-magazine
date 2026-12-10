@@ -18,7 +18,10 @@ function config() {
     ).trim().toLowerCase(),
     signingKey: String(
       process.env.PETS_DOGUE_ADMIN_KEY || ""
-    ).trim()
+    ).trim(),
+    siteUrl: String(
+      process.env.PUBLIC_SITE_URL || process.env.SITE_URL || "https://www.petsanddogue.com"
+    ).trim().replace(/\/+$/, "")
   };
 }
 
@@ -148,15 +151,168 @@ function isConfigured(config) {
     !config.supabaseUrl ||
     !config.publishableKey ||
     !config.adminEmail ||
-    !config.signingKey
+    !config.signingKey ||
+    !config.siteUrl
   ) {
     return false;
   }
 
   try {
-    return new URL(config.supabaseUrl).protocol === "https:";
+    return (
+      new URL(config.supabaseUrl).protocol === "https:" &&
+      new URL(config.siteUrl).protocol === "https:"
+    );
   } catch {
     return false;
+  }
+}
+
+async function readJson(response) {
+  try {
+    return await response.json();
+  } catch {
+    return {};
+  }
+}
+
+async function recoverAdminPassword(req, res, body, settings) {
+  const email = String(body.email || "").trim().toLowerCase();
+
+  if (
+    !email ||
+    email.length > 254 ||
+    !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+  ) {
+    return reply(res, 400, {
+      ok: false,
+      error: "Enter a valid admin email address."
+    });
+  }
+
+  if (email !== settings.adminEmail) {
+    return reply(res, 200, {
+      ok: true,
+      message: "If the address is authorised, a recovery email will be sent."
+    });
+  }
+
+  try {
+    const recoveryUrl = new URL(
+      settings.supabaseUrl + "/auth/v1/recover"
+    );
+    recoveryUrl.searchParams.set(
+      "redirect_to",
+      settings.siteUrl + "/admin.html"
+    );
+
+    const response = await fetch(recoveryUrl.toString(), {
+      method: "POST",
+      headers: {
+        apikey: settings.publishableKey,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ email }),
+      signal: AbortSignal.timeout(15000)
+    });
+
+    if (!response.ok) {
+      return reply(res, 502, {
+        ok: false,
+        error: "The recovery email could not be sent. Check the Supabase redirect URL settings."
+      });
+    }
+
+    return reply(res, 200, {
+      ok: true,
+      message: "If the address is authorised, a recovery email will be sent."
+    });
+  } catch (error) {
+    console.error("Admin password recovery request failed.");
+
+    return reply(res, 502, {
+      ok: false,
+      error: "Password recovery is temporarily unavailable."
+    });
+  }
+}
+
+async function setAdminPassword(req, res, body, settings) {
+  const accessToken = String(body.access_token || "").trim();
+  const password = String(body.password || "");
+
+  if (
+    !accessToken ||
+    accessToken.length > 8192 ||
+    password.length < 8 ||
+    password.length > 128
+  ) {
+    return reply(res, 400, {
+      ok: false,
+      error: "Use a password between 8 and 128 characters."
+    });
+  }
+
+  try {
+    const userResponse = await fetch(
+      settings.supabaseUrl + "/auth/v1/user",
+      {
+        method: "GET",
+        headers: {
+          apikey: settings.publishableKey,
+          Authorization: "Bearer " + accessToken
+        },
+        signal: AbortSignal.timeout(15000)
+      }
+    );
+
+    const user = await readJson(userResponse);
+    const userEmail = String(user.email || "").trim().toLowerCase();
+
+    if (!userResponse.ok || userEmail !== settings.adminEmail) {
+      return reply(res, 401, {
+        ok: false,
+        error: "This password link is invalid or has expired. Request a new one."
+      });
+    }
+
+    const updateResponse = await fetch(
+      settings.supabaseUrl + "/auth/v1/user",
+      {
+        method: "PUT",
+        headers: {
+          apikey: settings.publishableKey,
+          Authorization: "Bearer " + accessToken,
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ password }),
+        signal: AbortSignal.timeout(15000)
+      }
+    );
+
+    if (!updateResponse.ok) {
+      return reply(res, 400, {
+        ok: false,
+        error: "Supabase could not update the password. Request a new recovery link and try again."
+      });
+    }
+
+    setSessionCookie(
+      res,
+      createSession(settings.adminEmail, settings.signingKey),
+      SESSION_SECONDS
+    );
+
+    return reply(res, 200, {
+      ok: true,
+      authenticated: true
+    });
+  } catch (error) {
+    console.error("Admin password update failed.");
+
+    return reply(res, 502, {
+      ok: false,
+      error: "Password update is temporarily unavailable."
+    });
   }
 }
 
@@ -211,6 +367,14 @@ module.exports = async function handler(req, res) {
       ok: true,
       authenticated: false
     });
+  }
+
+  if (action === "recover") {
+    return recoverAdminPassword(req, res, body, settings);
+  }
+
+  if (action === "set-password") {
+    return setAdminPassword(req, res, body, settings);
   }
 
   if (action !== "login") {
@@ -298,4 +462,5 @@ module.exports = async function handler(req, res) {
     });
   }
 };
+
 
