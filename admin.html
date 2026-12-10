@@ -692,6 +692,7 @@ grid-template-columns:1fr;
 
 <h2>Editorial Access</h2>
 
+<div id="adminLoginForm">
 <p>
 Sign in with the authorised editorial account to manage magazine content.
 </p>
@@ -704,9 +705,32 @@ Sign in with the authorised editorial account to manage magazine content.
 Enter Editorial CMS
 </button>
 
+<button class="btn light" type="button" onclick="sendAdminPasswordReset()">
+Forgot password?
+</button>
+
 <a href="index.html" class="btn light">
 Back To Magazine
 </a>
+</div>
+
+<div id="adminPasswordSetupPanel" style="display:none">
+<p>
+Set a new password for the authorised editorial account.
+</p>
+
+<input id="newAdminPassword" type="password" placeholder="New password (at least 8 characters)" autocomplete="new-password">
+<input id="confirmAdminPassword" type="password" placeholder="Confirm new password" autocomplete="new-password">
+<p id="adminPasswordSetupMessage" role="status" aria-live="polite" style="min-height:1.4em;margin:0.5rem 0;color:#b42318;font-size:.9rem"></p>
+
+<button class="btn green" type="button" onclick="completeAdminPasswordSetup()">
+Set Password
+</button>
+
+<button class="btn light" type="button" onclick="cancelAdminPasswordSetup()">
+Back To Sign In
+</button>
+</div>
 
 </div>
 
@@ -1858,6 +1882,8 @@ const SUBMISSIONS_KEY = "pets_dogue_place_submissions";
 const REPORTS_KEY = "pets_dogue_place_reports";
 const MODERATION_KEY = "pets_dogue_place_moderation";
 
+let adminRecoveryToken = "";
+
 let cms = {
 issues:[],
 articles:[],
@@ -1999,10 +2025,17 @@ element.textContent = message || "";
 }
 }
 
+function setAdminPasswordSetupMessage(message){
+const element = document.getElementById("adminPasswordSetupMessage");
+if(element){
+element.textContent = message || "";
+}
+}
+
 async function loginAdmin(){
 const email = document.getElementById("adminEmail").value.trim();
 const password = document.getElementById("adminPassword").value;
-const button = document.querySelector("#loginOverlay button[onclick='loginAdmin()']");
+const button = document.querySelector("#adminLoginForm button[onclick='loginAdmin()']");
 
 if(!email || !password){
 setAdminAuthMessage("Enter your admin email and password.");
@@ -2035,6 +2068,131 @@ if(button) button.disabled = false;
 }
 }
 
+async function sendAdminPasswordReset(){
+const email = document.getElementById("adminEmail").value.trim();
+const button = document.querySelector("#adminLoginForm button[onclick='sendAdminPasswordReset()']");
+
+if(!email){
+setAdminAuthMessage("Enter your authorised admin email first.");
+document.getElementById("adminEmail").focus();
+return;
+}
+
+if(button) button.disabled = true;
+setAdminAuthMessage("Sending recovery email…");
+
+try{
+const response = await fetch("/api/admin-auth",{
+method:"POST",
+credentials:"same-origin",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({action:"recover",email})
+});
+const result = await response.json().catch(() => ({}));
+
+if(!response.ok){
+throw new Error(result.error || "Could not send a recovery email.");
+}
+
+setAdminAuthMessage(result.message || "Check your email for a password recovery link.");
+}catch(error){
+setAdminAuthMessage(error.message || "Password recovery is temporarily unavailable.");
+}finally{
+if(button) button.disabled = false;
+}
+}
+
+function showAdminPasswordSetup(){
+const params = new URLSearchParams(
+window.location.hash.replace(/^#/, "")
+);
+const token = params.get("access_token");
+const type = params.get("type");
+
+if(
+!token ||
+!["invite","recovery","signup"].includes(String(type || "").toLowerCase())
+){
+return false;
+}
+
+adminRecoveryToken = token;
+document.getElementById("adminLoginForm").style.display = "none";
+document.getElementById("adminPasswordSetupPanel").style.display = "block";
+document.getElementById("loginOverlay").style.display = "flex";
+setAdminPasswordSetupMessage("Choose a new password with at least 8 characters.");
+
+window.history.replaceState(
+null,
+"",
+window.location.pathname + window.location.search
+);
+
+return true;
+}
+
+async function completeAdminPasswordSetup(){
+const password = document.getElementById("newAdminPassword").value;
+const confirmation = document.getElementById("confirmAdminPassword").value;
+const button = document.querySelector("#adminPasswordSetupPanel button[onclick='completeAdminPasswordSetup()']");
+
+if(password.length < 8 || password.length > 128){
+setAdminPasswordSetupMessage("Use a password between 8 and 128 characters.");
+return;
+}
+
+if(password !== confirmation){
+setAdminPasswordSetupMessage("The passwords do not match.");
+return;
+}
+
+if(!adminRecoveryToken){
+setAdminPasswordSetupMessage("This password link is missing or expired. Request a new one.");
+return;
+}
+
+if(button) button.disabled = true;
+setAdminPasswordSetupMessage("Updating your password…");
+
+try{
+const response = await fetch("/api/admin-auth",{
+method:"POST",
+credentials:"same-origin",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+action:"set-password",
+access_token:adminRecoveryToken,
+password
+})
+});
+const result = await response.json().catch(() => ({}));
+
+if(!response.ok || result.authenticated !== true){
+throw new Error(result.error || "Could not update the password.");
+}
+
+adminRecoveryToken = "";
+document.getElementById("newAdminPassword").value = "";
+document.getElementById("confirmAdminPassword").value = "";
+document.getElementById("loginOverlay").style.display = "none";
+setAdminPasswordSetupMessage("");
+}catch(error){
+setAdminPasswordSetupMessage(error.message || "Password update is temporarily unavailable.");
+}finally{
+if(button) button.disabled = false;
+}
+}
+
+function cancelAdminPasswordSetup(){
+adminRecoveryToken = "";
+document.getElementById("newAdminPassword").value = "";
+document.getElementById("confirmAdminPassword").value = "";
+document.getElementById("adminPasswordSetupPanel").style.display = "none";
+document.getElementById("adminLoginForm").style.display = "block";
+setAdminPasswordSetupMessage("");
+setAdminAuthMessage("");
+}
+
 async function logoutAdmin(){
 try{
 await fetch("/api/admin-auth",{
@@ -2052,6 +2210,10 @@ location.reload();
 
 async function checkAdminLogin(){
 sessionStorage.removeItem("pd_admin_logged_in");
+
+if(showAdminPasswordSetup()){
+return;
+}
 
 try{
 const response = await fetch("/api/admin-auth",{
@@ -4268,4 +4430,5 @@ loadCMS();
 
 </body>
 </html>
+
 
