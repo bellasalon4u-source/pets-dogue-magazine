@@ -148,8 +148,8 @@ async function submit(){
    if(r.status>=400&&r.status<500){receipts=receipts.filter(x=>x.token!==attemptToken);saveReceipts();attemptToken=null;}
    return;
   }
-  if(data.status!=='pending')throw Error();
-  statusKey=14;selected=[];attemptToken=null;consent.checked=false;drawSelection();await checkReceipts();
+  if(!['pending','approved'].includes(data.status))throw Error();
+  statusKey=data.status==='approved'?13:14;selected=[];attemptToken=null;consent.checked=false;drawSelection();await checkReceipts();
  }catch{statusKey=15;}finally{sending=false;[file,camera,videoCamera,files].forEach(n=>n.disabled=false);update();}
 }
 function listen(){
