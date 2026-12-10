@@ -161,9 +161,9 @@ function isConfigured(config) {
 }
 
 module.exports = async function handler(req, res) {
-  const config = config();
+  const settings = config();
 
-  if (!isConfigured(config)) {
+  if (!isConfigured(settings)) {
     return reply(res, 503, {
       ok: false,
       error: "Admin authentication is not configured."
@@ -178,7 +178,7 @@ module.exports = async function handler(req, res) {
   }
 
   if (req.method === "GET") {
-    const authenticated = validSession(req, config);
+    const authenticated = validSession(req, settings);
 
     return reply(res, 200, {
       ok: true,
@@ -236,7 +236,7 @@ module.exports = async function handler(req, res) {
     });
   }
 
-  if (email !== config.adminEmail) {
+  if (email !== settings.adminEmail) {
     return reply(res, 401, {
       ok: false,
       error: "Email or password is incorrect."
@@ -245,11 +245,11 @@ module.exports = async function handler(req, res) {
 
   try {
     const response = await fetch(
-      `${config.supabaseUrl}/auth/v1/token?grant_type=password`,
+      `${settings.supabaseUrl}/auth/v1/token?grant_type=password`,
       {
         method: "POST",
         headers: {
-          apikey: config.publishableKey,
+          apikey: settings.publishableKey,
           "Content-Type": "application/json"
         },
         body: JSON.stringify({ email, password }),
@@ -271,7 +271,7 @@ module.exports = async function handler(req, res) {
     if (
       !response.ok ||
       !result.access_token ||
-      userEmail !== config.adminEmail
+      userEmail !== settings.adminEmail
     ) {
       return reply(res, 401, {
         ok: false,
@@ -281,7 +281,7 @@ module.exports = async function handler(req, res) {
 
     setSessionCookie(
       res,
-      createSession(config.adminEmail, config.signingKey),
+      createSession(settings.adminEmail, settings.signingKey),
       SESSION_SECONDS
     );
 
@@ -298,3 +298,4 @@ module.exports = async function handler(req, res) {
     });
   }
 };
+
