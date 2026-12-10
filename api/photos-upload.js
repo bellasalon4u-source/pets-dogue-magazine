@@ -54,7 +54,7 @@ module.exports=async function(req,res){
  const stored=[];let committed=false,insertAttempted=false;
  try{
   const retry=await db(`pd_public_photos?receipt_hash=eq.${receiptHash}&select=status&limit=2`);
-  if(retry.length)return reply(200,{status:'pending',received:retry.length,retry:true});
+  if(retry.length)return reply(200,{status:retry[0].status,received:retry.length,retry:true});
   const ip=String(req.headers['x-vercel-forwarded-for']||req.headers['x-forwarded-for']||req.socket?.remoteAddress||'').split(',')[0].trim();
   if(!ip)return reply(503,{error:'unavailable'});
   const reserved=await db('rpc/pd_reserve_photo_upload',{method:'POST',body:JSON.stringify({p_actor:createHmac('sha256',key).update(`photos:${ip}`).digest('hex')})});
@@ -77,13 +77,13 @@ module.exports=async function(req,res){
   const rows=[];
   for(const item of prepared){
    const path=`${randomUUID()}.${item.ext}`;
-   const r=await fetch(`${base}/storage/v1/object/pd-photos-review/${path}`,{method:'POST',headers:{...headers,'Content-Type':item.mime},body:item.buffer,signal:AbortSignal.timeout(20000)});
+   const r=await fetch(`${base}/storage/v1/object/pd-community-photos/${path}`,{method:'POST',headers:{...headers,'Content-Type':item.mime},body:item.buffer,signal:AbortSignal.timeout(20000)});
    if(!r.ok)throw Error('storage');stored.push(path);
-   rows.push({source:'community',issue_id:null,image_url:`${base}/storage/v1/object/pd-photos-review/${path}`,image_hash:item.digest,status:'pending',consent_version:body.consentVersion,media_type:item.type,media_duration:item.duration,storage_path:path,receipt_hash:receiptHash});
+   rows.push({source:'community',issue_id:null,image_url:`${base}/storage/v1/object/public/pd-community-photos/${path}`,image_hash:item.digest,status:'approved',consent_version:body.consentVersion,media_type:item.type,media_duration:item.duration,public_path:path,receipt_hash:receiptHash});
   }
   insertAttempted=true;
   await db('pd_public_photos',{method:'POST',body:JSON.stringify(rows)});committed=true;
-  return reply(201,{status:'pending',received:rows.length});
+  return reply(201,{status:'approved',received:rows.length});
  }catch(error){console.error('photos-upload:',['database','storage'].includes(error.message)?error.message:'unavailable');return reply(503,{error:'unavailable'});}
- finally{if(insertAttempted&&!committed){try{const rows=await db(`pd_public_photos?receipt_hash=eq.${receiptHash}&select=id&limit=1`);committed=rows.length>0;}catch{committed=true;console.error('photos-upload: uncertain_insert_retained_private');}}if(!committed&&stored.length){try{await fetch(`${base}/storage/v1/object/pd-photos-review`,{method:'DELETE',headers,body:JSON.stringify({prefixes:stored}),signal:AbortSignal.timeout(10000)});}catch{console.error('photos-upload: cleanup_failed');}}}
+ finally{if(insertAttempted&&!committed){try{const rows=await db(`pd_public_photos?receipt_hash=eq.${receiptHash}&select=id&limit=1`);committed=rows.length>0;}catch{committed=true;console.error('photos-upload: uncertain_insert_retained_public');}}if(!committed&&stored.length){try{await fetch(`${base}/storage/v1/object/pd-community-photos`,{method:'DELETE',headers,body:JSON.stringify({prefixes:stored}),signal:AbortSignal.timeout(10000)});}catch{console.error('photos-upload: cleanup_failed');}}}
 };
