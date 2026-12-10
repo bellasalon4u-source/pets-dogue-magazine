@@ -1,7 +1,29 @@
 'use strict';
-const {createHash,createHmac,randomUUID}=require('node:crypto');
+const {createHash,createHmac,randomUUID,timingSafeEqual}=require('node:crypto');
 const sharp=require('sharp');
 const hash=v=>createHash('sha256').update(v).digest('hex');
+function isAdminSession(req){
+ const key=String(process.env.PETS_DOGUE_ADMIN_KEY||'').trim();
+ const email=String(process.env.PETS_DOGUE_ADMIN_EMAIL||'').trim().toLowerCase();
+ if(!key||!email)return false;
+ let token='';
+ for(const part of String(req.headers.cookie||'').split(';')){
+  const separator=part.indexOf('=');
+  if(separator<0||part.slice(0,separator).trim()!=='pd_editor_session')continue;
+  try{token=decodeURIComponent(part.slice(separator+1).trim());}catch{return false;}
+  break;
+ }
+ const separator=token.lastIndexOf('.');
+ if(!token||separator<1)return false;
+ const payload=token.slice(0,separator);
+ const supplied=Buffer.from(token.slice(separator+1));
+ const expected=Buffer.from(createHmac('sha256',key).update(payload).digest('base64url'));
+ if(supplied.length!==expected.length||!timingSafeEqual(supplied,expected))return false;
+ try{
+  const session=JSON.parse(Buffer.from(payload,'base64url').toString('utf8'));
+  return session.email===email&&Number(session.expiresAt)>Date.now();
+ }catch{return false;}
+}
 // Only ordinary, non-fragmented MP4 files with a video track and finite duration.
 function mp4Duration(buffer){
  let count=0,video=false,ftyp=false;const durations=[];
@@ -43,7 +65,8 @@ module.exports=async function(req,res){
  if(req.headers.origin&&!['https://www.petsanddogue.com','https://petsanddogue.com'].includes(req.headers.origin))return reply(403,{error:'forbidden'});
  if(!(req.headers['content-type']||'').startsWith('application/json'))return reply(415,{error:'invalid_format'});
  let body;try{body=typeof req.body==='string'?JSON.parse(req.body):req.body;}catch{return reply(400,{error:'invalid_request'});}
- if(!body||body.consent!==true||!['photos-2026-10-15','photos-2026-10-16'].includes(body.consentVersion))return reply(400,{error:'consent_required'});
+ const adminUpload=body?.adminUpload===true&&isAdminSession(req);
+ if(!body||(!adminUpload&&(body.consent!==true||!['photos-2026-10-15','photos-2026-10-16'].includes(body.consentVersion))))return reply(400,{error:'consent_required'});
  const items=body.media||(body.image?[{type:'image',data:body.image}]:null);
  if(!Array.isArray(items)||items.length<1||items.length>2||items.some(x=>!x||!['image','video'].includes(x.type))||items.some(x=>x.type==='video')&&items.length!==1)return reply(400,{error:'invalid_media'});
  const token=body.receipt;
@@ -53,12 +76,14 @@ module.exports=async function(req,res){
  const db=async(path,options={})=>{const r=await fetch(`${base}/rest/v1/${path}`,{...options,headers:{...headers,...options.headers},signal:AbortSignal.timeout(15000)});if(!r.ok)throw Error('database');const s=await r.text();return s?JSON.parse(s):null;};
  const stored=[];let committed=false,insertAttempted=false;
  try{
-  const retry=await db(`pd_public_photos?receipt_hash=eq.${receiptHash}&select=status&limit=2`);
-  if(retry.length)return reply(200,{status:retry[0].status,received:retry.length,retry:true});
-  const ip=String(req.headers['x-vercel-forwarded-for']||req.headers['x-forwarded-for']||req.socket?.remoteAddress||'').split(',')[0].trim();
-  if(!ip)return reply(503,{error:'unavailable'});
-  const reserved=await db('rpc/pd_reserve_photo_upload',{method:'POST',body:JSON.stringify({p_actor:createHmac('sha256',key).update(`photos:${ip}`).digest('hex')})});
-  if(reserved!==true)return reply(429,{error:'daily_limit'});
+  const retry=await db(`pd_public_photos?receipt_hash=eq.${receiptHash}&select=status,image_url&limit=2`);
+  if(retry.length)return reply(200,{status:retry[0].status,received:retry.length,retry:true,photos:retry.map(row=>({url:row.image_url}))});
+  if(!adminUpload){
+   const ip=String(req.headers['x-vercel-forwarded-for']||req.headers['x-forwarded-for']||req.socket?.remoteAddress||'').split(',')[0].trim();
+   if(!ip)return reply(503,{error:'unavailable'});
+   const reserved=await db('rpc/pd_reserve_photo_upload',{method:'POST',body:JSON.stringify({p_actor:createHmac('sha256',key).update(`photos:${ip}`).digest('hex')})});
+   if(reserved!==true)return reply(429,{error:'daily_limit'});
+  }
   const prepared=[];
   for(const item of items){
    const video=item.type==='video',prefix=video?'data:video/mp4;base64,':'data:image/jpeg;base64,';
@@ -83,7 +108,7 @@ module.exports=async function(req,res){
   }
   insertAttempted=true;
   await db('pd_public_photos',{method:'POST',body:JSON.stringify(rows)});committed=true;
-  return reply(201,{status:'approved',received:rows.length});
+  return reply(201,{status:'approved',received:rows.length,photos:rows.map(row=>({url:row.image_url}))});
  }catch(error){console.error('photos-upload:',['database','storage'].includes(error.message)?error.message:'unavailable');return reply(503,{error:'unavailable'});}
  finally{if(insertAttempted&&!committed){try{const rows=await db(`pd_public_photos?receipt_hash=eq.${receiptHash}&select=id&limit=1`);committed=rows.length>0;}catch{committed=true;console.error('photos-upload: uncertain_insert_retained_public');}}if(!committed&&stored.length){try{await fetch(`${base}/storage/v1/object/pd-community-photos`,{method:'DELETE',headers,body:JSON.stringify({prefixes:stored}),signal:AbortSignal.timeout(10000)});}catch{console.error('photos-upload: cleanup_failed');}}}
 };
