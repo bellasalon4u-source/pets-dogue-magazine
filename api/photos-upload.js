@@ -56,6 +56,15 @@ function mp4Duration(buffer){
  if(!ftyp||!video||!Number.isFinite(duration)||duration<=0||duration>5)throw Error('invalid_video');
  return duration;
 }
+function videoEditFragment(item){
+ if(item?.type!=='video'||!item.videoEdit||typeof item.videoEdit!=='object')return '';
+ const edit=item.videoEdit;
+ const values=[Number(edit.scale),Number(edit.rotation),Number(edit.x),Number(edit.y),Number(edit.time)];
+ if(values.some(value=>!Number.isFinite(value)))return '';
+ const [scale,rotation,x,y,time]=values;
+ if(scale<0.45||scale>4||Math.abs(rotation)>12.57||Math.abs(x)>1.5||Math.abs(y)>1.5||time<0||time>5)return '';
+ return `#pdv1=${values.map(value=>value.toFixed(4)).join(',')}`;
+}
 module.exports=async function(req,res){
  res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');
  const reply=(s,b)=>res.status(s).json(b);
@@ -129,7 +138,7 @@ module.exports=async function(req,res){
    const path=`${randomUUID()}.${item.ext}`;
    const r=await fetch(`${base}/storage/v1/object/pd-community-photos/${path}`,{method:'POST',headers:{...headers,'Content-Type':item.mime},body:item.buffer,signal:AbortSignal.timeout(20000)});
    if(!r.ok)throw Error('storage');stored.push(path);
-   rows.push({source:'community',issue_id:null,image_url:`${base}/storage/v1/object/public/pd-community-photos/${path}`,image_hash:item.digest,status:'approved',reviewed_at:new Date().toISOString(),review_version:1,rejection_reason:null,consent_version:body.consentVersion,media_type:item.type,media_duration:item.duration,public_path:path,receipt_hash:receiptHash});
+   rows.push({source:'community',issue_id:null,image_url:`${base}/storage/v1/object/public/pd-community-photos/${path}${videoEditFragment(item)}`,image_hash:item.digest,status:'approved',reviewed_at:new Date().toISOString(),review_version:1,rejection_reason:null,consent_version:body.consentVersion,media_type:item.type,media_duration:item.duration,public_path:path,receipt_hash:receiptHash});
   }
   insertAttempted=true;
   await db('pd_public_photos',{method:'POST',body:JSON.stringify(rows)});committed=true;
