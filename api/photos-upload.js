@@ -68,7 +68,9 @@ module.exports=async function(req,res){
  const adminUpload=body?.adminUpload===true&&isAdminSession(req);
  if(!body||(!adminUpload&&(body.consent!==true||!['photos-2026-10-15','photos-2026-10-16'].includes(body.consentVersion))))return reply(400,{error:'consent_required'});
  const items=body.media||(body.image?[{type:'image',data:body.image}]:null);
- if(!Array.isArray(items)||items.length<1||items.length>2||items.some(x=>!x||!['image','video'].includes(x.type))||items.some(x=>x.type==='video')&&items.length!==1)return reply(400,{error:'invalid_media'});
+ if(!Array.isArray(items)||items.length<1||items.length>10||items.some(x=>!x||!['image','video'].includes(x.type))||items.some(x=>x.type==='video')&&items.length!==1)return reply(400,{error:'invalid_media'});
+ const imagePayloadSize=items.reduce((total,item)=>total+(item?.type==='image'&&typeof item.data==='string'?item.data.length:0),0);
+ if(imagePayloadSize>4000000)return reply(413,{error:'invalid_media'});
  const token=body.receipt;
  if(typeof token!=='string'||! /^[a-f0-9]{64}$/.test(token))return reply(400,{error:'invalid_receipt'});
  const receiptHash=hash(token),headers={apikey:key,'Content-Type':'application/json'};
@@ -82,11 +84,16 @@ module.exports=async function(req,res){
   });
   if(!response.ok){
    let code='unknown';
+   let constraint='unknown';
    try{
     const body=await response.json();
     if(typeof body.code==='string'&&/^[A-Z0-9]{4,12}$/.test(body.code))code=body.code;
+    if(typeof body.message==='string'){
+     const match=body.message.match(/constraint [\"']([^\"']+)[\"']/i);
+     if(match&&/^[a-zA-Z0-9_.-]{1,100}$/.test(match[1]))constraint=match[1];
+    }
    }catch{}
-   console.error('photos-upload: database_failure',endpoint,response.status,code);
+   console.error('photos-upload: database_failure',endpoint,response.status,code,constraint);
    throw Error('database');
   }
   const text=await response.text();
@@ -122,7 +129,7 @@ module.exports=async function(req,res){
    const path=`${randomUUID()}.${item.ext}`;
    const r=await fetch(`${base}/storage/v1/object/pd-community-photos/${path}`,{method:'POST',headers:{...headers,'Content-Type':item.mime},body:item.buffer,signal:AbortSignal.timeout(20000)});
    if(!r.ok)throw Error('storage');stored.push(path);
-   rows.push({source:'community',issue_id:null,image_url:`${base}/storage/v1/object/public/pd-community-photos/${path}`,image_hash:item.digest,status:'approved',consent_version:body.consentVersion,media_type:item.type,media_duration:item.duration,public_path:path,receipt_hash:receiptHash});
+   rows.push({source:'community',issue_id:null,image_url:`${base}/storage/v1/object/public/pd-community-photos/${path}`,image_hash:item.digest,status:'approved',reviewed_at:new Date().toISOString(),review_version:1,rejection_reason:null,consent_version:body.consentVersion,media_type:item.type,media_duration:item.duration,public_path:path,receipt_hash:receiptHash});
   }
   insertAttempted=true;
   await db('pd_public_photos',{method:'POST',body:JSON.stringify(rows)});committed=true;
