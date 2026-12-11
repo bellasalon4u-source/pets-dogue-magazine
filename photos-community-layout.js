@@ -38,68 +38,6 @@ const publishedDone={"en":"Done!","uk":"Готово!","ru":"Готово!","fr"
 const addMoreCopy={"en":"Add more","uk":"Додати ще","ru":"Добавить ещё","fr":"En ajouter","de":"Weitere hinzufügen","es":"Añadir más","it":"Aggiungi altre","pt":"Adicionar mais","nl":"Meer toevoegen","pl":"Dodaj więcej","cs":"Přidat další","sk":"Pridať ďalšie","hu":"Továbbiak hozzáadása","ro":"Adaugă mai multe","bg":"Добави още","el":"Προσθήκη κι άλλων","sv":"Lägg till fler","da":"Tilføj flere","no":"Legg til flere","fi":"Lisää kuvia","tr":"Daha fazla ekle","ar":"أضف المزيد","hi":"और जोड़ें"};
 for(const [code,value] of Object.entries(publishedDone))texts[code][13]=value;
 for(const [code,value] of Object.entries(addMoreCopy))texts[code].push(value);
-const videoEditorCopy={"en":["Pinch, rotate and drag to crop. Move the slider to choose a frame within the 5-second video.","Play preview","Pause preview"],"uk":["Зведіть або розведіть пальці, поверніть і перетягніть відео для кадрування. Повзунком виберіть кадр у межах 5 секунд.","Відтворити","Пауза"],"ru":["Сведите или разведите пальцы, поверните и перетащите видео для кадрирования. Ползунком выберите кадр в пределах 5 секунд.","Воспроизвести","Пауза"],"fr":["Pincez, faites pivoter et déplacez la vidéo pour la recadrer. Choisissez une image avec le curseur dans la limite de 5 secondes.","Lire l’aperçu","Mettre en pause"],"de":["Zoome, drehe und verschiebe das Video zum Zuschneiden. Wähle mit dem Regler ein Bild innerhalb von 5 Sekunden.","Vorschau abspielen","Pause"],"es":["Pellizca, gira y arrastra el vídeo para recortarlo. Elige un fotograma con el control deslizante dentro de 5 segundos.","Reproducir vista previa","Pausar"],"it":["Pizzica, ruota e trascina il video per ritagliarlo. Scegli un fotogramma con il cursore entro 5 secondi.","Riproduci anteprima","Pausa"],"pt":["Aproxime ou afaste os dedos, rode e arraste o vídeo para o recortar. Escolha um fotograma no controlo deslizante até 5 segundos.","Reproduzir pré-visualização","Pausar"],"nl":["Knijp, draai en sleep de video om bij te snijden. Kies met de schuifregelaar een beeld binnen 5 seconden.","Voorbeeld afspelen","Pauzeren"],"pl":["Powiększaj, obracaj i przeciągaj wideo, aby je kadrować. Wybierz klatkę suwakiem w ciągu 5 sekund.","Odtwórz podgląd","Pauza"],"cs":["Přibližte, otočte a posuňte video pro oříznutí. Posuvníkem vyberte snímek v rámci 5 sekund.","Přehrát náhled","Pozastavit"],"sk":["Priblížte, otočte a posuňte video na orezanie. Posuvníkom vyberte snímku v rámci 5 sekúnd.","Prehrať ukážku","Pozastaviť"],"hu":["Nagyítsd, forgasd és húzd a videót a vágáshoz. A csúszkával válassz képkockát 5 másodpercen belül.","Előnézet lejátszása","Szünet"],"ro":["Apropie, rotește și glisează videoclipul pentru decupare. Alege un cadru cu glisorul în limita a 5 secunde.","Redă previzualizarea","Pauză"],"bg":["Увеличете, завъртете и преместете видеото за изрязване. Изберете кадър с плъзгача в рамките на 5 секунди.","Пусни преглед","Пауза"],"el":["Μεγεθύνετε, περιστρέψτε και σύρετε το βίντεο για περικοπή. Επιλέξτε καρέ με το ρυθμιστικό μέσα σε 5 δευτερόλεπτα.","Αναπαραγωγή προεπισκόπησης","Παύση"],"sv":["Nyp, rotera och dra videon för att beskära den. Välj en bildruta med reglaget inom 5 sekunder.","Spela upp förhandsvisning","Pausa"],"da":["Knib, drej og træk videoen for at beskære den. Vælg et billede med skyderen inden for 5 sekunder.","Afspil forhåndsvisning","Pause"],"no":["Knip, roter og dra videoen for å beskjære den. Velg et bilde med glidebryteren innen 5 sekunder.","Spill av forhåndsvisning","Pause"],"fi":["Zoomaa, kierrä ja siirrä videota rajataksesi sen. Valitse ruutu liukusäätimellä 5 sekunnin sisällä.","Toista esikatselu","Keskeytä"],"tr":["Videoyu kırpmak için yakınlaştırın, döndürün ve sürükleyin. 5 saniyelik aralıkta kaydırıcıyla bir kare seçin.","Önizlemeyi oynat","Duraklat"],"ar":["قرّب الفيديو أو أدره واسحبه لاقتصاصه. اختر إطاراً باستخدام شريط التمرير خلال 5 ثوانٍ.","تشغيل المعاينة","إيقاف مؤقت"],"hi":["वीडियो को क्रॉप करने के लिए पिंच करें, घुमाएँ और खींचें। 5 सेकंड के भीतर स्लाइडर से फ़्रेम चुनें।","प्रीव्यू चलाएँ","रोकें"]};
-for(const [code,values] of Object.entries(videoEditorCopy))texts[code].push(...values);
-const videoWorkflowCopy={
-en:["Photos","Videos","Drag the window to choose the part to keep (up to 5 seconds).","✂ Trim to 5 seconds","Trimming video…","Choose a video up to 20 MB. The finished clip must be 2 MB or less.","This video could not be trimmed on this device. Try another MP4.","Video trimmed to 5 seconds."],
-uk:["Фото","Відео","Пересуньте вікно, щоб вибрати фрагмент тривалістю до 5 секунд.","✂ Обрізати до 5 секунд","Обрізаємо відео…","Виберіть відео розміром до 20 МБ. Готовий фрагмент має бути не більшим за 2 МБ.","Не вдалося обрізати це відео на пристрої. Спробуйте інший MP4.","Відео обрізано до 5 секунд."],
-ru:["Фото","Видео","Передвиньте окно, чтобы выбрать фрагмент длительностью до 5 секунд.","✂ Обрезать до 5 секунд","Обрезаем видео…","Выберите видео размером до 20 МБ. Готовый фрагмент должен быть не больше 2 МБ.","Не удалось обрезать это видео на устройстве. Попробуйте другой MP4.","Видео обрезано до 5 секунд."],
-fr:["Photos","Vidéos","Déplacez la fenêtre pour choisir le passage à garder (5 secondes maximum).","✂ Couper à 5 secondes","Découpage de la vidéo…","Choisissez une vidéo de 20 Mo maximum. Le clip final doit faire 2 Mo ou moins.","Impossible de couper cette vidéo sur cet appareil. Essayez un autre MP4.","Vidéo coupée à 5 secondes."],
-de:["Fotos","Videos","Verschiebe das Fenster, um den Abschnitt von höchstens 5 Sekunden auszuwählen.","✂ Auf 5 Sekunden kürzen","Video wird gekürzt…","Wähle ein Video bis 20 MB. Der fertige Clip darf höchstens 2 MB groß sein.","Dieses Video konnte auf diesem Gerät nicht gekürzt werden. Versuche ein anderes MP4.","Video auf 5 Sekunden gekürzt."],
-es:["Fotos","Vídeos","Mueve la ventana para elegir el fragmento que quieres conservar (hasta 5 segundos).","✂ Recortar a 5 segundos","Recortando vídeo…","Elige un vídeo de hasta 20 MB. El clip final debe ocupar 2 MB o menos.","No se pudo recortar este vídeo en el dispositivo. Prueba otro MP4.","Vídeo recortado a 5 segundos."],
-it:["Foto","Video","Sposta la finestra per scegliere la parte da conservare (fino a 5 secondi).","✂ Taglia a 5 secondi","Taglio del video…","Scegli un video fino a 20 MB. Il clip finale deve essere di 2 MB o meno.","Impossibile tagliare questo video su questo dispositivo. Prova un altro MP4.","Video tagliato a 5 secondi."],
-pt:["Fotos","Vídeos","Move a janela para escolher o trecho a manter (até 5 segundos).","✂ Cortar para 5 segundos","A cortar o vídeo…","Escolhe um vídeo até 20 MB. O clip final deve ter 2 MB ou menos.","Não foi possível cortar este vídeo neste dispositivo. Experimenta outro MP4.","Vídeo cortado para 5 segundos."],
-nl:["Foto’s","Video’s","Verplaats het venster om het fragment van maximaal 5 seconden te kiezen.","✂ Inkorten tot 5 seconden","Video inkorten…","Kies een video tot 20 MB. De uiteindelijke clip mag maximaal 2 MB zijn.","Deze video kon niet op dit apparaat worden ingekort. Probeer een andere MP4.","Video ingekort tot 5 seconden."],
-pl:["Zdjęcia","Filmy","Przesuń okno, aby wybrać fragment do 5 sekund.","✂ Przytnij do 5 sekund","Przycinanie filmu…","Wybierz film do 20 MB. Gotowy klip musi mieć maksymalnie 2 MB.","Nie udało się przyciąć tego filmu na urządzeniu. Spróbuj innego pliku MP4.","Film przycięty do 5 sekund."],
-cs:["Fotky","Videa","Posuň okno a vyber část dlouhou nejvýše 5 sekund.","✂ Zkrátit na 5 sekund","Zkracování videa…","Vyberte video do 20 MB. Výsledný klip musí mít nejvýše 2 MB.","Toto video se v zařízení nepodařilo zkrátit. Zkuste jiné MP4.","Video zkráceno na 5 sekund."],
-sk:["Fotky","Videá","Posuňte okno a vyberte časť dlhú najviac 5 sekúnd.","✂ Skrátiť na 5 sekúnd","Skracovanie videa…","Vyberte video do 20 MB. Výsledný klip musí mať najviac 2 MB.","Toto video sa v zariadení nepodarilo skrátiť. Skúste iné MP4.","Video skrátené na 5 sekúnd."],
-hu:["Fotók","Videók","Mozgasd az ablakot a legfeljebb 5 másodperces rész kiválasztásához.","✂ Vágás 5 másodpercre","Videó vágása…","Válassz legfeljebb 20 MB-os videót. A kész klip legfeljebb 2 MB lehet.","Ezt a videót nem sikerült megvágni ezen az eszközön. Próbálj másik MP4-et.","A videó 5 másodpercre lett vágva."],
-ro:["Fotografii","Videoclipuri","Mută fereastra pentru a alege fragmentul de păstrat (maximum 5 secunde).","✂ Decupează la 5 secunde","Se decupează videoclipul…","Alege un videoclip de până la 20 MB. Clipul final trebuie să aibă cel mult 2 MB.","Videoclipul nu a putut fi decupat pe acest dispozitiv. Încearcă alt MP4.","Videoclip decupat la 5 secunde."],
-bg:["Снимки","Видеоклипове","Премести прозореца, за да избереш откъс до 5 секунди.","✂ Изрежи до 5 секунди","Видеото се изрязва…","Избери видео до 20 МБ. Готовият клип трябва да е до 2 МБ.","Видеото не можа да бъде изрязано на това устройство. Опитай друг MP4.","Видеото е изрязано до 5 секунди."],
-el:["Φωτογραφίες","Βίντεο","Μετακίνησε το πλαίσιο για να επιλέξεις τμήμα έως 5 δευτερόλεπτα.","✂ Περικοπή στα 5 δευτερόλεπτα","Περικοπή βίντεο…","Επίλεξε βίντεο έως 20 MB. Το τελικό απόσπασμα πρέπει να είναι έως 2 MB.","Δεν ήταν δυνατή η περικοπή αυτού του βίντεο στη συσκευή. Δοκίμασε άλλο MP4.","Το βίντεο περικόπηκε στα 5 δευτερόλεπτα."],
-sv:["Foton","Videor","Flytta fönstret för att välja delen som ska behållas (högst 5 sekunder).","✂ Klipp till 5 sekunder","Klipper videon…","Välj en video på högst 20 MB. Det färdiga klippet får vara högst 2 MB.","Videon kunde inte klippas på den här enheten. Prova en annan MP4.","Videon klipptes till 5 sekunder."],
-da:["Fotos","Videoer","Flyt vinduet for at vælge det udsnit, der skal beholdes (højst 5 sekunder).","✂ Klip til 5 sekunder","Videoen klippes…","Vælg en video på højst 20 MB. Det færdige klip må højst være 2 MB.","Videoen kunne ikke klippes på denne enhed. Prøv en anden MP4.","Videoen er klippet til 5 sekunder."],
-no:["Bilder","Videoer","Flytt vinduet for å velge delen som skal beholdes (maks 5 sekunder).","✂ Klipp til 5 sekunder","Videoen klippes…","Velg en video på opptil 20 MB. Den ferdige videoen må være maks 2 MB.","Videoen kunne ikke klippes på denne enheten. Prøv en annen MP4.","Videoen er klippet til 5 sekunder."],
-fi:["Kuvat","Videot","Siirrä valintaa ja valitse säilytettävä enintään 5 sekunnin osuus.","✂ Leikkaa 5 sekuntiin","Videota leikataan…","Valitse enintään 20 Mt:n video. Valmiin leikkeen on oltava enintään 2 Mt.","Videota ei voitu leikata tällä laitteella. Kokeile toista MP4-tiedostoa.","Video leikattiin 5 sekuntiin."],
-tr:["Fotoğraflar","Videolar","Tutulacak 5 saniyelik bölümü seçmek için pencereyi kaydırın.","✂ 5 saniyeye kırp","Video kırpılıyor…","20 MB'a kadar video seçin. Hazır klip en fazla 2 MB olmalıdır.","Bu video cihazda kırpılamadı. Başka bir MP4 deneyin.","Video 5 saniyeye kırpıldı."],
-ar:["الصور","الفيديوهات","حرّك الإطار لاختيار المقطع المطلوب (حتى 5 ثوانٍ).","✂ قص إلى 5 ثوانٍ","جارٍ قص الفيديو…","اختر فيديو بحجم يصل إلى 20 MB. يجب ألا يتجاوز المقطع النهائي 2 MB.","تعذر قص هذا الفيديو على الجهاز. جرّب ملف MP4 آخر.","تم قص الفيديو إلى 5 ثوانٍ."],
-hi:["फ़ोटो","वीडियो","रखने के लिए 5 सेकंड तक का हिस्सा चुनने हेतु विंडो खिसकाएँ।","✂ 5 सेकंड तक काटें","वीडियो काटा जा रहा है…","20 MB तक का वीडियो चुनें। अंतिम क्लिप 2 MB या उससे कम होनी चाहिए।","इस डिवाइस पर वीडियो नहीं काटा जा सका। कोई दूसरा MP4 आज़माएँ।","वीडियो 5 सेकंड तक काट दिया गया है।"]
-};
-for(const [code,values] of Object.entries(videoWorkflowCopy))texts[code].push(...values);
-const addMoreTextIndex=texts.en.indexOf(addMoreCopy.en),videoGestureHintIndex=texts.en.indexOf(videoEditorCopy.en[0]),videoPlayIndex=texts.en.indexOf(videoEditorCopy.en[1]),videoPauseIndex=texts.en.indexOf(videoEditorCopy.en[2]);
-const [galleryPhotosIndex,galleryVideosIndex,videoTrimHintIndex,videoTrimActionIndex,videoTrimmingIndex,videoSourceSizeIndex,videoTrimErrorIndex,videoTrimDoneIndex]=videoWorkflowCopy.en.map(text=>texts.en.indexOf(text));
-const videoPrepareCopy={en:"Prepare video for upload",uk:"Підготувати відео до публікації",ru:"Подготовить видео к публикации",fr:"Préparer la vidéo pour la publication",de:"Video für den Upload vorbereiten",es:"Preparar vídeo para publicar",it:"Prepara il video per il caricamento",pt:"Preparar vídeo para publicação",nl:"Video voorbereiden voor upload",pl:"Przygotuj film do przesłania",cs:"Připravit video k nahrání",sk:"Pripraviť video na nahratie",hu:"Videó előkészítése feltöltéshez",ro:"Pregătește videoclipul pentru încărcare",bg:"Подготви видеото за качване",el:"Προετοιμασία βίντεο για μεταφόρτωση",sv:"Förbered videon för uppladdning",da:"Klargør video til upload",no:"Klargjør video for opplasting",fi:"Valmistele video latausta varten",tr:"Videoyu yükleme için hazırla",ar:"تجهيز الفيديو للرفع",hi:"वीडियो अपलोड के लिए तैयार करें"};
-for(const [code,value] of Object.entries(videoPrepareCopy))texts[code].push(value);
-const videoPrepareIndex=texts.en.indexOf(videoPrepareCopy.en);
-const videoReadyCopy={en:"The selected video is ready to upload.",uk:"Відео готове до публікації.",ru:"Видео готово к публикации.",fr:"La vidéo est prête à être publiée.",de:"Das Video ist zum Hochladen bereit.",es:"El vídeo está listo para publicarse.",it:"Il video è pronto per il caricamento.",pt:"O vídeo está pronto para publicação.",nl:"De video is klaar om te uploaden.",pl:"Film jest gotowy do przesłania.",cs:"Video je připraveno k nahrání.",sk:"Video je pripravené na nahratie.",hu:"A videó készen áll a feltöltésre.",ro:"Videoclipul este gata de încărcare.",bg:"Видеото е готово за качване.",el:"Το βίντεο είναι έτοιμο για μεταφόρτωση.",sv:"Videon är redo att laddas upp.",da:"Videoen er klar til upload.",no:"Videoen er klar til opplasting.",fi:"Video on valmis ladattavaksi.",tr:"Video yüklenmeye hazır.",ar:"الفيديو جاهز للرفع.",hi:"वीडियो अपलोड के लिए तैयार है।"};
-for(const [code,value] of Object.entries(videoReadyCopy))texts[code].push(value);
-const videoReadyIndex=texts.en.indexOf(videoReadyCopy.en);
-const videoLimitCopy={
-en:["Up to 10 photos or one MP4 video. Longer videos can be trimmed to 5 seconds; the final clip limit is 2 MB.","Choose up to 10 photos or one MP4 video. Video source: up to 20 MB; finished clip: up to 5 seconds and 2 MB."],
-uk:["До 10 фото або одне відео MP4. Довше відео можна обрізати до 5 секунд; готовий кліп — до 2 МБ.","Виберіть до 10 фото або одне відео MP4. Відео до 20 МБ; готовий кліп — до 5 секунд і 2 МБ."],
-ru:["До 10 фото или одно видео MP4. Длинное видео можно обрезать до 5 секунд; готовый ролик — до 2 МБ.","Выберите до 10 фото или одно видео MP4. Видео — до 20 МБ; готовый ролик — до 5 секунд и 2 МБ."],
-fr:["Jusqu’à 10 photos ou une vidéo MP4. Une vidéo plus longue peut être coupée à 5 secondes ; le clip final est limité à 2 Mo.","Choisissez jusqu’à 10 photos ou une vidéo MP4. Vidéo source : 20 Mo max ; clip final : 5 secondes et 2 Mo max."],
-de:["Bis zu 10 Fotos oder ein MP4-Video. Längere Videos lassen sich auf 5 Sekunden kürzen; der fertige Clip darf höchstens 2 MB groß sein.","Wähle bis zu 10 Fotos oder ein MP4-Video. Quelldatei bis 20 MB; fertiger Clip bis 5 Sekunden und 2 MB."],
-es:["Hasta 10 fotos o un vídeo MP4. Los vídeos más largos se pueden recortar a 5 segundos; el clip final no debe superar 2 MB.","Elige hasta 10 fotos o un vídeo MP4. Vídeo original: hasta 20 MB; clip final: hasta 5 segundos y 2 MB."],
-it:["Fino a 10 foto o un video MP4. I video più lunghi possono essere tagliati a 5 secondi; il clip finale deve essere di massimo 2 MB.","Scegli fino a 10 foto o un video MP4. Video originale fino a 20 MB; clip finale fino a 5 secondi e 2 MB."],
-pt:["Até 10 fotos ou um vídeo MP4. Vídeos mais longos podem ser cortados para 5 segundos; o clip final deve ter até 2 MB.","Escolhe até 10 fotos ou um vídeo MP4. Vídeo original até 20 MB; clip final até 5 segundos e 2 MB."],
-nl:["Maximaal 10 foto’s of één MP4-video. Langere video’s kunnen worden ingekort tot 5 seconden; de uiteindelijke clip mag maximaal 2 MB zijn.","Kies maximaal 10 foto’s of één MP4-video. Bronvideo tot 20 MB; eindclip tot 5 seconden en 2 MB."],
-pl:["Do 10 zdjęć lub jedno wideo MP4. Dłuższe filmy można przyciąć do 5 sekund; gotowy klip może mieć maksymalnie 2 MB.","Wybierz do 10 zdjęć lub jedno wideo MP4. Film źródłowy do 20 MB; gotowy klip do 5 sekund i 2 MB."],
-cs:["Až 10 fotek nebo jedno video MP4. Delší video lze zkrátit na 5 sekund; výsledný klip může mít nejvýše 2 MB.","Vyberte až 10 fotek nebo jedno video MP4. Zdrojové video do 20 MB; výsledný klip do 5 sekund a 2 MB."],
-sk:["Až 10 fotiek alebo jedno video MP4. Dlhšie video možno skrátiť na 5 sekúnd; výsledný klip môže mať najviac 2 MB.","Vyberte až 10 fotiek alebo jedno video MP4. Zdrojové video do 20 MB; výsledný klip do 5 sekúnd a 2 MB."],
-hu:["Legfeljebb 10 fotó vagy egy MP4-videó. A hosszabb videó 5 másodpercre vágható; a kész klip legfeljebb 2 MB lehet.","Válassz legfeljebb 10 fotót vagy egy MP4-videót. Forrásvideó legfeljebb 20 MB; kész klip legfeljebb 5 másodperc és 2 MB."],
-ro:["Până la 10 fotografii sau un videoclip MP4. Videoclipurile mai lungi pot fi decupate la 5 secunde; clipul final trebuie să aibă cel mult 2 MB.","Alege până la 10 fotografii sau un videoclip MP4. Sursa video până la 20 MB; clipul final până la 5 secunde și 2 MB."],
-bg:["До 10 снимки или едно MP4 видео. По-дългите видеа могат да се изрежат до 5 секунди; готовият клип трябва да е до 2 МБ.","Избери до 10 снимки или едно MP4 видео. Изходно видео до 20 МБ; готов клип до 5 секунди и 2 МБ."],
-el:["Έως 10 φωτογραφίες ή ένα βίντεο MP4. Τα μεγαλύτερα βίντεο μπορούν να περικοπούν στα 5 δευτερόλεπτα· το τελικό κλιπ έως 2 MB.","Επίλεξε έως 10 φωτογραφίες ή ένα βίντεο MP4. Αρχικό βίντεο έως 20 MB· τελικό κλιπ έως 5 δευτερόλεπτα και 2 MB."],
-sv:["Upp till 10 foton eller en MP4-video. Längre videor kan klippas till 5 sekunder; det färdiga klippet får vara högst 2 MB.","Välj upp till 10 foton eller en MP4-video. Originalvideo högst 20 MB; färdigt klipp högst 5 sekunder och 2 MB."],
-da:["Op til 10 fotos eller én MP4-video. Længere videoer kan klippes til 5 sekunder; det færdige klip må højst være 2 MB.","Vælg op til 10 fotos eller én MP4-video. Originalvideo højst 20 MB; færdigt klip højst 5 sekunder og 2 MB."],
-no:["Opptil 10 bilder eller én MP4-video. Lengre videoer kan klippes til 5 sekunder; den ferdige videoen må være maks 2 MB.","Velg opptil 10 bilder eller én MP4-video. Originalvideo opptil 20 MB; ferdig klipp opptil 5 sekunder og 2 MB."],
-fi:["Enintään 10 kuvaa tai yksi MP4-video. Pidemmän videon voi leikata 5 sekuntiin; valmiin leikkeen koko saa olla enintään 2 Mt.","Valitse enintään 10 kuvaa tai yksi MP4-video. Alkuperäinen video enintään 20 Mt; valmis leike enintään 5 sekuntia ja 2 Mt."],
-tr:["En fazla 10 fotoğraf veya bir MP4 video. Uzun videolar 5 saniyeye kırpılabilir; hazır klip en fazla 2 MB olmalıdır.","En fazla 10 fotoğraf veya bir MP4 video seçin. Kaynak video 20 MB; hazır klip 5 saniye ve 2 MB ile sınırlıdır."],
-ar:["حتى 10 صور أو فيديو MP4 واحد. يمكن قص الفيديو الأطول إلى 5 ثوانٍ؛ الحد الأقصى للمقطع النهائي 2 MB.","اختر حتى 10 صور أو فيديو MP4 واحداً. الفيديو الأصلي حتى 20 MB؛ المقطع النهائي حتى 5 ثوانٍ و2 MB."],
-hi:["10 फ़ोटो तक या एक MP4 वीडियो। लंबे वीडियो को 5 सेकंड तक काटा जा सकता है; अंतिम क्लिप अधिकतम 2 MB की होगी।","10 फ़ोटो तक या एक MP4 वीडियो चुनें। मूल वीडियो 20 MB तक; अंतिम क्लिप 5 सेकंड और 2 MB तक।"]
-};
-for(const [code,values] of Object.entries(videoLimitCopy))texts[code][19]=values[0];
 for(const [code,copy] of Object.entries(photoUploadCopy))texts[code][11]=copy.rule;
 window.PDPhotoTexts=texts;
 const aliases={ua:'uk',cz:'cs',gr:'el',se:'sv',dk:'da'};
@@ -109,8 +47,8 @@ const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className
 const label=(node,i)=>{node.dataset.pcText=i;return node;};
 const button=(i,fn,cls='pc-button')=>{const b=label(el('button',cls),i);b.type='button';b.onclick=fn;return b;};
 const safeURL=s=>{try{const u=new URL(s,location.origin);return u.protocol==='https:'||u.origin===location.origin?u.href:'';}catch{return '';}};
-let root,grid,title,note,more,back,issueCard,uploadDialog,viewer,preview,consent,publish,file,camera,videoCamera,videoFile,files,galleryChoices,uploadStatus,addMoreButton,myDialog,myList;
-let mode='community',issue=null,rows=[],offset=0,busy=false,hasMore=false,revision=0,selected=[],sending=false,choosing=false,trimming=false,statusKey=null,choiceRevision=0,mediaToolkitPromise=null;
+let root,grid,title,note,more,back,issueCard,uploadDialog,viewer,preview,consent,publish,file,camera,videoCamera,files,uploadStatus,addMoreButton,myDialog,myList;
+let mode='community',issue=null,rows=[],offset=0,busy=false,hasMore=false,revision=0,selected=[],sending=false,choosing=false,statusKey=null,choiceRevision=0;
 const update=()=>{
  if(!root)return;
  grid.classList.toggle('pc-issues',mode==='issues');
@@ -122,18 +60,13 @@ const update=()=>{
  if(note.dataset.pcMessage)note.textContent=t(Number(note.dataset.pcMessage));
  uploadStatus.textContent=statusKey===null?'':t(statusKey);
  uploadStatus.classList.toggle('pc-done',statusKey===13);
- addMoreButton.hidden=statusKey!==13;addMoreButton.disabled=sending||choosing||trimming;
- publish.disabled=sending||choosing||trimming||!selected.length||selected.some(item=>item.type==='video'&&item.sourceDuration>5&&!item.clipBlob)||!consent.checked;
+ addMoreButton.hidden=statusKey!==13;addMoreButton.disabled=sending||choosing;
+ publish.disabled=sending||choosing||!selected.length||!consent.checked;
  publish.textContent=t(sending?25:24);
- file.setAttribute('aria-label',t(galleryPhotosIndex));videoFile.setAttribute('aria-label',t(galleryVideosIndex));files.setAttribute('aria-label',t(22));camera.setAttribute('aria-label',t(8));videoCamera.setAttribute('aria-label',t(20));
- preview.querySelectorAll('.pc-remove-preview').forEach(b=>{b.textContent=t(23);b.disabled=sending||trimming;});
- preview.querySelectorAll('.pc-gesture-hint').forEach(n=>n.textContent=t(videoGestureHintIndex));
- preview.querySelectorAll('.pc-crop-stage').forEach(n=>n.setAttribute('aria-label',t(videoGestureHintIndex)));
- preview.querySelectorAll('.pc-video-timeline').forEach(n=>n.setAttribute('aria-label',t(videoGestureHintIndex)));
- preview.querySelectorAll('.pc-video-toggle').forEach(n=>n.setAttribute('aria-label',t(Number(n.dataset.pcText)||videoPlayIndex)));
- preview.querySelectorAll('.pc-trim-start').forEach(n=>n.disabled=sending||trimming);
- preview.querySelectorAll('.pc-trim-action').forEach(n=>{n.disabled=sending||trimming;n.textContent=t(Number(n.dataset.pcText??videoTrimActionIndex));});
- if(galleryChoices)galleryChoices.querySelectorAll('button').forEach(n=>n.disabled=sending||choosing||trimming);
+ file.setAttribute('aria-label',t(21));files.setAttribute('aria-label',t(22));camera.setAttribute('aria-label',t(8));videoCamera.setAttribute('aria-label',t(20));
+ preview.querySelectorAll('button').forEach(b=>{b.textContent=t(23);b.disabled=sending;});
+ preview.querySelectorAll('.pc-gesture-hint').forEach(n=>n.textContent=t(46));
+ preview.querySelectorAll('.pc-crop-stage').forEach(n=>n.setAttribute('aria-label',t(46)));
  uploadDialog?.querySelector('.pc-close')?.setAttribute('aria-label',t(5));
  renderReceipts();
  viewer.setAttribute('aria-label',t(3));uploadDialog.setAttribute('aria-label',t(0));myDialog.setAttribute('aria-label',t(26));root.querySelector('.pc-banner .pc-button')?.setAttribute('aria-label',t(0));
@@ -143,10 +76,9 @@ const update=()=>{
 const message=i=>{note.dataset.pcMessage=i;note.textContent=t(i);};
 async function api(params){const r=await fetch('/api/photos-community?'+new URLSearchParams(params),{cache:'no-store'});if(!r.ok)throw Error();return r.json();}
 function photo(src){const image=el('img');image.src=safeURL(src);image.alt=t(3);image.loading='lazy';image.decoding='async';return image;}
-function getVideoEdit(value){try{const hash=new URL(value,location.origin).hash,match=hash.match(/^#pdv1=([0-9.,-]+)$/);if(!match)return null;const a=match[1].split(',').map(Number);if(a.length!==5||a.some(x=>!Number.isFinite(x)))return null;const [scale,rotation,x,y,time]=a;if(scale<.45||scale>4||Math.abs(rotation)>12.57||Math.abs(x)>1.5||Math.abs(y)>1.5||time<0||time>5)return null;return {scale,rotation,x,y,time};}catch{return null;}}
-function mediaNode(row,controls=true){if(row.media_type!=='video')return photo(row.image_url);const stage=el('div','pc-video-stage'),v=el('video'),edit=getVideoEdit(row.image_url);v.src=safeURL(row.image_url);v.controls=controls;v.playsInline=true;v.preload='metadata';v.setAttribute('aria-label',t(3));if(edit){v.style.transform=`translate3d(${(edit.x*100).toFixed(2)}%,${(edit.y*100).toFixed(2)}%,0) scale(${edit.scale}) rotate(${edit.rotation}rad)`;v.addEventListener('loadedmetadata',()=>{v.currentTime=Math.min(edit.time,Math.max(0,v.duration-.05));v.pause();},{once:true});}stage.append(v);return stage;}
+function mediaNode(row){if(row.media_type!=='video')return photo(row.image_url);const v=el('video');v.src=safeURL(row.image_url);v.controls=true;v.playsInline=true;v.preload='metadata';v.setAttribute('aria-label',t(3));return v;}
 function openPhoto(row){viewer.replaceChildren();viewer.append(button(5,()=>viewer.close()),mediaNode(row));viewer.showModal();}
-function appendPhotos(items){const seen=new Set(rows.map(p=>p.id));for(const row of items){if(seen.has(row.id)||!safeURL(row.image_url))continue;seen.add(row.id);rows.push(row);const b=el('button',row.media_type==='video'?'pc-tile pc-video-tile':'pc-tile');b.type='button';if(row.media_type==='video')b.append(mediaNode(row,false));else b.append(photo(row.image_url));b.onclick=()=>openPhoto(row);grid.append(b);}}
+function appendPhotos(items){const seen=new Set(rows.map(p=>p.id));for(const row of items){if(seen.has(row.id)||!safeURL(row.image_url))continue;seen.add(row.id);rows.push(row);const b=el('button','pc-tile');b.type='button';if(row.media_type==='video'){const tile=el('div','pc-tile');tile.append(mediaNode(row));grid.append(tile);}else{b.append(photo(row.image_url));b.onclick=()=>openPhoto(row);grid.append(b);}}}
 async function load(reset=true){
  const rev=reset?++revision:revision;
  if(reset){rows=[];offset=0;grid.replaceChildren();hasMore=false;}
@@ -243,94 +175,38 @@ function installCropGestures(stage,node,item){
  stage.addEventListener('pointerup',()=>{gesture=null;});
  stage.addEventListener('pointercancel',()=>{gesture=null;});
 }
-function getVideoToolkit(){if(!mediaToolkitPromise)mediaToolkitPromise=import('https://esm.sh/mediabunny@1.66.6');return mediaToolkitPromise;}
-function waitForMedia(node,event,timeout=15000){return new Promise((resolve,reject)=>{const timer=setTimeout(()=>finish(Error('media_timeout')),timeout);const finish=error=>{clearTimeout(timer);node.removeEventListener(event,onEvent);node.removeEventListener('error',onError);error?reject(error):resolve();};const onEvent=()=>finish();const onError=()=>finish(Error('media_error'));node.addEventListener(event,onEvent,{once:true});node.addEventListener('error',onError,{once:true});});}
-async function renderFilmstrip(item,strip){
- try{
-  const source=document.createElement('video');source.muted=true;source.playsInline=true;source.preload='metadata';const loaded=waitForMedia(source,'loadedmetadata');source.src=item.originalURL;
-  if(source.readyState<1)await loaded;
-  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');canvas.width=96;canvas.height=64;if(!ctx)return;
-  const count=10,duration=item.sourceDuration;
-  for(let i=0;i<count;i++){
-   const time=Math.max(0,Math.min(duration-.08,(duration*(i+.5)/count)));const seeked=waitForMedia(source,'seeked',5000);source.currentTime=time;await seeked;
-   if(!strip.isConnected)return;ctx.fillStyle='#111';ctx.fillRect(0,0,canvas.width,canvas.height);try{ctx.drawImage(source,0,0,canvas.width,canvas.height);}catch{}
-   const thumb=el('img','pc-film-frame');thumb.alt='';thumb.src=canvas.toDataURL('image/jpeg',.45);strip.append(thumb);
-  }
-  updateFilmWindow(strip,item);
- }catch{if(strip.isConnected)strip.hidden=true;}
-}
-function updateFilmWindow(strip,item){const duration=Math.max(1,item.sourceDuration||1),maxStart=Math.max(.01,duration-5);strip.style.setProperty('--clip-left',`${Math.max(0,Math.min(100,(item.trimStart||0)/duration*100))}%`);strip.style.setProperty('--clip-width',`${Math.min(100,5/duration*100)}%`);strip.dataset.maxStart=String(maxStart);}
-async function trimVideo(item,trimButton){
- if(trimming||sending||!item.sourceFile||(item.sourceDuration<=5&&item.sourceFile.size<=2000000))return;
- trimming=true;statusKey=videoTrimmingIndex;update();
- try{
-  const lib=await getVideoToolkit();
-  const convert=async width=>{
-   const input=new lib.Input({formats:lib.ALL_FORMATS,source:new lib.BlobSource(item.sourceFile)}),output=new lib.Output({format:new lib.Mp4OutputFormat(),target:new lib.BufferTarget()});
-   const options={input,output,trim:{start:item.trimStart,end:Math.min(item.sourceDuration,item.trimStart+5)},copy:false,video:{width,quality:new lib.Quality('low'),frameRate:24},audio:{quality:new lib.Quality('low')}};
-   const conversion=await lib.Conversion.init(options);if(!conversion.isValid)throw Error('not_convertible');await conversion.execute();const buffer=output.target.buffer;input.dispose?.();output.dispose?.();return buffer;
-  };
-  let buffer=await convert(720);if(!buffer||buffer.byteLength<100)throw Error('empty_clip');if(buffer.byteLength>2000000)buffer=await convert(480);if(!buffer||buffer.byteLength>2000000)throw Error('clip_too_large');
-  if(item.clipURL)URL.revokeObjectURL(item.clipURL);item.clipBlob=new Blob([buffer],{type:'video/mp4'});item.clipURL=URL.createObjectURL(item.clipBlob);item.duration=Math.min(5,item.sourceDuration-item.trimStart);item.posterTime=0;statusKey=videoReadyIndex;drawSelection();
- }catch(error){console.error('photo-video-trim',error);statusKey=videoTrimErrorIndex;}
- finally{trimming=false;uploadStatus.textContent=statusKey===null?'':t(statusKey);update();}
-}
 function drawSelection(){
  preview.replaceChildren();
  for(let index=0;index<selected.length;index++){
   const item=selected[index],card=el('div','pc-preview-card');
   if(item.type==='video'){
-   item.scale=item.scale||1;item.rotation=item.rotation||0;item.offsetX=item.offsetX||0;item.offsetY=item.offsetY||0;item.posterTime=item.posterTime||0;item.trimStart=item.trimStart||0;
-   const stage=el('div','pc-crop-stage pc-video-edit-stage'),video=el('video');stage.setAttribute('aria-label',t(videoGestureHintIndex));stage.tabIndex=0;video.src=item.clipURL||item.originalURL;video.controls=false;video.playsInline=true;video.preload='metadata';video.muted=true;stage.append(video);installCropGestures(stage,video,item);applyCropTransform(item,video);
-   const controls=el('div','pc-video-controls'),toggle=button(videoPlayIndex,()=>{if(video.paused){video.play().catch(()=>{});}else video.pause();},'pc-button pc-video-toggle');
-   video.addEventListener('play',()=>{toggle.dataset.pcText=String(videoPauseIndex);toggle.textContent=t(videoPauseIndex);});video.addEventListener('pause',()=>{toggle.dataset.pcText=String(videoPlayIndex);toggle.textContent=t(videoPlayIndex);});
-   if(item.sourceDuration>5){
-    const strip=el('div','pc-filmstrip');strip.setAttribute('aria-hidden','true');const range=el('input','pc-video-timeline pc-trim-start');range.type='range';range.min='0';range.max=String(Math.max(.01,item.sourceDuration-5));range.step='0.05';range.value=String(Math.min(item.trimStart,Number(range.max)));range.setAttribute('aria-label',t(videoTrimHintIndex));
-    const rangeReadout=el('small','pc-video-time');const syncRange=()=>{const start=Number(range.value),end=Math.min(item.sourceDuration,start+5);rangeReadout.textContent=`${start.toFixed(1)}–${end.toFixed(1)} / ${item.sourceDuration.toFixed(1)} s`;updateFilmWindow(strip,item);};syncRange();
-    range.addEventListener('input',()=>{video.pause();item.trimStart=Number(range.value);item.posterTime=0;if(item.clipURL){URL.revokeObjectURL(item.clipURL);item.clipURL=null;item.clipBlob=null;item.duration=item.sourceDuration;video.src=item.originalURL;video.addEventListener('loadedmetadata',()=>{video.currentTime=item.trimStart;},{once:true});video.load();statusKey=null;uploadStatus.textContent='';}else if(video.readyState>=1)video.currentTime=item.trimStart;syncRange();update();});
-    let draggingFilm=false;const chooseFilmStart=event=>{const box=strip.getBoundingClientRect(),ratio=Math.max(0,Math.min(1,(event.clientX-box.left)/box.width)),max=Number(range.max);range.value=String(Math.max(0,Math.min(max,ratio*item.sourceDuration-2.5)));range.dispatchEvent(new Event('input',{bubbles:true}));};strip.addEventListener('pointerdown',event=>{draggingFilm=true;strip.setPointerCapture(event.pointerId);chooseFilmStart(event);event.preventDefault();});strip.addEventListener('pointermove',event=>{if(draggingFilm)chooseFilmStart(event);});strip.addEventListener('pointerup',()=>{draggingFilm=false;});strip.addEventListener('pointercancel',()=>{draggingFilm=false;});
-    video.addEventListener('loadedmetadata',()=>{if(!item.clipBlob)video.currentTime=item.trimStart;},{once:true});video.addEventListener('timeupdate',()=>{if(!video.paused&&!item.clipBlob&&video.currentTime>=item.trimStart+5){video.pause();video.currentTime=item.trimStart;}});
-    const cutter=button(videoTrimActionIndex,()=>trimVideo(item,cutter),'pc-button pc-trim-action');const hint=label(el('p','pc-video-hint'),videoTrimHintIndex);card.append(stage,label(el('p','pc-gesture-hint'),videoGestureHintIndex),hint,strip,range,rangeReadout,cutter);
-    if(item.clipBlob)card.append(label(el('p','pc-video-trimmed'),videoTrimDoneIndex));renderFilmstrip(item,strip);
-   }else{
-    const timeline=el('input','pc-video-timeline');timeline.type='range';timeline.min='0';timeline.max=String(Math.min(5,item.duration||5));timeline.step='0.05';timeline.value=String(item.posterTime);timeline.setAttribute('aria-label',t(videoGestureHintIndex));
-    const readout=el('small','pc-video-time');const syncTime=()=>{const duration=Math.min(5,Number(video.duration)||item.duration||5);item.posterTime=Math.min(Number(video.currentTime)||0,duration);timeline.max=String(duration);timeline.value=String(item.posterTime);readout.textContent=`${item.posterTime.toFixed(1)} / ${duration.toFixed(1)} s`;};
-    video.addEventListener('loadedmetadata',()=>{timeline.max=String(Math.min(5,video.duration||item.duration||5));video.currentTime=Math.min(item.posterTime,Math.max(0,Number(timeline.max)-.05));syncTime();},{once:true});video.addEventListener('timeupdate',syncTime);timeline.addEventListener('input',()=>{video.pause();item.posterTime=Number(timeline.value);video.currentTime=item.posterTime;syncTime();});
-    card.append(stage,label(el('p','pc-gesture-hint'),videoGestureHintIndex),label(el('p','pc-video-hint'),videoGestureHintIndex),controls,timeline,readout);
-    if(item.sourceFile.size>2000000&&!item.clipBlob){const prepare=button(videoPrepareIndex,()=>trimVideo(item,prepare),'pc-button pc-trim-action');card.append(prepare);}
-   }
-   if(item.sourceDuration>5){const controlsSpacer=el('div','pc-video-controls');controlsSpacer.append(toggle);card.insertBefore(controlsSpacer,card.children[item.clipBlob?7:3]);}
-   else controls.append(toggle);
+   const video=el('video');video.src=item.data;video.controls=true;video.playsInline=true;video.preload='metadata';
+   card.append(video);
   }else{
-   const stage=el('div','pc-crop-stage'),image=el('img');stage.setAttribute('aria-label',t(videoGestureHintIndex));stage.tabIndex=0;
+   const stage=el('div','pc-crop-stage'),image=el('img');
+   stage.setAttribute('aria-label',t(46));stage.tabIndex=0;
    image.src=item.data;image.alt=t(7);image.draggable=false;item.scale=item.scale||1;item.rotation=item.rotation||0;item.offsetX=item.offsetX||0;item.offsetY=item.offsetY||0;
-   stage.append(image);installCropGestures(stage,image,item);applyCropTransform(item,image);card.append(stage,label(el('p','pc-gesture-hint'),videoGestureHintIndex));
+   stage.append(image);installCropGestures(stage,image,item);applyCropTransform(item,image);
+   card.append(stage,label(el('p','pc-gesture-hint'),46));
   }
-  card.append(button(23,()=>{if(sending||trimming)return;const removed=selected.splice(index,1)[0];if(removed?.originalURL)URL.revokeObjectURL(removed.originalURL);if(removed?.clipURL)URL.revokeObjectURL(removed.clipURL);attemptToken=null;drawSelection();update();},'pc-button pc-remove-preview'));
+  card.append(button(23,()=>{if(sending)return;selected.splice(index,1);attemptToken=null;drawSelection();update();}));
   preview.append(card);
  }
 }
 const readData=file=>new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file);});
-async function openFilesPicker(){
- if(sending||choosing||trimming)return;
- if(typeof window.showOpenFilePicker!=='function'){files.accept='*/*';files.click();return;}
- try{
-  const handles=await window.showOpenFilePicker({multiple:true,types:[{description:'Photos and MP4 videos',accept:{'image/jpeg':['.jpg','.jpeg'],'image/png':['.png'],'image/webp':['.webp'],'image/gif':['.gif'],'image/avif':['.avif'],'image/heic':['.heic'],'image/heif':['.heif'],'image/bmp':['.bmp'],'image/tiff':['.tif','.tiff'],'video/mp4':['.mp4']}}]});
-  const chosen=await Promise.all(handles.map(handle=>handle.getFile()));await choose(chosen);
- }catch(error){if(error?.name==='AbortError')return;console.warn('photo-file-picker',error);files.accept='*/*';files.click();}
-}
 async function choose(input){
- const isFileList=Array.isArray(input)===false,chosen=isFileList?Array.from(input.files||[]):input;if(isFileList)input.value='';if(!chosen.length||sending||choosing)return;const choice=++choiceRevision;choosing=true;update();
+ const chosen=Array.from(input.files||[]);input.value='';if(!chosen.length||sending||choosing)return;const choice=++choiceRevision;choosing=true;update();
  statusKey=null;const prepared=[];let objectURL;
  try{
   if(chosen.length+selected.length>10)throw Error();
   for(const chosenFile of chosen){
    const isVideo=chosenFile.type.startsWith('video/')||/\.mp4$/i.test(chosenFile.name);
    if(isVideo){
-    const videoMime=String(chosenFile.type||'').toLowerCase().split(';')[0];if(selected.length||chosen.length!==1||chosenFile.size>20000000||(videoMime&&!['video/mp4','application/mp4','application/octet-stream'].includes(videoMime)&&! /\.mp4$/i.test(chosenFile.name)))throw Error();
-    objectURL=URL.createObjectURL(chosenFile);const v=document.createElement('video');v.preload='metadata';const loaded=waitForMedia(v,'loadedmetadata');v.src=objectURL;await loaded;
-    if(!Number.isFinite(v.duration)||v.duration<=0)throw Error();
-    prepared.push({type:'video',sourceFile:chosenFile,originalURL:objectURL,sourceDuration:v.duration,duration:v.duration,trimStart:0,posterTime:0,scale:1,rotation:0,offsetX:0,offsetY:0});objectURL=null;
+    if(selected.length||chosen.length!==1||chosenFile.size>2000000||!['video/mp4',''].includes(chosenFile.type))throw Error();
+    objectURL=URL.createObjectURL(chosenFile);const v=document.createElement('video');v.preload='metadata';v.src=objectURL;
+    await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error()),15000);v.onloadedmetadata=()=>{clearTimeout(timer);resolve();};v.onerror=()=>{clearTimeout(timer);reject(Error());};});
+    if(!Number.isFinite(v.duration)||v.duration<=0||v.duration>5)throw Error();
+    const raw=await readData(chosenFile);prepared.push({type:'video',data:'data:video/mp4;base64,'+raw.split(',')[1]});
    }else{
     if(selected.some(x=>x.type==='video')||chosenFile.size>20000000||!chosenFile.type.startsWith('image/'))throw Error();
     objectURL=URL.createObjectURL(chosenFile);const image=new Image();image.src=objectURL;await image.decode();
@@ -344,10 +220,10 @@ async function choose(input){
    if(objectURL){URL.revokeObjectURL(objectURL);objectURL=null;}
   }
   if(choice!==choiceRevision)return;selected.push(...prepared);attemptToken=null;drawSelection();
-  }catch{if(choice===choiceRevision)statusKey=videoSourceSizeIndex;}finally{choosing=false;if(objectURL)URL.revokeObjectURL(objectURL);uploadStatus.textContent=statusKey===null?'':t(statusKey);update();}
+ }catch{if(choice===choiceRevision)statusKey=41;}finally{choosing=false;if(objectURL)URL.revokeObjectURL(objectURL);uploadStatus.textContent=statusKey===null?'':t(statusKey);update();}
 }
 async function preparePhoto(item){
- if(item.type==='video'){if((item.sourceDuration>5||item.sourceFile.size>2000000)&&!item.clipBlob)throw Error('video_processing_required');const source=item.clipBlob||item.sourceFile,raw=await readData(source),stageWidth=item.stageWidth||1,stageHeight=item.stageHeight||1;return {type:'video',data:'data:video/mp4;base64,'+String(raw).split(',')[1],videoEdit:{scale:item.scale||1,rotation:item.rotation||0,x:Math.max(-1.5,Math.min(1.5,(item.offsetX||0)/stageWidth)),y:Math.max(-1.5,Math.min(1.5,(item.offsetY||0)/stageHeight)),time:Math.max(0,Math.min(5,Number(item.posterTime)||0))}};}
+ if(item.type!=='image')return {type:item.type,data:item.data};
  const image=new Image();image.src=item.data;await image.decode();
  const stageWidth=item.stageWidth||1200,stageHeight=item.stageHeight||1500;
  for(const width of [1200,1000,850,700]){
@@ -368,22 +244,22 @@ async function preparePhoto(item){
 }
 async function submit(){
  if(sending||choosing||!selected.length||!consent.checked)return;
- sending=true;statusKey=25;[file,camera,videoCamera,videoFile,files].forEach(n=>n.disabled=true);update();
+ sending=true;statusKey=25;[file,camera,videoCamera,files].forEach(n=>n.disabled=true);update();
  try{
   if(!attemptToken){const bytes=crypto.getRandomValues(new Uint8Array(32));attemptToken=Array.from(bytes,x=>x.toString(16).padStart(2,'0')).join('');}
   // Save before sending: a lost response must not lose access to a received upload.
   if(!receipts.some(x=>x.token===attemptToken)){receipts.unshift({token:attemptToken,date:new Date().toISOString()});receipts=receipts.slice(0,20);saveReceipts();}
   const media=await Promise.all(selected.map(preparePhoto));
   const r=await fetch('/api/photos-upload',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({media,receipt:attemptToken,consent:true,consentVersion:'photos-2026-10-16'}),signal:AbortSignal.timeout(90000)});
-  const data=await r.json();if(!r.ok){statusKey={photo_not_allowed:28,duplicate:42,daily_limit:43,invalid_video:videoSourceSizeIndex,invalid_image:videoSourceSizeIndex,invalid_media:videoSourceSizeIndex}[data.error]||15;
+  const data=await r.json();if(!r.ok){statusKey={photo_not_allowed:28,duplicate:42,daily_limit:43,invalid_video:41,invalid_image:41,invalid_media:41}[data.error]||15;
    if(r.status>=400&&r.status<500){receipts=receipts.filter(x=>x.token!==attemptToken);saveReceipts();attemptToken=null;}
    return;
   }
   if(!['pending','approved'].includes(data.status))throw Error();
-  statusKey=data.status==='approved'?13:14;selected.forEach(item=>{if(item.originalURL)URL.revokeObjectURL(item.originalURL);if(item.clipURL)URL.revokeObjectURL(item.clipURL);});selected=[];attemptToken=null;consent.checked=false;drawSelection();
+  statusKey=data.status==='approved'?13:14;selected=[];attemptToken=null;consent.checked=false;drawSelection();
   if(data.status==='approved')await load();
   await checkReceipts();
- }catch{statusKey=15;}finally{sending=false;[file,camera,videoCamera,videoFile,files].forEach(n=>n.disabled=false);update();}
+ }catch{statusKey=15;}finally{sending=false;[file,camera,videoCamera,files].forEach(n=>n.disabled=false);update();}
 }
 function listen(){
  if(!window.speechSynthesis)return;window.speechSynthesis.cancel();
@@ -420,14 +296,12 @@ body.pc-ready > .hero,body.pc-ready > .section{display:none!important}
 dialog.pc-dialog{border:1px solid #b99b55;border-radius:14px;width:min(94vw,700px);max-height:90dvh;overflow:auto;padding:20px;background:#f4f0e5;color:#111}
 dialog.pc-dialog::backdrop{background:#000b}
 dialog.pc-dialog img,dialog.pc-dialog video{display:block;max-width:100%;max-height:24dvh;object-fit:contain;margin:14px auto}
-dialog.pc-dialog .pc-video-stage video{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover;margin:0}
-dialog.pc-dialog.pc-viewer .pc-video-stage{width:min(100%,70dvh);max-height:75dvh;aspect-ratio:4/5;margin:10px auto}
 dialog.pc-dialog p,dialog.pc-dialog label{font:16px/1.5 Arial,sans-serif}
 dialog.pc-dialog h2{font:32px/1.2 Georgia,serif;margin:18px 0}
 .pc-consent{display:flex;align-items:flex-start;gap:10px;margin:18px 0}.pc-consent input{width:22px;height:22px;flex-shrink:0;accent-color:#d51428}
 .pc-upload{position:sticky;bottom:0;box-shadow:0 0 0 8px #f4f0e5;background:#d51428;border-color:#d51428;width:100%}.pc-status{min-height:24px}
 .pc-button:focus-visible,.pc-tile:focus-visible,.pc-magazine:focus-visible,.pc-issue:focus-visible{outline:3px solid #0783ff;outline-offset:3px}
-.pc-video-stage{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:#111;border-radius:8px}.pc-video-stage video{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;margin:0;transform-origin:center}.pc-video-tile{cursor:pointer}.pc-video-edit-stage video{pointer-events:none}.pc-video-controls{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin:8px 0}.pc-video-controls .pc-video-toggle{min-height:38px;padding:7px 12px;font-size:13px}.pc-video-timeline{width:100%;accent-color:#68d91c}.pc-video-time{color:#777165;font:12px/1.3 Arial,sans-serif;white-space:nowrap}.pc-video-hint{margin:8px 0;color:#777165;font:12px/1.4 Arial,sans-serif;text-align:center}.pc-filmstrip{position:relative;display:flex;width:100%;height:64px;overflow:hidden;border-radius:8px;background:#171717;isolation:isolate;touch-action:none;cursor:ew-resize}.pc-film-frame{display:block;flex:1 1 10%;width:10%;min-width:0;height:100%;object-fit:cover;margin:0!important}.pc-filmstrip:after{content:"";position:absolute;z-index:2;top:0;bottom:0;left:var(--clip-left,0%);width:var(--clip-width,50%);border:2px solid #d2ad50;box-shadow:0 0 0 999px #0008;pointer-events:none}.pc-trim-start{display:block;height:32px;margin:4px 0}.pc-trim-action{width:100%;min-height:44px;border:0!important;border-radius:12px!important;background:#c9152d!important;color:#fff!important;font-weight:700}.pc-trim-action:disabled{opacity:.55}.pc-video-trimmed{margin:8px 0;color:#278515;font:700 13px/1.4 Arial,sans-serif}.pc-gallery-choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0 2px;padding:10px;border:1px solid #e0d5bf;border-radius:14px;background:#f1ecdf}.pc-gallery-choices[hidden]{display:none}.pc-gallery-choice{min-height:46px;border:1px solid #d3c7ad!important;border-radius:11px!important;background:#fff!important;color:#463d2f!important;font-weight:700}.pc-previews{display:flex;gap:10px;flex-wrap:wrap}.pc-previews{display:flex;gap:10px;flex-wrap:wrap}.pc-preview-card{width:calc(50% - 5px);border:1px solid #d6cab1;border-radius:12px;padding:8px}.pc-preview-card img,.pc-preview-card video{width:100%;height:140px;object-fit:contain;margin:0 0 8px!important}.pc-preview-card button{min-height:40px;padding:8px 12px;width:100%}.pc-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pc-picks .pc-button{font-size:14px;padding:12px 8px}.pc-receipt{border-bottom:1px solid #d6cab1;padding:12px 0}.pc-receipt p{margin:6px 0}dialog.pc-dialog.pc-viewer img,dialog.pc-dialog.pc-viewer video{max-height:75dvh;width:100%;margin:10px auto}.pc-banner .pc-button{font-size:28px;min-width:56px;padding:8px 18px}.pc-consent{font-size:14px!important}dialog.pc-dialog h2{font-size:28px;margin:12px 0}dialog.pc-dialog{padding:16px}dialog.pc-dialog p{font-size:14px;line-height:1.45}.pc-note:empty{display:none}.pc-review-notice{padding:14px;margin:12px 0;border:1px solid #c60d25;border-radius:10px;background:#fff0f0;font:15px/1.45 Arial,sans-serif}
+.pc-tile video{display:block;width:100%;max-height:450px;background:#111}.pc-previews{display:flex;gap:10px;flex-wrap:wrap}.pc-preview-card{width:calc(50% - 5px);border:1px solid #d6cab1;border-radius:12px;padding:8px}.pc-preview-card img,.pc-preview-card video{width:100%;height:140px;object-fit:contain;margin:0 0 8px!important}.pc-preview-card button{min-height:40px;padding:8px 12px;width:100%}.pc-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pc-picks .pc-button{font-size:14px;padding:12px 8px}.pc-receipt{border-bottom:1px solid #d6cab1;padding:12px 0}.pc-receipt p{margin:6px 0}dialog.pc-dialog.pc-viewer img,dialog.pc-dialog.pc-viewer video{max-height:75dvh;width:100%;margin:10px auto}.pc-banner .pc-button{font-size:28px;min-width:56px;padding:8px 18px}.pc-consent{font-size:14px!important}dialog.pc-dialog h2{font-size:28px;margin:12px 0}dialog.pc-dialog{padding:16px}dialog.pc-dialog p{font-size:14px;line-height:1.45}.pc-note:empty{display:none}.pc-review-notice{padding:14px;margin:12px 0;border:1px solid #c60d25;border-radius:10px;background:#fff0f0;font:15px/1.45 Arial,sans-serif}
 @media(min-width:760px){.pc-grid{columns:3}#pcPhotos{padding:20px}}
 @media(min-width:1100px){.pc-grid{columns:4}}
 dialog.pc-upload-dialog{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0;width:min(92vw,640px);max-height:88dvh;overflow:auto;padding:0 24px 22px;border:1px solid #c9b578;border-radius:24px;background:#f7f3e9;color:#191714;box-shadow:0 24px 80px #0007}
@@ -442,7 +316,7 @@ dialog.pc-upload-dialog .pc-picks .pc-button:hover{border-color:#b28a36;backgrou
 dialog.pc-upload-dialog .pc-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
 dialog.pc-upload-dialog .pc-preview-card{width:auto;min-width:0;padding:10px;border:1px solid #ded5c5;border-radius:16px;background:#fff;box-shadow:0 4px 16px #3026140a}
 dialog.pc-upload-dialog .pc-crop-stage{position:relative;overflow:hidden;width:100%;aspect-ratio:4/5;border-radius:10px;background:#ede8dc;touch-action:none;user-select:none}
-dialog.pc-upload-dialog .pc-crop-stage img,dialog.pc-upload-dialog .pc-crop-stage video{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;margin:0;transform-origin:center;touch-action:none;pointer-events:none}
+dialog.pc-upload-dialog .pc-crop-stage img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;margin:0;transform-origin:center;touch-action:none;pointer-events:none}
 dialog.pc-upload-dialog .pc-gesture-hint{margin:8px 0 10px;color:#777165;font:12px/1.4 Arial,sans-serif;text-align:center}
 dialog.pc-upload-dialog .pc-preview-card video{height:auto;max-height:240px;object-fit:contain;margin:0 0 8px}
 dialog.pc-upload-dialog .pc-preview-card>button{min-height:40px;border:1px solid #ddd3c0;border-radius:10px;background:#f7f3e9;color:#4b4131;font-size:14px}
@@ -459,9 +333,7 @@ dialog.pc-upload-dialog .pc-status:empty{display:none}
  dialog.pc-upload-dialog{inset:auto 0 0;transform:none;width:100vw;max-width:none;max-height:92dvh;padding:0 18px calc(18px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;border-bottom:0}
  dialog.pc-upload-dialog .pc-upload-head{padding-top:14px}
  dialog.pc-upload-dialog .pc-preview-card{padding:7px}
- dialog.pc-upload-dialog .pc-gesture-hint,dialog.pc-upload-dialog .pc-video-hint{font-size:11px}
- dialog.pc-upload-dialog .pc-video-controls{grid-template-columns:auto 1fr;gap:6px}
- dialog.pc-upload-dialog .pc-video-time{grid-column:2;text-align:end}
+ dialog.pc-upload-dialog .pc-gesture-hint{font-size:11px}
 }
 `;
  document.head.append(style);root=el('main');root.id='pcPhotos';
@@ -476,15 +348,13 @@ dialog.pc-upload-dialog .pc-status:empty{display:none}
  const heading=label(el('h2'),0),head=el('div','pc-upload-head'),close=el('button','pc-close','×');
  close.type='button';close.setAttribute('aria-label',t(5));close.onclick=()=>uploadDialog.close();head.append(heading,close);
  const rules=label(el('p','pc-rules'),11),limits=label(el('p','pc-limits'),19);
- file=el('input');file.type='file';file.accept='image/*';file.multiple=true;file.hidden=true;file.onchange=()=>choose(file);
- videoFile=el('input');videoFile.type='file';videoFile.accept='video/mp4,video/*';videoFile.multiple=false;videoFile.hidden=true;videoFile.onchange=()=>choose(videoFile);
+ file=el('input');file.type='file';file.accept='image/*,video/mp4';file.multiple=true;file.hidden=true;file.onchange=()=>choose(file);
  camera=el('input');camera.type='file';camera.accept='image/*';camera.setAttribute('capture','environment');camera.hidden=true;camera.onchange=()=>choose(camera);
- files=el('input');files.type='file';files.accept='*/*';files.multiple=true;files.hidden=true;files.onchange=()=>choose(files);
+ files=el('input');files.type='file';files.accept='image/*,video/mp4';files.multiple=true;files.hidden=true;files.onchange=()=>choose(files);
  videoCamera=el('input');videoCamera.type='file';videoCamera.accept='video/mp4';videoCamera.setAttribute('capture','environment');videoCamera.hidden=true;videoCamera.onchange=()=>choose(videoCamera);
- const picks=el('div','pc-picks');picks.append(button(8,()=>{if(!sending&&!trimming)camera.click();}),button(20,()=>{if(!sending&&!trimming)videoCamera.click();}),button(21,()=>{if(!sending&&!trimming){galleryChoices.hidden=!galleryChoices.hidden;}}),button(22,openFilesPicker));
- galleryChoices=el('div','pc-gallery-choices');galleryChoices.hidden=true;galleryChoices.append(button(galleryPhotosIndex,()=>{galleryChoices.hidden=true;if(!sending&&!trimming)file.click();},'pc-button pc-gallery-choice'),button(galleryVideosIndex,()=>{galleryChoices.hidden=true;if(!sending&&!trimming)videoFile.click();},'pc-button pc-gallery-choice'));
+ const picks=el('div','pc-picks');picks.append(button(8,()=>{if(!sending)camera.click();}),button(20,()=>{if(!sending)videoCamera.click();}),button(21,()=>{if(!sending)file.click();}),button(22,()=>{if(!sending)files.click();}));
  preview=el('div','pc-previews');consent=el('input');consent.type='checkbox';consent.onchange=update;const check=el('label','pc-consent');check.append(consent,label(el('span'),44));
- publish=button(24,submit,'pc-button pc-upload');uploadStatus=el('p','pc-status');uploadStatus.setAttribute('role','status');uploadStatus.setAttribute('aria-live','polite');addMoreButton=button(addMoreTextIndex,()=>{statusKey=null;galleryChoices.hidden=false;update();galleryChoices.scrollIntoView({block:'nearest'});},'pc-button pc-add-more');addMoreButton.hidden=true;uploadDialog.append(head,rules,limits,file,videoFile,camera,videoCamera,files,picks,galleryChoices,preview,check,publish,uploadStatus,addMoreButton);
+ publish=button(24,submit,'pc-button pc-upload');uploadStatus=el('p','pc-status');uploadStatus.setAttribute('role','status');uploadStatus.setAttribute('aria-live','polite');addMoreButton=button(47,()=>{statusKey=null;update();file.click();},'pc-button pc-add-more');addMoreButton.hidden=true;uploadDialog.append(head,rules,limits,file,camera,videoCamera,files,picks,preview,check,publish,uploadStatus,addMoreButton);
  myDialog=el('dialog','pc-dialog');myList=el('div');myList.setAttribute('aria-live','polite');myDialog.append(button(5,()=>myDialog.close()),label(el('h2'),26),label(el('p'),45),button(27,checkReceipts),myList);document.body.append(myDialog);
  viewer=el('dialog','pc-dialog pc-viewer');viewer.addEventListener('close',()=>viewer.querySelectorAll('video').forEach(v=>v.pause()));document.body.append(uploadDialog,viewer);document.body.insertBefore(root,oldHero);document.body.classList.add('pc-ready');
  const originalUpdate=update;
