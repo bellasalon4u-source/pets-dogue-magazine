@@ -131,7 +131,7 @@ module.exports=async function(req,res){
    if(prepared.some(x=>x.digest===digest))return reply(409,{error:'duplicate'});
    const previous=await db(`pd_public_photos?image_hash=eq.${digest}&select=status&limit=1`);
    if(previous.length)return reply(409,{error:previous[0].status==='blocked'?'photo_not_allowed':'duplicate'});
-   prepared.push({buffer,duration,digest,type:item.type,ext:video?'mp4':'jpg',mime:video?'video/mp4':'image/jpeg'});
+   prepared.push({buffer,duration,digest,type:item.type,ext:video?'mp4':'jpg',mime:video?'video/mp4':'image/jpeg',videoEdit:video?item.videoEdit:null});
   }
   const rows=[];
   for(const item of prepared){
