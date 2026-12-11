@@ -38,6 +38,8 @@ const publishedDone={"en":"Done!","uk":"Готово!","ru":"Готово!","fr"
 const addMoreCopy={"en":"Add more","uk":"Додати ще","ru":"Добавить ещё","fr":"En ajouter","de":"Weitere hinzufügen","es":"Añadir más","it":"Aggiungi altre","pt":"Adicionar mais","nl":"Meer toevoegen","pl":"Dodaj więcej","cs":"Přidat další","sk":"Pridať ďalšie","hu":"Továbbiak hozzáadása","ro":"Adaugă mai multe","bg":"Добави още","el":"Προσθήκη κι άλλων","sv":"Lägg till fler","da":"Tilføj flere","no":"Legg til flere","fi":"Lisää kuvia","tr":"Daha fazla ekle","ar":"أضف المزيد","hi":"और जोड़ें"};
 for(const [code,value] of Object.entries(publishedDone))texts[code][13]=value;
 for(const [code,value] of Object.entries(addMoreCopy))texts[code].push(value);
+const videoEditorCopy={"en":["Pinch, rotate and drag to crop. Move the slider to choose a frame within the 5-second video.","Play preview","Pause preview"],"uk":["Зведіть або розведіть пальці, поверніть і перетягніть відео для кадрування. Повзунком виберіть кадр у межах 5 секунд.","Відтворити","Пауза"],"ru":["Сведите или разведите пальцы, поверните и перетащите видео для кадрирования. Ползунком выберите кадр в пределах 5 секунд.","Воспроизвести","Пауза"],"fr":["Pincez, faites pivoter et déplacez la vidéo pour la recadrer. Choisissez une image avec le curseur dans la limite de 5 secondes.","Lire l’aperçu","Mettre en pause"],"de":["Zoome, drehe und verschiebe das Video zum Zuschneiden. Wähle mit dem Regler ein Bild innerhalb von 5 Sekunden.","Vorschau abspielen","Pause"],"es":["Pellizca, gira y arrastra el vídeo para recortarlo. Elige un fotograma con el control deslizante dentro de 5 segundos.","Reproducir vista previa","Pausar"],"it":["Pizzica, ruota e trascina il video per ritagliarlo. Scegli un fotogramma con il cursore entro 5 secondi.","Riproduci anteprima","Pausa"],"pt":["Aproxime ou afaste os dedos, rode e arraste o vídeo para o recortar. Escolha um fotograma no controlo deslizante até 5 segundos.","Reproduzir pré-visualização","Pausar"],"nl":["Knijp, draai en sleep de video om bij te snijden. Kies met de schuifregelaar een beeld binnen 5 seconden.","Voorbeeld afspelen","Pauzeren"],"pl":["Powiększaj, obracaj i przeciągaj wideo, aby je kadrować. Wybierz klatkę suwakiem w ciągu 5 sekund.","Odtwórz podgląd","Pauza"],"cs":["Přibližte, otočte a posuňte video pro oříznutí. Posuvníkem vyberte snímek v rámci 5 sekund.","Přehrát náhled","Pozastavit"],"sk":["Priblížte, otočte a posuňte video na orezanie. Posuvníkom vyberte snímku v rámci 5 sekúnd.","Prehrať ukážku","Pozastaviť"],"hu":["Nagyítsd, forgasd és húzd a videót a vágáshoz. A csúszkával válassz képkockát 5 másodpercen belül.","Előnézet lejátszása","Szünet"],"ro":["Apropie, rotește și glisează videoclipul pentru decupare. Alege un cadru cu glisorul în limita a 5 secunde.","Redă previzualizarea","Pauză"],"bg":["Увеличете, завъртете и преместете видеото за изрязване. Изберете кадър с плъзгача в рамките на 5 секунди.","Пусни преглед","Пауза"],"el":["Μεγεθύνετε, περιστρέψτε και σύρετε το βίντεο για περικοπή. Επιλέξτε καρέ με το ρυθμιστικό μέσα σε 5 δευτερόλεπτα.","Αναπαραγωγή προεπισκόπησης","Παύση"],"sv":["Nyp, rotera och dra videon för att beskära den. Välj en bildruta med reglaget inom 5 sekunder.","Spela upp förhandsvisning","Pausa"],"da":["Knib, drej og træk videoen for at beskære den. Vælg et billede med skyderen inden for 5 sekunder.","Afspil forhåndsvisning","Pause"],"no":["Knip, roter og dra videoen for å beskjære den. Velg et bilde med glidebryteren innen 5 sekunder.","Spill av forhåndsvisning","Pause"],"fi":["Zoomaa, kierrä ja siirrä videota rajataksesi sen. Valitse ruutu liukusäätimellä 5 sekunnin sisällä.","Toista esikatselu","Keskeytä"],"tr":["Videoyu kırpmak için yakınlaştırın, döndürün ve sürükleyin. 5 saniyelik aralıkta kaydırıcıyla bir kare seçin.","Önizlemeyi oynat","Duraklat"],"ar":["قرّب الفيديو أو أدره واسحبه لاقتصاصه. اختر إطاراً باستخدام شريط التمرير خلال 5 ثوانٍ.","تشغيل المعاينة","إيقاف مؤقت"],"hi":["वीडियो को क्रॉप करने के लिए पिंच करें, घुमाएँ और खींचें। 5 सेकंड के भीतर स्लाइडर से फ़्रेम चुनें।","प्रीव्यू चलाएँ","रोकें"]};
+for(const [code,values] of Object.entries(videoEditorCopy))texts[code].push(...values);
 for(const [code,copy] of Object.entries(photoUploadCopy))texts[code][11]=copy.rule;
 window.PDPhotoTexts=texts;
 const aliases={ua:'uk',cz:'cs',gr:'el',se:'sv',dk:'da'};
@@ -64,9 +66,11 @@ const update=()=>{
  publish.disabled=sending||choosing||!selected.length||!consent.checked;
  publish.textContent=t(sending?25:24);
  file.setAttribute('aria-label',t(21));files.setAttribute('aria-label',t(22));camera.setAttribute('aria-label',t(8));videoCamera.setAttribute('aria-label',t(20));
- preview.querySelectorAll('button').forEach(b=>{b.textContent=t(23);b.disabled=sending;});
+ preview.querySelectorAll('.pc-remove-preview').forEach(b=>{b.textContent=t(23);b.disabled=sending;});
  preview.querySelectorAll('.pc-gesture-hint').forEach(n=>n.textContent=t(46));
  preview.querySelectorAll('.pc-crop-stage').forEach(n=>n.setAttribute('aria-label',t(46)));
+ preview.querySelectorAll('.pc-video-timeline').forEach(n=>n.setAttribute('aria-label',t(48)));
+ preview.querySelectorAll('.pc-video-toggle').forEach(n=>n.setAttribute('aria-label',t(Number(n.dataset.pcText)||49)));
  uploadDialog?.querySelector('.pc-close')?.setAttribute('aria-label',t(5));
  renderReceipts();
  viewer.setAttribute('aria-label',t(3));uploadDialog.setAttribute('aria-label',t(0));myDialog.setAttribute('aria-label',t(26));root.querySelector('.pc-banner .pc-button')?.setAttribute('aria-label',t(0));
@@ -76,9 +80,10 @@ const update=()=>{
 const message=i=>{note.dataset.pcMessage=i;note.textContent=t(i);};
 async function api(params){const r=await fetch('/api/photos-community?'+new URLSearchParams(params),{cache:'no-store'});if(!r.ok)throw Error();return r.json();}
 function photo(src){const image=el('img');image.src=safeURL(src);image.alt=t(3);image.loading='lazy';image.decoding='async';return image;}
-function mediaNode(row){if(row.media_type!=='video')return photo(row.image_url);const v=el('video');v.src=safeURL(row.image_url);v.controls=true;v.playsInline=true;v.preload='metadata';v.setAttribute('aria-label',t(3));return v;}
+function getVideoEdit(value){try{const hash=new URL(value,location.origin).hash,match=hash.match(/^#pdv1=([0-9.,-]+)$/);if(!match)return null;const a=match[1].split(',').map(Number);if(a.length!==5||a.some(x=>!Number.isFinite(x)))return null;const [scale,rotation,x,y,time]=a;if(scale<.45||scale>4||Math.abs(rotation)>12.57||Math.abs(x)>1.5||Math.abs(y)>1.5||time<0||time>5)return null;return {scale,rotation,x,y,time};}catch{return null;}}
+function mediaNode(row,controls=true){if(row.media_type!=='video')return photo(row.image_url);const stage=el('div','pc-video-stage'),v=el('video'),edit=getVideoEdit(row.image_url);v.src=safeURL(row.image_url);v.controls=controls;v.playsInline=true;v.preload='metadata';v.setAttribute('aria-label',t(3));if(edit){v.style.transform=`translate3d(${(edit.x*100).toFixed(2)}%,${(edit.y*100).toFixed(2)}%,0) scale(${edit.scale}) rotate(${edit.rotation}rad)`;v.addEventListener('loadedmetadata',()=>{v.currentTime=Math.min(edit.time,Math.max(0,v.duration-.05));v.pause();},{once:true});}stage.append(v);return stage;}
 function openPhoto(row){viewer.replaceChildren();viewer.append(button(5,()=>viewer.close()),mediaNode(row));viewer.showModal();}
-function appendPhotos(items){const seen=new Set(rows.map(p=>p.id));for(const row of items){if(seen.has(row.id)||!safeURL(row.image_url))continue;seen.add(row.id);rows.push(row);const b=el('button','pc-tile');b.type='button';if(row.media_type==='video'){const tile=el('div','pc-tile');tile.append(mediaNode(row));grid.append(tile);}else{b.append(photo(row.image_url));b.onclick=()=>openPhoto(row);grid.append(b);}}}
+function appendPhotos(items){const seen=new Set(rows.map(p=>p.id));for(const row of items){if(seen.has(row.id)||!safeURL(row.image_url))continue;seen.add(row.id);rows.push(row);const b=el('button',row.media_type==='video'?'pc-tile pc-video-tile':'pc-tile');b.type='button';if(row.media_type==='video')b.append(mediaNode(row,false));else b.append(photo(row.image_url));b.onclick=()=>openPhoto(row);grid.append(b);}}
 async function load(reset=true){
  const rev=reset?++revision:revision;
  if(reset){rows=[];offset=0;grid.replaceChildren();hasMore=false;}
@@ -180,8 +185,14 @@ function drawSelection(){
  for(let index=0;index<selected.length;index++){
   const item=selected[index],card=el('div','pc-preview-card');
   if(item.type==='video'){
-   const video=el('video');video.src=item.data;video.controls=true;video.playsInline=true;video.preload='metadata';
-   card.append(video);
+   item.scale=item.scale||1;item.rotation=item.rotation||0;item.offsetX=item.offsetX||0;item.offsetY=item.offsetY||0;item.posterTime=item.posterTime||0;
+   const stage=el('div','pc-crop-stage pc-video-edit-stage'),video=el('video');stage.setAttribute('aria-label',t(46));stage.tabIndex=0;video.src=item.data;video.controls=false;video.playsInline=true;video.preload='metadata';video.muted=true;stage.append(video);installCropGestures(stage,video,item);applyCropTransform(item,video);
+   const controls=el('div','pc-video-controls'),toggle=button(49,()=>{if(video.paused){video.play().catch(()=>{});}else video.pause();},'pc-button pc-video-toggle');
+   video.addEventListener('play',()=>{toggle.dataset.pcText='50';toggle.textContent=t(50);});video.addEventListener('pause',()=>{toggle.dataset.pcText='49';toggle.textContent=t(49);});
+   const timeline=el('input','pc-video-timeline');timeline.type='range';timeline.min='0';timeline.max=String(Math.min(5,item.duration||5));timeline.step='0.05';timeline.value=String(item.posterTime);timeline.setAttribute('aria-label',t(48));
+   const readout=el('small','pc-video-time');const syncTime=()=>{const duration=Math.min(5,Number(video.duration)||item.duration||5);item.posterTime=Math.min(Number(video.currentTime)||0,duration);timeline.max=String(duration);timeline.value=String(item.posterTime);readout.textContent=`${item.posterTime.toFixed(1)} / ${duration.toFixed(1)} s`;};
+   video.addEventListener('loadedmetadata',()=>{const duration=Math.min(5,video.duration||item.duration||5);timeline.max=String(duration);video.currentTime=Math.min(item.posterTime,duration);syncTime();});video.addEventListener('timeupdate',syncTime);timeline.addEventListener('input',()=>{video.pause();item.posterTime=Number(timeline.value);video.currentTime=item.posterTime;syncTime();});
+   controls.append(toggle,timeline,readout);card.append(stage,label(el('p','pc-gesture-hint'),46),label(el('p','pc-video-hint'),48),controls);
   }else{
    const stage=el('div','pc-crop-stage'),image=el('img');
    stage.setAttribute('aria-label',t(46));stage.tabIndex=0;
@@ -189,7 +200,7 @@ function drawSelection(){
    stage.append(image);installCropGestures(stage,image,item);applyCropTransform(item,image);
    card.append(stage,label(el('p','pc-gesture-hint'),46));
   }
-  card.append(button(23,()=>{if(sending)return;selected.splice(index,1);attemptToken=null;drawSelection();update();}));
+  card.append(button(23,()=>{if(sending)return;selected.splice(index,1);attemptToken=null;drawSelection();update();},'pc-button pc-remove-preview'));
   preview.append(card);
  }
 }
@@ -202,11 +213,11 @@ async function choose(input){
   for(const chosenFile of chosen){
    const isVideo=chosenFile.type.startsWith('video/')||/\.mp4$/i.test(chosenFile.name);
    if(isVideo){
-    if(selected.length||chosen.length!==1||chosenFile.size>2000000||!['video/mp4',''].includes(chosenFile.type))throw Error();
+    const videoMime=String(chosenFile.type||'').toLowerCase().split(';')[0];if(selected.length||chosen.length!==1||chosenFile.size>2000000||(videoMime&&!['video/mp4','application/mp4','application/octet-stream'].includes(videoMime)&&! /\.mp4$/i.test(chosenFile.name)))throw Error();
     objectURL=URL.createObjectURL(chosenFile);const v=document.createElement('video');v.preload='metadata';v.src=objectURL;
     await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error()),15000);v.onloadedmetadata=()=>{clearTimeout(timer);resolve();};v.onerror=()=>{clearTimeout(timer);reject(Error());};});
     if(!Number.isFinite(v.duration)||v.duration<=0||v.duration>5)throw Error();
-    const raw=await readData(chosenFile);prepared.push({type:'video',data:'data:video/mp4;base64,'+raw.split(',')[1]});
+    const raw=await readData(chosenFile);prepared.push({type:'video',data:'data:video/mp4;base64,'+raw.split(',')[1],duration:v.duration,posterTime:0,scale:1,rotation:0,offsetX:0,offsetY:0});
    }else{
     if(selected.some(x=>x.type==='video')||chosenFile.size>20000000||!chosenFile.type.startsWith('image/'))throw Error();
     objectURL=URL.createObjectURL(chosenFile);const image=new Image();image.src=objectURL;await image.decode();
@@ -223,7 +234,7 @@ async function choose(input){
  }catch{if(choice===choiceRevision)statusKey=41;}finally{choosing=false;if(objectURL)URL.revokeObjectURL(objectURL);uploadStatus.textContent=statusKey===null?'':t(statusKey);update();}
 }
 async function preparePhoto(item){
- if(item.type!=='image')return {type:item.type,data:item.data};
+ if(item.type==='video'){const stageWidth=item.stageWidth||1,stageHeight=item.stageHeight||1;return {type:'video',data:item.data,videoEdit:{scale:item.scale||1,rotation:item.rotation||0,x:Math.max(-1.5,Math.min(1.5,(item.offsetX||0)/stageWidth)),y:Math.max(-1.5,Math.min(1.5,(item.offsetY||0)/stageHeight)),time:Math.max(0,Math.min(5,Number(item.posterTime)||0))}};}
  const image=new Image();image.src=item.data;await image.decode();
  const stageWidth=item.stageWidth||1200,stageHeight=item.stageHeight||1500;
  for(const width of [1200,1000,850,700]){
@@ -296,12 +307,14 @@ body.pc-ready > .hero,body.pc-ready > .section{display:none!important}
 dialog.pc-dialog{border:1px solid #b99b55;border-radius:14px;width:min(94vw,700px);max-height:90dvh;overflow:auto;padding:20px;background:#f4f0e5;color:#111}
 dialog.pc-dialog::backdrop{background:#000b}
 dialog.pc-dialog img,dialog.pc-dialog video{display:block;max-width:100%;max-height:24dvh;object-fit:contain;margin:14px auto}
+dialog.pc-dialog .pc-video-stage video{max-width:none;max-height:none;width:100%;height:100%;object-fit:cover;margin:0}
+dialog.pc-dialog.pc-viewer .pc-video-stage{width:min(100%,70dvh);max-height:75dvh;aspect-ratio:4/5;margin:10px auto}
 dialog.pc-dialog p,dialog.pc-dialog label{font:16px/1.5 Arial,sans-serif}
 dialog.pc-dialog h2{font:32px/1.2 Georgia,serif;margin:18px 0}
 .pc-consent{display:flex;align-items:flex-start;gap:10px;margin:18px 0}.pc-consent input{width:22px;height:22px;flex-shrink:0;accent-color:#d51428}
 .pc-upload{position:sticky;bottom:0;box-shadow:0 0 0 8px #f4f0e5;background:#d51428;border-color:#d51428;width:100%}.pc-status{min-height:24px}
 .pc-button:focus-visible,.pc-tile:focus-visible,.pc-magazine:focus-visible,.pc-issue:focus-visible{outline:3px solid #0783ff;outline-offset:3px}
-.pc-tile video{display:block;width:100%;max-height:450px;background:#111}.pc-previews{display:flex;gap:10px;flex-wrap:wrap}.pc-preview-card{width:calc(50% - 5px);border:1px solid #d6cab1;border-radius:12px;padding:8px}.pc-preview-card img,.pc-preview-card video{width:100%;height:140px;object-fit:contain;margin:0 0 8px!important}.pc-preview-card button{min-height:40px;padding:8px 12px;width:100%}.pc-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pc-picks .pc-button{font-size:14px;padding:12px 8px}.pc-receipt{border-bottom:1px solid #d6cab1;padding:12px 0}.pc-receipt p{margin:6px 0}dialog.pc-dialog.pc-viewer img,dialog.pc-dialog.pc-viewer video{max-height:75dvh;width:100%;margin:10px auto}.pc-banner .pc-button{font-size:28px;min-width:56px;padding:8px 18px}.pc-consent{font-size:14px!important}dialog.pc-dialog h2{font-size:28px;margin:12px 0}dialog.pc-dialog{padding:16px}dialog.pc-dialog p{font-size:14px;line-height:1.45}.pc-note:empty{display:none}.pc-review-notice{padding:14px;margin:12px 0;border:1px solid #c60d25;border-radius:10px;background:#fff0f0;font:15px/1.45 Arial,sans-serif}
+.pc-video-stage{position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:#111;border-radius:8px}.pc-video-stage video{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;margin:0;transform-origin:center}.pc-video-tile{cursor:pointer}.pc-video-edit-stage video{pointer-events:none}.pc-video-controls{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px;margin:8px 0}.pc-video-controls .pc-video-toggle{min-height:38px;padding:7px 12px;font-size:13px}.pc-video-timeline{width:100%;accent-color:#68d91c}.pc-video-time{color:#777165;font:12px/1.3 Arial,sans-serif;white-space:nowrap}.pc-video-hint{margin:8px 0;color:#777165;font:12px/1.4 Arial,sans-serif;text-align:center}.pc-previews{display:flex;gap:10px;flex-wrap:wrap}.pc-previews{display:flex;gap:10px;flex-wrap:wrap}.pc-preview-card{width:calc(50% - 5px);border:1px solid #d6cab1;border-radius:12px;padding:8px}.pc-preview-card img,.pc-preview-card video{width:100%;height:140px;object-fit:contain;margin:0 0 8px!important}.pc-preview-card button{min-height:40px;padding:8px 12px;width:100%}.pc-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pc-picks .pc-button{font-size:14px;padding:12px 8px}.pc-receipt{border-bottom:1px solid #d6cab1;padding:12px 0}.pc-receipt p{margin:6px 0}dialog.pc-dialog.pc-viewer img,dialog.pc-dialog.pc-viewer video{max-height:75dvh;width:100%;margin:10px auto}.pc-banner .pc-button{font-size:28px;min-width:56px;padding:8px 18px}.pc-consent{font-size:14px!important}dialog.pc-dialog h2{font-size:28px;margin:12px 0}dialog.pc-dialog{padding:16px}dialog.pc-dialog p{font-size:14px;line-height:1.45}.pc-note:empty{display:none}.pc-review-notice{padding:14px;margin:12px 0;border:1px solid #c60d25;border-radius:10px;background:#fff0f0;font:15px/1.45 Arial,sans-serif}
 @media(min-width:760px){.pc-grid{columns:3}#pcPhotos{padding:20px}}
 @media(min-width:1100px){.pc-grid{columns:4}}
 dialog.pc-upload-dialog{position:fixed;inset:50% auto auto 50%;transform:translate(-50%,-50%);margin:0;width:min(92vw,640px);max-height:88dvh;overflow:auto;padding:0 24px 22px;border:1px solid #c9b578;border-radius:24px;background:#f7f3e9;color:#191714;box-shadow:0 24px 80px #0007}
@@ -316,7 +329,7 @@ dialog.pc-upload-dialog .pc-picks .pc-button:hover{border-color:#b28a36;backgrou
 dialog.pc-upload-dialog .pc-previews{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
 dialog.pc-upload-dialog .pc-preview-card{width:auto;min-width:0;padding:10px;border:1px solid #ded5c5;border-radius:16px;background:#fff;box-shadow:0 4px 16px #3026140a}
 dialog.pc-upload-dialog .pc-crop-stage{position:relative;overflow:hidden;width:100%;aspect-ratio:4/5;border-radius:10px;background:#ede8dc;touch-action:none;user-select:none}
-dialog.pc-upload-dialog .pc-crop-stage img{display:block;width:100%;height:100%;max-height:none;object-fit:cover;margin:0;transform-origin:center;touch-action:none;pointer-events:none}
+dialog.pc-upload-dialog .pc-crop-stage img,dialog.pc-upload-dialog .pc-crop-stage video{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:cover;margin:0;transform-origin:center;touch-action:none;pointer-events:none}
 dialog.pc-upload-dialog .pc-gesture-hint{margin:8px 0 10px;color:#777165;font:12px/1.4 Arial,sans-serif;text-align:center}
 dialog.pc-upload-dialog .pc-preview-card video{height:auto;max-height:240px;object-fit:contain;margin:0 0 8px}
 dialog.pc-upload-dialog .pc-preview-card>button{min-height:40px;border:1px solid #ddd3c0;border-radius:10px;background:#f7f3e9;color:#4b4131;font-size:14px}
@@ -333,7 +346,9 @@ dialog.pc-upload-dialog .pc-status:empty{display:none}
  dialog.pc-upload-dialog{inset:auto 0 0;transform:none;width:100vw;max-width:none;max-height:92dvh;padding:0 18px calc(18px + env(safe-area-inset-bottom));border-radius:24px 24px 0 0;border-bottom:0}
  dialog.pc-upload-dialog .pc-upload-head{padding-top:14px}
  dialog.pc-upload-dialog .pc-preview-card{padding:7px}
- dialog.pc-upload-dialog .pc-gesture-hint{font-size:11px}
+ dialog.pc-upload-dialog .pc-gesture-hint,dialog.pc-upload-dialog .pc-video-hint{font-size:11px}
+ dialog.pc-upload-dialog .pc-video-controls{grid-template-columns:auto 1fr;gap:6px}
+ dialog.pc-upload-dialog .pc-video-time{grid-column:2;text-align:end}
 }
 `;
  document.head.append(style);root=el('main');root.id='pcPhotos';
@@ -348,9 +363,9 @@ dialog.pc-upload-dialog .pc-status:empty{display:none}
  const heading=label(el('h2'),0),head=el('div','pc-upload-head'),close=el('button','pc-close','×');
  close.type='button';close.setAttribute('aria-label',t(5));close.onclick=()=>uploadDialog.close();head.append(heading,close);
  const rules=label(el('p','pc-rules'),11),limits=label(el('p','pc-limits'),19);
- file=el('input');file.type='file';file.accept='image/*,video/mp4';file.multiple=true;file.hidden=true;file.onchange=()=>choose(file);
+ file=el('input');file.type='file';file.accept='image/*,video/*,.mp4';file.multiple=true;file.hidden=true;file.onchange=()=>choose(file);
  camera=el('input');camera.type='file';camera.accept='image/*';camera.setAttribute('capture','environment');camera.hidden=true;camera.onchange=()=>choose(camera);
- files=el('input');files.type='file';files.accept='image/*,video/mp4';files.multiple=true;files.hidden=true;files.onchange=()=>choose(files);
+ files=el('input');files.type='file';files.accept='*/*';files.multiple=true;files.hidden=true;files.onchange=()=>choose(files);
  videoCamera=el('input');videoCamera.type='file';videoCamera.accept='video/mp4';videoCamera.setAttribute('capture','environment');videoCamera.hidden=true;videoCamera.onchange=()=>choose(videoCamera);
  const picks=el('div','pc-picks');picks.append(button(8,()=>{if(!sending)camera.click();}),button(20,()=>{if(!sending)videoCamera.click();}),button(21,()=>{if(!sending)file.click();}),button(22,()=>{if(!sending)files.click();}));
  preview=el('div','pc-previews');consent=el('input');consent.type='checkbox';consent.onchange=update;const check=el('label','pc-consent');check.append(consent,label(el('span'),44));
