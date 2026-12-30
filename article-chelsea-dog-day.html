@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Chelsea Dog Day | PETS &amp; DOGUE</title>
+<meta name="description" content="A photographic journey through Chelsea Dog Day, with dogs, pet fashion, treats and portraits.">
+<link rel="canonical" href="https://www.petsanddogue.com/article-chelsea-dog-day.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Chelsea Dog Day | PETS &amp; DOGUE">
+<meta property="og:image" content="https://www.petsanddogue.com/chelsea-dog-day/90087.webp">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#f5f0e6;color:#24211b;font-family:Arial,sans-serif}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #1675ce;outline-offset:3px}
+main{max-width:1100px;margin:auto;padding:18px 16px 48px}
+.hero{position:relative;min-height:420px;display:flex;align-items:flex-end;overflow:hidden;border-radius:6px;background:#171717;color:white}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000d,transparent 78%)}
+.hero-copy{position:relative;z-index:1;padding:clamp(20px,5vw,50px)}
+.kicker{font-size:12px;letter-spacing:.16em;font-weight:bold;color:#f1d783}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.12}
+h1{font-size:clamp(36px,7vw,76px);margin:9px 0}
+.hero-copy p{font:clamp(17px,2.5vw,23px)/1.4 Georgia,serif;margin:8px 0}
+.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:16px 0;border-bottom:1px solid #ccb888}
+.toolbar button,.toolbar a,.viewer button{border:1px solid #bca574;background:#fffaf0;color:#30291a;padding:9px 14px;border-radius:5px;text-decoration:none}
+.toolbar a{margin-inline-start:auto}
+section.story{padding-top:24px}
+.story h2{font-size:clamp(27px,4.5vw,43px);margin:0 0 12px}
+.story p,.sources{max-width:760px;font:18px/1.7 Georgia,serif;margin:0 auto 20px}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0}
+.photos button{display:block;border:0;padding:0;background:#e5dcc9;border-radius:5px;overflow:hidden;aspect-ratio:4/5}
+.photos img{display:block;width:100%;height:100%;object-fit:cover}
+.sources{font:14px/1.6 Arial,sans-serif;border-top:1px solid #ccb888;padding-top:18px;margin-top:28px}
+.sources a{text-decoration:underline}
+.viewer{border:0;background:#111;color:white;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:12px}
+.viewer[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
+.viewer img{display:block;width:100%;min-height:0;flex:1;object-fit:contain}
+.viewer-controls{display:flex;align-items:center;gap:14px}
+.viewer .close{align-self:flex-end}
+@media(max-width:600px){main{padding:10px 10px 32px}.hero{min-height:350px}.photos{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.story p{font-size:17px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script src="/chelsea-copy.js"></script>
+</head>
+<body>
+<main id="article">
+<header class="hero">
+<img src="/chelsea-dog-day/90087.webp" alt="" fetchpriority="high">
+<div class="hero-copy"><div class="kicker">PETS &amp; DOGUE · LONDON</div><h1 id="title">Chelsea Dog Day</h1><p id="intro">A London neighbourhood goes to the dogs</p></div>
+</header>
+<div class="toolbar">
+<button id="speak" type="button" aria-pressed="false">🔊 Listen</button>
+<a id="back" href="/articles.html">All articles</a>
+<span id="status" role="status" aria-live="polite"></span>
+</div>
+<div id="stories"></div>
+<noscript><p>Enable JavaScript to view the complete photo story.</p></noscript>
+<p class="sources"><strong id="sourcesLabel">Sources</strong><br>
+<a href="https://www.inchelsea.co.uk/events/chelsea-dog-day">InChelsea — Chelsea Dog Day</a><br>
+<a href="https://www.kingsroad.co.uk/experience/chelsea-dog-day-2026/">King’s Road — 2026 programme</a>
+</p>
+</main>
+<dialog class="viewer" id="viewer" aria-label="Photo viewer">
+<button class="close" id="close" type="button" aria-label="Close">×</button>
+<img id="large" alt="">
+<div class="viewer-controls"><button id="prev" type="button" aria-label="Previous photo">←</button><span id="count"></span><button id="next" type="button" aria-label="Next photo">→</button></div>
+</dialog>
+<script>
+(function(){
+"use strict";
+const groups=[
+["90087","90086","90085","90089","90090","90091","90092","90093","90094","90098","90123","90129","90130","90139","90142","90153","90154","90155","90167","90168","90178"],
+["90104","90105","90106","90107","90108","90109","90110","90113","90117","90119","90120","90121","90125"],
+["90133","90135","90137","90138","90156","90158"],
+[]
+];
+const ids=groups.flat();
+const aliases={ua:"uk",cz:"cs",gr:"el",se:"sv",dk:"da"};
+const ui={
+en:["Listen","Stop","All articles","Sources"],uk:["Слухати","Зупинити","Усі статті","Джерела"],ru:["Слушать","Стоп","Все статьи","Источники"],
+fr:["Écouter","Arrêter","Tous les articles","Sources"],de:["Anhören","Stoppen","Alle Artikel","Quellen"],es:["Escuchar","Parar","Todos los artículos","Fuentes"],
+it:["Ascolta","Ferma","Tutti gli articoli","Fonti"],pt:["Ouvir","Parar","Todos os artigos","Fontes"],nl:["Luisteren","Stoppen","Alle artikelen","Bronnen"],
+pl:["Słuchaj","Stop","Wszystkie artykuły","Źródła"],cs:["Poslechnout","Zastavit","Všechny články","Zdroje"],sk:["Počúvať","Zastaviť","Všetky články","Zdroje"],
+hu:["Meghallgatás","Leállítás","Minden cikk","Források"],ro:["Ascultă","Oprește","Toate articolele","Surse"],bg:["Слушай","Спри","Всички статии","Източници"],
+el:["Ακρόαση","Διακοπή","Όλα τα άρθρα","Πηγές"],sv:["Lyssna","Stoppa","Alla artiklar","Källor"],da:["Lyt","Stop","Alle artikler","Kilder"],
+no:["Lytt","Stopp","Alle artikler","Kilder"],fi:["Kuuntele","Pysäytä","Kaikki artikkelit","Lähteet"],tr:["Dinle","Durdur","Tüm makaleler","Kaynaklar"],
+ar:["استمع","إيقاف","كل المقالات","المصادر"],hi:["सुनें","रोकें","सभी लेख","स्रोत"]
+};
+const $=id=>document.getElementById(id);
+let lang="en", speaking=false, token=0, index=0;
+function selected(){
+ let c="en";try{c=localStorage.getItem("pets_dogue_language")||"en";}catch{}
+ c=c.toLowerCase().split(/[-_]/)[0];return aliases[c]||c;
+}
+function stop(){
+ token++;speaking=false;
+ if("speechSynthesis" in window)speechSynthesis.cancel();
+ $("speak").setAttribute("aria-pressed","false");
+ $("speak").textContent="🔊 "+(ui[lang]||ui.en)[0];
+}
+function render(){
+ stop();lang=selected();
+ const copy=window.PDChelseaCopy[lang]||window.PDChelseaCopy.en;
+ const labels=ui[lang]||ui.en;
+ document.documentElement.lang=lang;
+ document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ $("title").textContent=copy[0];$("intro").textContent=copy[1];
+ document.title=copy[0]+" | PETS & DOGUE";
+ $("back").textContent=labels[2];$("sourcesLabel").textContent=labels[3];
+ $("speak").textContent="🔊 "+labels[0];
+ const root=$("stories");root.replaceChildren();
+ for(let n=2;n<copy.length;n+=2){
+  const section=document.createElement("section");section.className="story";
+  const h=document.createElement("h2");h.textContent=copy[n];
+  const p=document.createElement("p");p.textContent=copy[n+1];section.append(h,p);
+  if(groups[(n-2)/2].length){
+   const grid=document.createElement("div");grid.className="photos";
+   groups[(n-2)/2].forEach(id=>{
+    const b=document.createElement("button");b.type="button";b.setAttribute("aria-label",h.textContent+" · "+(ids.indexOf(id)+1));
+    const img=document.createElement("img");img.src="/chelsea-dog-day/"+id+".webp";img.alt=h.textContent;img.loading="lazy";img.decoding="async";
+    b.append(img);b.addEventListener("click",()=>openPhoto(ids.indexOf(id)));grid.append(b);
+   });section.append(grid);
+  }
+  root.append(section);
+ }
+}
+function showPhoto(){
+ $("large").src="/chelsea-dog-day/"+ids[index]+".webp";
+ $("large").alt=(window.PDChelseaCopy[lang]||window.PDChelseaCopy.en)[0]+" · "+(index+1);
+ $("count").textContent=(index+1)+" / "+ids.length;
+}
+function openPhoto(i){index=i;showPhoto();$("viewer").showModal();}
+function move(d){index=(index+d+ids.length)%ids.length;showPhoto();}
+$("close").onclick=()=>$("viewer").close();
+$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1);
+$("viewer").addEventListener("keydown",e=>{if(e.key==="ArrowLeft"){e.preventDefault();move(-1)}if(e.key==="ArrowRight"){e.preventDefault();move(1)}});
+let touchX=0;
+$("large").addEventListener("touchstart",e=>{touchX=e.changedTouches[0].screenX},{passive:true});
+$("large").addEventListener("touchend",e=>{const dx=e.changedTouches[0].screenX-touchX;if(Math.abs(dx)>50)move(dx<0?1:-1)},{passive:true});
+$("speak").onclick=()=>{
+ if(speaking){stop();return}
+ if(!("speechSynthesis" in window)){$("status").textContent="Speech unavailable";return}
+ const copy=window.PDChelseaCopy[lang]||window.PDChelseaCopy.en;
+ const u=new SpeechSynthesisUtterance(copy.join(". "));
+ u.lang=({en:"en-GB",no:"nb-NO"})[lang]||lang;
+ const t=++token;speaking=true;$("speak").setAttribute("aria-pressed","true");$("speak").textContent="■ "+(ui[lang]||ui.en)[1];
+ u.onend=u.onerror=()=>{if(token===t){speaking=false;$("speak").setAttribute("aria-pressed","false");$("speak").textContent="🔊 "+(ui[lang]||ui.en)[0]}};
+ speechSynthesis.speak(u);
+};
+window.addEventListener("petsdogue:languagechange",render);
+window.addEventListener("storage",e=>{if(e.key==="pets_dogue_language")render()});
+if(new URLSearchParams(location.search).has("embed")){
+ document.getElementById("back").addEventListener("click",e=>{
+  e.preventDefault();parent.postMessage({type:"pd-chelsea-close"},location.origin);
+ });
+}
+window.addEventListener("pagehide",stop);
+render();
+})();
+</script>
+<script>
+if(!new URLSearchParams(location.search).has("embed")){
+ const script=document.createElement("script");
+ script.src="/pets-dogue-shell.js?v=20261203-global-shell-2";
+ document.body.append(script);
+}
+</script>
+</body>
+</html>
